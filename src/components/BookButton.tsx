@@ -1,23 +1,16 @@
 "use client";
 
-// BookButton.tsx — a Book CTA that opens the Boulevard self-booking overlay.
-// Visually identical to the shared <Btn> (same ac-btn classes). On click it
-// calls blvd.openBookingWidget(); if the overlay script hasn't loaded yet, it
-// falls back to the /book page (which itself auto-opens the overlay).
+// BookButton.tsx — the "Book" CTA (same ac-btn classes as the shared <Btn>).
+//
+// Ankeny: there is no Ankeny booking link yet. Until LAUNCH.bookingUrl is set
+// in src/lib/site-config.ts, every Book button renders a clearly marked TODO
+// (and points nowhere real) so it can't send people to another location's
+// calendar by mistake. Once set, it opens that URL.
 
-import { useRouter } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
+import { LAUNCH, todo } from "@/lib/site-config";
 
 type BookVariant = "primary" | "secondary" | "outline" | "outline-light";
-
-export function openBoulevard(): boolean {
-  const w = window as unknown as { blvd?: { openBookingWidget?: () => void } };
-  if (typeof w.blvd?.openBookingWidget === "function") {
-    w.blvd.openBookingWidget();
-    return true;
-  }
-  return false;
-}
 
 export function BookButton({
   children,
@@ -28,21 +21,27 @@ export function BookButton({
   variant?: BookVariant;
   style?: CSSProperties;
 }) {
-  const router = useRouter();
+  if (!LAUNCH.bookingUrl) {
+    return (
+      <a
+        className={`ac-btn ac-btn--${variant}`}
+        href="#todo-booking"
+        data-todo="booking-url"
+        title="TODO: set LAUNCH.bookingUrl in src/lib/site-config.ts"
+        style={{ cursor: "not-allowed", ...style }}
+        onClick={(e) => e.preventDefault()}
+      >
+        {todo("booking link")}
+      </a>
+    );
+  }
   return (
     <a
       className={`ac-btn ac-btn--${variant}`}
-      href="/book"
+      href={LAUNCH.bookingUrl}
+      target="_blank"
+      rel="noopener noreferrer"
       style={{ cursor: "pointer", ...style }}
-      onClick={(e) => {
-        // Open the overlay in place; only navigate to /book if it isn't ready.
-        if (openBoulevard()) {
-          e.preventDefault();
-        } else {
-          e.preventDefault();
-          router.push("/book");
-        }
-      }}
     >
       {children}
     </a>

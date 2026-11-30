@@ -5,7 +5,8 @@
 // same sitemaps.org urlset as before. Entries are still generated from the data
 // layer so the sitemap stays in sync as pages are added.
 
-import { CATEGORIES, LOCATIONS, POSTS, SERVICES, SITE_URL, TEAM } from "@/lib/site";
+import { CATEGORIES, SERVICES, SITE_URL, TEAM } from "@/lib/site";
+import { IS_OPEN } from "@/lib/site-config";
 
 type Entry = {
   path: string;
@@ -13,64 +14,31 @@ type Entry = {
   priority: number;
 };
 
+// Coming Soon mode: only the home page exists (every other URL redirects to /).
+// Open mode: every page of the full site.
 function buildEntries(): Entry[] {
+  if (!IS_OPEN) return [{ path: "/", changefreq: "weekly", priority: 1.0 }];
+
   const core: Entry[] = [
     { path: "/", changefreq: "weekly", priority: 1.0 },
-    { path: "/about", changefreq: "monthly", priority: 0.8 },
-    { path: "/contact", changefreq: "monthly", priority: 0.8 },
-    { path: "/book", changefreq: "monthly", priority: 0.8 },
-    { path: "/reviews", changefreq: "weekly", priority: 0.7 },
-    { path: "/faq", changefreq: "monthly", priority: 0.6 },
     { path: "/services", changefreq: "monthly", priority: 0.9 },
+    { path: "/contact", changefreq: "monthly", priority: 0.8 },
   ];
-
   const categories: Entry[] = CATEGORIES.map((c) => ({
     path: `/services/${c.slug}`,
     changefreq: "monthly",
     priority: 0.8,
   }));
-
   const services: Entry[] = SERVICES.map((s) => ({
     path: `/services/${s.cat}/${s.slug}`,
     changefreq: "monthly",
     priority: 0.8,
   }));
-
   const team: Entry[] = [
     { path: "/team", changefreq: "monthly", priority: 0.7 },
-    ...TEAM.map((m) => ({
-      path: `/team/${m.slug}`,
-      changefreq: "monthly" as const,
-      priority: 0.5,
-    })),
+    ...TEAM.map((m) => ({ path: `/team/${m.slug}`, changefreq: "monthly" as const, priority: 0.5 })),
   ];
-
-  const locations: Entry[] = [
-    { path: "/west-des-moines-med-spa", changefreq: "monthly", priority: 0.9 },
-    ...LOCATIONS.map((l) => ({
-      path: `/locations/${l.slug}`,
-      changefreq: "monthly" as const,
-      priority: 0.6,
-    })),
-  ];
-
-  const blog: Entry[] = [
-    { path: "/blog", changefreq: "weekly", priority: 0.6 },
-    ...POSTS.map((p) => ({
-      path: `/blog/${p.slug}`,
-      changefreq: "yearly" as const,
-      priority: 0.5,
-    })),
-  ];
-
-  const utility: Entry[] = [
-    { path: "/financing", changefreq: "yearly", priority: 0.5 },
-    { path: "/referral-program", changefreq: "yearly", priority: 0.5 },
-    { path: "/gift-cards", changefreq: "yearly", priority: 0.5 },
-    { path: "/privacy-policy", changefreq: "yearly", priority: 0.2 },
-  ];
-
-  return [...core, ...categories, ...services, ...team, ...locations, ...blog, ...utility];
+  return [...core, ...categories, ...services, ...team];
 }
 
 const escapeXml = (s: string) =>

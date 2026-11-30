@@ -4,8 +4,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { AtSign, Mail, Phone } from "lucide-react";
-import { CATEGORIES, NAP, OTHER_LOCATIONS } from "@/lib/site";
-import { PayBadges } from "./PayBadges";
+import { CATEGORIES, NAP, OTHER_LOCATIONS, telHref } from "@/lib/site";
+import { LAUNCH } from "@/lib/site-config";
 
 const linkStyle: React.CSSProperties = {
   font: "var(--ac-small)",
@@ -22,16 +22,9 @@ const colTitle: React.CSSProperties = {
 };
 
 const EXPLORE: [string, string][] = [
-  ["About Us", "/about"],
-  ["Meet the Team", "/team"],
-  ["West Des Moines", "/west-des-moines-med-spa"],
-  ["Reviews", "/reviews"],
-  ["Financing", "/financing"],
-  ["Gift Cards", "/gift-cards"],
-  ["Referral Program", "/referral-program"],
-  ["FAQ", "/faq"],
-  ["Blog", "/blog"],
-  ["Contact", "/contact"],
+  ["Our Providers", "/team"],
+  ["All Services", "/services"],
+  ["Contact & Location", "/contact"],
 ];
 
 export function Footer() {
@@ -65,27 +58,25 @@ export function Footer() {
               margin: "0 0 20px",
             }}
           >
-            A safety-first medical spa in West Des Moines, led by ICU-trained nurses and
-            nurse practitioners. Natural-looking results for the greater Des Moines metro.
+            Aesthetic Collective Ankeny — injectables, facials &amp; skin treatments, and
+            functional medicine &amp; wellness.
           </p>
           <div style={{ display: "flex", gap: 16 }}>
-            <a href={NAP.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" style={{ color: "var(--ac-blush)" }}>
-              <AtSign size={20} color="var(--ac-blush)" strokeWidth={1.7} />
-            </a>
-            <a href={`tel:${NAP.phoneRaw}`} aria-label="Call us" style={{ color: "var(--ac-blush)" }}>
+            {NAP.instagram && (
+              <a href={NAP.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" style={{ color: "var(--ac-blush)" }}>
+                <AtSign size={20} color="var(--ac-blush)" strokeWidth={1.7} />
+              </a>
+            )}
+            <a href={telHref()} aria-label="Call us" style={{ color: "var(--ac-blush)" }}>
               <Phone size={20} color="var(--ac-blush)" strokeWidth={1.7} />
             </a>
-            <a href={`mailto:${NAP.email}`} aria-label="Email us" style={{ color: "var(--ac-blush)" }}>
-              <Mail size={20} color="var(--ac-blush)" strokeWidth={1.7} />
-            </a>
+            {LAUNCH.email && (
+              <a href={`mailto:${LAUNCH.email}`} aria-label="Email us" style={{ color: "var(--ac-blush)" }}>
+                <Mail size={20} color="var(--ac-blush)" strokeWidth={1.7} />
+              </a>
+            )}
           </div>
-          <div style={{ marginTop: 26 }}>
-            <PayBadges
-              size="sm"
-              label="Buy now, pay later"
-              labelColor="rgba(255,255,255,0.6)"
-            />
-          </div>
+
         </div>
 
         <div>
@@ -131,7 +122,7 @@ export function Footer() {
             <br />
             {NAP.city}, {NAP.state} {NAP.zip}
           </a>
-          <a href={`tel:${NAP.phoneRaw}`} style={{ ...linkStyle, color: "var(--ac-blush)", display: "block", marginBottom: 16 }}>
+          <a href={telHref()} style={{ ...linkStyle, color: "var(--ac-blush)", display: "block", marginBottom: 16 }}>
             {NAP.phone}
           </a>
           <div style={{ font: "var(--ac-small)", color: "rgba(255,255,255,0.6)", lineHeight: 1.8 }}>
@@ -173,10 +164,9 @@ export function Footer() {
           color: "rgba(255,255,255,0.45)",
         }}
       >
-        <span>© 2026 Aesthetic Collective · West Des Moines, IA</span>
+        <span>© 2026 Aesthetic Collective · Ankeny, IA</span>
         <span style={{ display: "flex", gap: 18 }}>
-          <Link href="/faq" style={{ ...linkStyle, color: "rgba(255,255,255,0.45)" }}>FAQ</Link>
-          <Link href="/privacy-policy" style={{ ...linkStyle, color: "rgba(255,255,255,0.45)" }}>Privacy Policy</Link>
+          {/* TODO: Ankeny privacy policy page (the WDM policy names the WDM practice). */}
           <Link href="/contact" style={{ ...linkStyle, color: "rgba(255,255,255,0.45)" }}>Contact</Link>
         </span>
       </div>

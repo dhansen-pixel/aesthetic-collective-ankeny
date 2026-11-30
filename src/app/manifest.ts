@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: NAP.name,
     short_name: "Aesthetic Collective",
     description:
-      "Med spa & wellness in West Des Moines, IA — Botox, fillers, laser, facials and wellness by ICU-trained nurses.",
+      "Aesthetic Collective Ankeny, IA — injectables, facials & skin treatments, and functional medicine & wellness.",
     start_url: "/",
     display: "standalone",
     background_color: "#33342F",

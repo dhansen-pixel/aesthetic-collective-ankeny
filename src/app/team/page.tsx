@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHero, BookCTA } from "@/components/sections";
 import { JsonLd } from "@/components/snippets";
 import { NAP, TEAM, type TeamMember } from "@/lib/site";
-import { cld, INTERIOR } from "@/lib/cloudinary";
+import { cld, PROVIDER } from "@/lib/cloudinary";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd, personSchema } from "@/lib/schema";
 
@@ -12,17 +12,18 @@ import { breadcrumbSchema, jsonLd, personSchema } from "@/lib/schema";
 // trust-signal page: real names, credentials, and photos, indexed and linked.
 
 export const metadata: Metadata = pageMeta({
-  title: "Meet the Team | Aesthetic Collective — West Des Moines",
+  title: "Our Providers in Ankeny, IA | Aesthetic Collective",
   titleAbsolute: true,
   description:
-    "Meet the ICU-trained nurses, nurse practitioners, and licensed estheticians behind Aesthetic Collective in West Des Moines — credentials, specialties, and bios.",
+    "Meet the nurse injectors and licensed estheticians at Aesthetic Collective Ankeny — credentials, specialties, and bios.",
   canonical: "/team",
 });
 
 const GROUPS: TeamMember["group"][] = ["Leadership", "Injectors", "Estheticians", "Operations"];
 
 function MemberCard({ m }: { m: TeamMember }) {
-  const src = cld(m.photo, { w: 640, h: 760, crop: "fill", gravity: "face" });
+  // No headshot yet (m.photo === "") → the brand mark on cream.
+  const src = m.photo ? cld(m.photo, { w: 640, h: 760, crop: "fill", gravity: "face" }) : "/brand/logo-ac-mono.svg";
   return (
     <Link
       href={`/team/${m.slug}`}
@@ -33,9 +34,15 @@ function MemberCard({ m }: { m: TeamMember }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
-          alt={`${m.name}, ${m.credentials || m.role} at Aesthetic Collective`}
+          alt={m.photo ? `${m.name}, ${m.credentials || m.role} at Aesthetic Collective Ankeny` : `TODO: photo of ${m.name}`}
           loading="lazy"
-          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: m.photo ? "cover" : "contain",
+            display: "block",
+            ...(m.photo ? {} : { padding: "25%", boxSizing: "border-box" }),
+          }}
         />
       </div>
       <div style={{ padding: "18px 20px 22px", display: "flex", flexDirection: "column", gap: 6 }}>
@@ -67,16 +74,16 @@ export default function TeamPage() {
           ...TEAM.map((m) => personSchema(m)),
           breadcrumbSchema([
             { label: "Home", href: "/" },
-            { label: "Team", href: "/team" },
+            { label: "Providers", href: "/team" },
           ])
         )}
       />
       <PageHero
-        eyebrow="The Collective"
-        title="Meet the team"
-        sub="ICU-trained nurses, nurse practitioners, and licensed estheticians — the people holding the needle matter, so here's exactly who they are."
-        publicId={INTERIOR.waitingArea}
-        trail={[{ label: "Home", href: "/" }, { label: "Team" }]}
+        eyebrow="Aesthetic Collective Ankeny"
+        title="Our Ankeny providers"
+        sub="The people holding the needle matter, so here's exactly who they are."
+        publicId={PROVIDER.injecting5}
+        trail={[{ label: "Home", href: "/" }, { label: "Providers" }]}
       />
 
       <section style={{ maxWidth: 1400, margin: "0 auto", padding: "var(--ac-space-7) var(--ac-gutter)", display: "flex", flexDirection: "column", gap: 56 }}>
@@ -98,7 +105,7 @@ export default function TeamPage() {
 
       <BookCTA
         heading="Book with the team"
-        sub={`Every visit starts with a complimentary consultation. Book online or call ${NAP.phone}.`}
+        sub={`Book online or call ${NAP.phone}.`}
       />
     </>
   );

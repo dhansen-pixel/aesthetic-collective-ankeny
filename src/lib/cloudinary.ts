@@ -37,7 +37,9 @@ export function cldOgCard(publicId: string): string {
 // Default site-wide OG image — the wide waiting-lounge photo, branded.
 // (Replaced the old raw 2024 screenshot slot on 2026-11-15; every service
 // category now passes its own photo through cldOgCard instead of sharing this.)
-export const OG_IMAGE_ID = "west-des-moines-med-spa-waiting-area";
+// Ankeny: a treatment photo rather than the West Des Moines interior, so link
+// previews don't show another location's space. TODO: swap for an Ankeny photo.
+export const OG_IMAGE_ID = "west-des-moines-lip-filler-treatment-16";
 export const OG_IMAGE_URL = cldOgCard(OG_IMAGE_ID);
 
 /**
@@ -184,6 +186,9 @@ export const TEAM_PHOTO = {
 // The About-page hero portrait of Dr. Darya Hansen (founder) — the original
 // "dr-darya-hansen" headshot. Kept separate from her team-slider photo
 // (TEAM_PHOTO.darya = "darya-scrubs-black"), which is a different shot.
+/** Team member without a headshot yet — the UI shows the brand mark instead. */
+export const TEAM_PHOTO_PLACEHOLDER = "";
+
 export const DARYA_PORTRAIT = "west-des-moines-dr-darya-hansen-headshot";
 
 // Financing / buy-now-pay-later payment badges (client-provided logo PNGs).

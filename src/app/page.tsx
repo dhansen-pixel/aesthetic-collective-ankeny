@@ -1,68 +1,59 @@
+import type { Metadata } from "next";
 import {
   Hero,
-  TrustBar,
   CategoryGrid,
-  SafetyStory,
   FeaturedTreatments,
-  LocalArea,
-  ReviewsStrip,
-  HomeFAQ,
+  LocationSection,
   BookCTA,
 } from "@/components/sections";
-import type { Metadata } from "next";
+import { ComingSoon } from "@/components/ComingSoon";
 import { JsonLd } from "@/components/snippets";
-import { HOME_FAQS, TEAM, teamBySlug } from "@/lib/site";
-import { getReviews } from "@/lib/featurable";
 import { pageMeta } from "@/lib/seo";
-import {
-  faqSchema,
-  jsonLd,
-  medicalBusinessEntity,
-  physicianSchema,
-} from "@/lib/schema";
+import { jsonLd } from "@/lib/schema";
+import { SITE_URL } from "@/lib/site";
+import { IS_OPEN, OPENING } from "@/lib/site-config";
 
-export const metadata: Metadata = pageMeta({
-  title: "Botox & Med Spa in West Des Moines, IA | Aesthetic Collective",
-  titleAbsolute: true, // brief's homepage title already includes the brand
-  description:
-    "ICU-trained professionals offering Botox, dermal fillers, laser treatments, and hormone therapy in West Des Moines, IA. Book your free consultation today.",
-  canonical: "/",
-});
+// Next strips the trailing slash from a root canonical, so the home page renders
+// its own <link> to match the sitemap's <loc> (https://www.ac-ankeny.com/).
+const withOwnCanonical = (m: Metadata): Metadata => ({ ...m, alternates: { canonical: null } });
 
-// Reviews shown on the homepage (ReviewsStrip count) — nested into the
-// MedicalBusiness entity's review[] so schema matches the visible cards.
-const HOME_REVIEW_COUNT = 3;
+// The home page is the whole site while SITE_STATUS = "coming-soon"
+// (src/lib/site-config.ts); every other URL redirects here (src/proxy.ts).
+export const metadata: Metadata = withOwnCanonical(IS_OPEN
+  ? pageMeta({
+      title: "Med Spa in Ankeny, IA | Aesthetic Collective",
+      titleAbsolute: true,
+      description:
+        "Aesthetic Collective Ankeny: Botox, dermal fillers, lip filler, facials & skin treatments, and functional medicine & wellness at 1345 SW Park Square Dr.",
+      canonical: "/",
+    })
+  : pageMeta({
+      title: "Coming Soon: Med Spa in Ankeny, IA | Aesthetic Collective",
+      titleAbsolute: true,
+      description: `Aesthetic Collective is opening in Ankeny, IA — ${OPENING} at 1345 SW Park Square Dr, Suite 102. Book at our West Des Moines location in the meantime.`,
+      canonical: "/",
+    }));
 
-export default async function HomePage() {
-  const { reviews, totalCount, averageRating } = await getReviews();
-  const shownReviews = reviews.slice(0, HOME_REVIEW_COUNT);
-  const darya = teamBySlug("darya-hansen") ?? TEAM[0];
+export default function HomePage() {
+  // The business node (name, URL, address only) is prepended by jsonLd().
+  if (!IS_OPEN) {
+    return (
+      <>
+        <link rel="canonical" href={`${SITE_URL}/`} />
+        <JsonLd data={jsonLd()} />
+        <ComingSoon />
+      </>
+    );
+  }
   return (
     <>
-      {/* The single, canonical MedicalBusiness entity is defined here (homepage
-          only), with live rating + nested reviews. Physician shares Dr. Hansen's
-          stable @id. Home has no BreadcrumbList per the brief. */}
-      <JsonLd
-        data={jsonLd(
-          medicalBusinessEntity(
-            { reviewCount: totalCount, rating: averageRating },
-            shownReviews.map((r) => ({ name: r.name, text: r.text, rating: r.rating }))
-          ),
-          physicianSchema(darya),
-          faqSchema(HOME_FAQS)
-        )}
-      />
+      <link rel="canonical" href={`${SITE_URL}/`} />
+      <JsonLd data={jsonLd()} />
       <Hero />
-      <TrustBar />
       <CategoryGrid />
       <FeaturedTreatments />
-      {/* Section order per the brief's MOVE notes: Why-Us → Reviews → Booking
-          CTA → FAQ → location/metro. */}
-      <SafetyStory />
-      <ReviewsStrip count={3} />
+      <LocationSection />
       <BookCTA />
-      <HomeFAQ faqs={HOME_FAQS} />
-      <LocalArea />
     </>
   );
 }

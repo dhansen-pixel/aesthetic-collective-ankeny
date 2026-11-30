@@ -4,8 +4,7 @@ import "./globals.css";
 import { SiteChrome } from "@/components/SiteChrome";
 import { GoogleTagManager, GTM_ID } from "@/components/GoogleTagManager";
 import { NAP, SITE_URL } from "@/lib/site";
-import { jsonLd, organizationSchema, websiteSchema } from "@/lib/schema";
-import { getReviewStats } from "@/lib/featurable";
+import { IS_OPEN } from "@/lib/site-config";
 import { OG_IMAGE_URL } from "@/lib/cloudinary";
 
 const figtree = Figtree({
@@ -15,50 +14,36 @@ const figtree = Figtree({
   display: "swap",
 });
 
+const DEFAULT_TITLE = "Med Spa in Ankeny, IA | Aesthetic Collective";
+const DEFAULT_DESCRIPTION =
+  "Aesthetic Collective Ankeny at 1345 SW Park Square Dr — injectables, facials & skin treatments, and functional medicine & wellness. Opening Spring 2027.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `Med Spa & Wellness in West Des Moines, IA | ${NAP.name}`,
+    default: DEFAULT_TITLE,
     template: `%s | ${NAP.name}`,
   },
-  description:
-    "Botox, fillers, laser, facials & hormone therapy by ICU-trained nurses at Aesthetic Collective in West Des Moines. Book your free consultation.",
+  description: DEFAULT_DESCRIPTION,
   applicationName: NAP.name,
-  keywords: [
-    "med spa west des moines",
-    "botox west des moines",
-    "dermal fillers west des moines",
-    "laser hair removal west des moines",
-    "microneedling des moines",
-    "hormone therapy des moines iowa",
-    "med spa near me",
-  ],
   authors: [{ name: NAP.name }],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: NAP.name,
-    title: `Med Spa & Wellness in West Des Moines, IA | ${NAP.name}`,
-    description:
-      "Botox, fillers, laser, facials & hormone therapy by ICU-trained nurses. Rated 5.0 on Google by West Des Moines patients.",
-    images: [
-      {
-        url: OG_IMAGE_URL,
-        width: 1200,
-        height: 630,
-        alt: `Inside ${NAP.name} — our West Des Moines med spa`,
-      },
-    ],
+    siteName: NAP.locationName,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: NAP.locationName }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Med Spa & Wellness in West Des Moines, IA | ${NAP.name}`,
-    description:
-      "Botox, fillers, laser, facials & hormone therapy by ICU-trained nurses in West Des Moines.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     images: [OG_IMAGE_URL],
   },
+  // Indexable in BOTH modes — the Coming Soon page should be discoverable.
   robots: {
     index: true,
     follow: true,
@@ -70,45 +55,32 @@ export const viewport = {
   themeColor: "#33342F",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { totalCount } = await getReviewStats();
   return (
     <html lang="en" className={figtree.variable}>
       <head>
-        {/* Resource hints for the critical third-party origins: Cloudinary (all
-            imagery incl. the LCP hero) and Google Tag Manager. preconnect warms
-            the TLS/DNS handshake; dns-prefetch is the fallback for older browsers. */}
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
       </head>
       <body>
-        {/* Google Tag Manager (noscript fallback) — must be immediately after
-            <body> opens, per GTM's install requirements. */}
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: jsonLd(organizationSchema(), websiteSchema()),
-          }}
-        />
+        {GTM_ID && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+            />
+          </noscript>
+        )}
         <GoogleTagManager />
-        {/* Header / Footer / welcome popup / booking script — rendered by
-            SiteChrome for main-site routes, and omitted on /lp/* landing pages
-            so those stay standalone (no main-site nav or links). */}
-        <SiteChrome reviewCount={totalCount}>{children}</SiteChrome>
+        {/* SITE_STATUS (src/lib/site-config.ts): Coming Soon renders its own
+            minimal page from app/page.tsx; the open site gets the full chrome. */}
+        {IS_OPEN ? <SiteChrome>{children}</SiteChrome> : children}
       </body>
     </html>
   );
