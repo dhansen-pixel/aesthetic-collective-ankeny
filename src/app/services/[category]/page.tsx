@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PageHero, ReviewsStrip, BookCTA } from "@/components/sections";
+import { PageHero, BookCTA } from "@/components/sections";
 import { JsonLd, ServiceCard } from "@/components/snippets";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { CATEGORIES, NAP, catBySlug, servicesInCat } from "@/lib/site";
@@ -38,11 +38,11 @@ export async function generateMetadata({
     });
   }
   return {
-    title: `${c.name} in West Des Moines, IA`,
+    title: `${c.name} in Ankeny, IA`,
     description: c.blurb,
     alternates: { canonical: `/services/${c.slug}` },
     openGraph: {
-      title: `${c.name} in West Des Moines, IA | ${NAP.name}`,
+      title: `${c.name} in Ankeny, IA | ${NAP.name}`,
       description: c.blurb,
       url: `/services/${c.slug}`,
     },
@@ -73,7 +73,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
       />
       <PageHero
         eyebrow="Services"
-        title={c.h1 ?? `${c.name} in West Des Moines`}
+        title={c.h1 ?? `${c.name} in Ankeny`}
         sub={c.subhead ?? c.blurb}
         publicId={c.img}
         showBookCta
@@ -129,7 +129,6 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
         </div>
       </section>
 
-      <ReviewsStrip count={3} />
       <BookCTA
         heading={c.ctaHeading ?? `Considering ${c.name.toLowerCase()}?`}
         sub={c.ctaSub}

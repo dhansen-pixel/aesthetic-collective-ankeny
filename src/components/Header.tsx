@@ -15,20 +15,18 @@ import {
   Phone,
   X,
 } from "lucide-react";
-import { CATEGORIES, LOCATIONS, NAP, servicesInCat } from "@/lib/site";
+import { CATEGORIES, NAP, servicesInCat, telHref } from "@/lib/site";
 import { Btn } from "./ui";
 import { BookButton } from "./BookButton";
 
-const NAV_LINKS = [
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services", menu: "services" as const },
-  { label: "Location", href: "/west-des-moines-med-spa", menu: "locations" as const },
-  { label: "Reviews", href: "/reviews" },
-  { label: "Financing", href: "/financing" },
-  { label: "Blog", href: "/blog" },
+// Ankeny: the open site is home, services, providers and contact/location only.
+const NAV_LINKS: { label: string; href: string; menu?: "services" | "locations" }[] = [
+  { label: "Services", href: "/services", menu: "services" },
+  { label: "Providers", href: "/team" },
+  { label: "Contact & Location", href: "/contact" },
 ];
 
-function UtilityBar({ reviewCount }: { reviewCount: number }) {
+function UtilityBar() {
   return (
     <div
       style={{
@@ -52,7 +50,7 @@ function UtilityBar({ reviewCount }: { reviewCount: number }) {
       >
         <div className="ac-utility-left" style={{ display: "flex", gap: 24, alignItems: "center", minWidth: 0 }}>
           <a
-            href={`tel:${NAP.phoneRaw}`}
+            href={telHref()}
             style={{
               color: "var(--ac-blush)",
               textDecoration: "none",
@@ -69,21 +67,11 @@ function UtilityBar({ reviewCount }: { reviewCount: number }) {
           <span className="ac-utility-dot" style={{ opacity: 0.5 }}>·</span>
           <span className="ac-utility-location" style={{ display: "flex", gap: 7, alignItems: "center", whiteSpace: "nowrap" }}>
             <MapPin size={14} color="rgba(255,255,255,.6)" strokeWidth={1.8} />
-            West Des Moines, IA
+            Ankeny, IA
           </span>
         </div>
         <div className="ac-utility-right" style={{ display: "flex", gap: 18, alignItems: "center" }}>
-          <span
-            className="ac-utility-rating"
-            style={{
-              letterSpacing: "1.5px",
-              textTransform: "uppercase",
-              fontSize: 12,
-              whiteSpace: "nowrap",
-            }}
-          >
-            5.0 ★ · {reviewCount} reviews
-          </span>
+          {NAP.instagram && (
           <a
             href={NAP.instagram}
             target="_blank"
@@ -93,6 +81,7 @@ function UtilityBar({ reviewCount }: { reviewCount: number }) {
           >
             <AtSign size={15} color="rgba(255,255,255,.7)" strokeWidth={1.8} />
           </a>
+          )}
         </div>
       </div>
     </div>
@@ -175,75 +164,7 @@ function MegaMenu({ onClose }: { onClose: () => void }) {
   );
 }
 
-function LocationsMenu({ onClose }: { onClose: () => void }) {
-  return (
-    <div
-      onMouseLeave={onClose}
-      style={{
-        // Anchored directly under the "Location" nav item (its parent <span>
-        // is position:relative). top spans the bar's bottom padding so there's
-        // no dead gap between the link and the menu — the mouse can travel down
-        // onto the links without the menu closing.
-        position: "absolute",
-        top: "calc(100% + 22px)",
-        left: "50%",
-        transform: "translateX(-50%)",
-        background: "#fff",
-        borderTop: "2px solid var(--ac-gold)",
-        boxShadow: "var(--ac-shadow-float)",
-        zIndex: 60,
-        minWidth: 240,
-        padding: "18px 0",
-      }}
-    >
-      {/* Transparent hover bridge: fills the gap between the trigger and the
-          menu so onMouseLeave doesn't fire while crossing into the dropdown. */}
-      <span
-        aria-hidden
-        style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          bottom: "100%",
-          height: 24,
-        }}
-      />
-      <Link
-        href="/west-des-moines-med-spa"
-        onClick={onClose}
-        style={{
-          display: "block",
-          padding: "10px 26px",
-          font: "600 14px/1 var(--ac-font)",
-          color: "var(--ac-ink)",
-          textDecoration: "none",
-        }}
-      >
-        West Des Moines (Main)
-      </Link>
-      <div style={{ height: 1, background: "var(--ac-border)", margin: "8px 26px" }} />
-      {LOCATIONS.map((l) => (
-        <Link
-          key={l.slug}
-          href={`/locations/${l.slug}`}
-          onClick={onClose}
-          className="ac-mega-link"
-          style={{
-            display: "block",
-            padding: "9px 26px",
-            font: "var(--ac-small)",
-            color: "var(--ac-ink)",
-            textDecoration: "none",
-          }}
-        >
-          Driving from {l.name}, Iowa
-        </Link>
-      ))}
-    </div>
-  );
-}
-
-export function Header({ reviewCount = NAP.reviewCount }: { reviewCount?: number }) {
+export function Header() {
   const [menu, setMenu] = useState<"services" | "locations" | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -277,7 +198,7 @@ export function Header({ reviewCount = NAP.reviewCount }: { reviewCount?: number
 
   return (
     <header style={{ position: "sticky", top: 0, zIndex: 50 }}>
-      <UtilityBar reviewCount={reviewCount} />
+      <UtilityBar />
       <div
         style={{
           position: "relative",
@@ -363,9 +284,6 @@ export function Header({ reviewCount = NAP.reviewCount }: { reviewCount?: number
                     {l.label}
                     {l.menu && <ChevronDown size={12} style={{ opacity: 0.8 }} />}
                   </Link>
-                  {isLocations && menu === "locations" && (
-                    <LocationsMenu onClose={() => setMenu(null)} />
-                  )}
                 </span>
               );
             })}
@@ -373,7 +291,7 @@ export function Header({ reviewCount = NAP.reviewCount }: { reviewCount?: number
 
           <div className="ac-nav-desktop" style={{ display: "flex", gap: 18, alignItems: "center" }}>
             <a
-              href={`tel:${NAP.phoneRaw}`}
+              href={telHref()}
               className="ac-nav-link"
               style={{
                 color: "var(--ac-cream-2)",
@@ -448,7 +366,6 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <Link href="/about" onClick={onClose} style={linkStyle}>About</Link>
 
         <button
           onClick={() => setOpen(open === "services" ? null : "services")}
@@ -471,30 +388,12 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
           </div>
         )}
 
-        <button
-          onClick={() => setOpen(open === "locations" ? null : "locations")}
-          style={{ ...linkStyle, background: "none", border: 0, textAlign: "left", cursor: "pointer", display: "flex", justifyContent: "space-between" }}
-        >
-          Location <ChevronDown size={18} style={{ transform: open === "locations" ? "rotate(180deg)" : "none", transition: "transform .3s" }} />
-        </button>
-        {open === "locations" && (
-          <div style={{ paddingLeft: 14, marginBottom: 8 }}>
-            <Link href="/west-des-moines-med-spa" onClick={onClose} style={{ ...linkStyle, padding: "7px 0", fontSize: 15 }}>West Des Moines (Main)</Link>
-            {LOCATIONS.map((l) => (
-              <Link key={l.slug} href={`/locations/${l.slug}`} onClick={onClose} style={{ ...linkStyle, padding: "7px 0", fontSize: 15, color: "rgba(255,255,255,.8)" }}>Driving from {l.name}, Iowa</Link>
-            ))}
-          </div>
-        )}
-
-        <Link href="/reviews" onClick={onClose} style={linkStyle}>Reviews</Link>
-        <Link href="/financing" onClick={onClose} style={linkStyle}>Financing</Link>
-        <Link href="/blog" onClick={onClose} style={linkStyle}>Blog</Link>
-        <Link href="/faq" onClick={onClose} style={linkStyle}>FAQ</Link>
-        <Link href="/contact" onClick={onClose} style={linkStyle}>Contact</Link>
+        <Link href="/team" onClick={onClose} style={linkStyle}>Providers</Link>
+        <Link href="/contact" onClick={onClose} style={linkStyle}>Contact &amp; Location</Link>
 
         <div style={{ display: "flex", gap: 14, marginTop: 18, flexWrap: "wrap" }}>
           <BookButton variant="primary" style={{ flex: 1 }}>Book Now</BookButton>
-          <Btn variant="outline-light" href={`tel:${NAP.phoneRaw}`} external style={{ flex: 1 }}>Call Us</Btn>
+          <Btn variant="outline-light" href={telHref()} external style={{ flex: 1 }}>Call Us</Btn>
         </div>
       </div>
     </div>

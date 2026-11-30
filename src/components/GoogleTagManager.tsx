@@ -1,13 +1,14 @@
 // GoogleTagManager.tsx — loads the GTM container (client-side) via next/script.
-// Matches the project's existing third-party pattern (see BoulevardScript).
-// The companion <noscript> iframe is rendered directly in the root layout right
-// after <body> opens (a component can't inject there). Container: GTM-MCCVMX68.
+// Ankeny: renders nothing until LAUNCH.gtmId is set in site-config.ts (the West
+// Des Moines container is deliberately not reused, so its analytics stay clean).
 
 import Script from "next/script";
+import { LAUNCH } from "@/lib/site-config";
 
-export const GTM_ID = "GTM-MCCVMX68";
+export const GTM_ID = LAUNCH.gtmId;
 
 export function GoogleTagManager() {
+  if (!GTM_ID) return null;
   return (
     <Script
       id="gtm-base"

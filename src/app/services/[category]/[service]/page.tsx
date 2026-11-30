@@ -2,16 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, MapPin } from "lucide-react";
-import { PageHero, ReviewsStrip, BookCTA } from "@/components/sections";
+import { PageHero, BookCTA } from "@/components/sections";
 import { JsonLd } from "@/components/snippets";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { CldCover } from "@/components/CldImage";
 import { BookButton } from "@/components/BookButton";
-import { PayBadges } from "@/components/PayBadges";
 import {
-  CONTENT_REVIEWED,
-  MEDICAL_REVIEWER,
   NAP,
+  telHref,
   SERVICES,
   SERVICE_BY_SLUG,
   catBySlug,
@@ -49,18 +47,18 @@ export async function generateMetadata({
       titleAbsolute: true, // brief titles already include the brand
       description:
         s.metaDescription ??
-        `${s.tagline} ${s.name} at ${NAP.name}, West Des Moines. Book a free consultation.`,
+        `${s.tagline} ${s.name} at ${NAP.locationName}, Ankeny, IA.`,
       canonical: `/services/${s.cat}/${s.slug}`,
       image: ogImage,
     });
   }
   return {
-    title: `${s.name} in West Des Moines, IA`,
-    description: `${s.tagline} ${s.name} at ${NAP.name}, West Des Moines. Book a free consultation.`,
+    title: `${s.name} in Ankeny, IA`,
+    description: `${s.tagline} ${s.name} at ${NAP.locationName}, Ankeny, IA.`,
     alternates: { canonical: `/services/${s.cat}/${s.slug}` },
     openGraph: {
-      title: `${s.name} in West Des Moines, IA | ${NAP.name}`,
-      description: `${s.tagline} Performed by ICU-trained nurses in West Des Moines.`,
+      title: `${s.name} in Ankeny, IA | ${NAP.name}`,
+      description: `${s.tagline} ${s.name} at ${NAP.locationName}.`,
       url: `/services/${s.cat}/${s.slug}`,
       images: [{ url: ogImage, width: 1200, height: 630, alt: `${s.name} at ${NAP.name}` }],
     },
@@ -129,7 +127,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
       />
       <PageHero
         eyebrow={c.name}
-        title={`${s.name} in West Des Moines`}
+        title={`${s.name} in Ankeny`}
         sub={s.subhead ?? s.tagline}
         publicId={s.img}
         showBookCta
@@ -154,20 +152,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 48 }}>
-          {/* Clinical-accountability line (E-E-A-T): who stands behind the copy
-              and when it was last reviewed. Data lives in site.ts. */}
-          <p
-            style={{
-              font: "var(--ac-small)",
-              color: "var(--ac-muted)",
-              margin: 0,
-              paddingBottom: 18,
-              borderBottom: "1px solid var(--ac-border)",
-            }}
-          >
-            Medically reviewed by {MEDICAL_REVIEWER.name}, {MEDICAL_REVIEWER.credentials} —{" "}
-            {MEDICAL_REVIEWER.role} · Last updated {CONTENT_REVIEWED}
-          </p>
+          {/* TODO: the West Des Moines pages show "Medically reviewed by <Medical
+              Director> · Last updated <date>". Ankeny's medical reviewer hasn't
+              been confirmed, so the line is omitted until it is. */}
 
           <Block title={s.whatIsTitle ?? `What is ${s.name}?`}>
             {s.whatIs && s.whatIs.length > 0 ? (
@@ -299,9 +286,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
               plan around your goals.
             </p>
             <BookButton variant="primary">Book This Treatment</BookButton>
-            <a href={`tel:${NAP.phoneRaw}`} className="ac-btn ac-btn--outline">Call {NAP.phone}</a>
-            {/* Financing reassurance right at the booking decision point. */}
-            <PayBadges size="sm" label="Buy now, pay later with" align="flex-start" />
+            <a href={telHref()} className="ac-btn ac-btn--outline">Call {NAP.phone}</a>
             <div
               style={{
                 borderTop: "1px solid var(--ac-border)",
@@ -325,7 +310,6 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
         </aside>
       </section>
 
-      <ReviewsStrip count={3} />
       <BookCTA
         heading={s.ctaHeading ?? `Book your ${s.name.toLowerCase()}`}
         sub={s.ctaSub}

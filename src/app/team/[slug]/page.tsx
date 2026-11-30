@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AtSign, MapPin } from "lucide-react";
-import { ReviewsStrip, BookCTA } from "@/components/sections";
+import { BookCTA } from "@/components/sections";
 import { JsonLd } from "@/components/snippets";
 import { BookButton } from "@/components/BookButton";
-import { PayBadges } from "@/components/PayBadges";
-import { NAP, TEAM, teamBySlug } from "@/lib/site";
-import { cld, cldOgCard } from "@/lib/cloudinary";
+import { NAP, TEAM, teamBySlug, telHref } from "@/lib/site";
+import { cld, cldOgCard, OG_IMAGE_URL } from "@/lib/cloudinary";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd, personSchema } from "@/lib/schema";
 
@@ -33,9 +32,6 @@ const TAG_LINKS: Record<string, string> = {
   "Facial Balancing": "/services/injectables/dermal-fillers",
   Injectables: "/services/injectables",
   Regenerative: "/services/injectables/rejuvenation-therapies",
-  BBL: "/services/laser-treatments/bbl-photofacial",
-  Laser: "/services/laser-treatments",
-  Lasers: "/services/laser-treatments",
   Microneedling: "/services/skincare/medical-microneedling",
   "Medical Microneedling": "/services/skincare/medical-microneedling",
   Facials: "/services/skincare/custom-facials",
@@ -52,11 +48,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const creds = m.credentials ? `, ${m.credentials}` : "";
   const desc = m.bio.length > 152 ? `${m.bio.slice(0, 152).replace(/\s+\S*$/, "")}…` : m.bio;
   return pageMeta({
-    title: `${m.name}${creds} — ${m.role} | Aesthetic Collective`,
+    // ≤ 60 chars: "Allie Arthur, BSN, RN | Aesthetic Collective Ankeny" (52).
+    title: `${m.name}${creds} | ${NAP.locationName}`,
     titleAbsolute: true,
-    description: desc,
+    description: m.bio.startsWith("TODO")
+      ? `${m.name}, provider at ${NAP.locationName} in Ankeny, IA.`
+      : desc,
     canonical: `/team/${m.slug}`,
-    image: cldOgCard(m.photo),
+    image: m.photo ? cldOgCard(m.photo) : OG_IMAGE_URL,
   });
 }
 
@@ -65,7 +64,10 @@ export default async function TeamMemberPage({ params }: { params: Promise<Param
   const m = teamBySlug(slug);
   if (!m) notFound();
 
-  const portrait = cld(m.photo, { w: 900, h: 1100, crop: "fill", gravity: "face" });
+  // Providers without a headshot yet (m.photo === "") show the brand mark.
+  const portrait = m.photo
+    ? cld(m.photo, { w: 900, h: 1100, crop: "fill", gravity: "face" })
+    : "/brand/logo-ac-mono.svg";
   const firstName = m.name.split(" ")[0];
 
   return (
@@ -99,8 +101,15 @@ export default async function TeamMemberPage({ params }: { params: Promise<Param
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={portrait}
-              alt={`${m.name}, ${m.credentials || m.role} at Aesthetic Collective in West Des Moines`}
-              style={{ width: "100%", height: "auto", display: "block", aspectRatio: "9 / 11", objectFit: "cover" }}
+              alt={m.photo ? `${m.name}, ${m.credentials || m.role} at Aesthetic Collective Ankeny` : `TODO: photo of ${m.name}`}
+              style={{
+                width: "100%",
+                height: "auto",
+                display: "block",
+                aspectRatio: "9 / 11",
+                objectFit: m.photo ? "cover" : "contain",
+                ...(m.photo ? {} : { padding: "25%", background: "var(--ac-cream)", boxSizing: "border-box" }),
+              }}
             />
           </div>
         </div>
@@ -126,7 +135,7 @@ export default async function TeamMemberPage({ params }: { params: Promise<Param
               )}
             </h1>
             <div style={{ font: "700 13px/1.4 var(--ac-font)", letterSpacing: "2px", textTransform: "uppercase", color: "var(--ac-muted)" }}>
-              {m.role} · Aesthetic Collective, West Des Moines
+              {m.role} · Aesthetic Collective, Ankeny
             </div>
             {m.note && (
               <div style={{ font: "italic 300 14px/1.4 var(--ac-font)", color: "var(--ac-muted)" }}>{m.note}</div>
@@ -177,9 +186,8 @@ export default async function TeamMemberPage({ params }: { params: Promise<Param
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
               <BookButton variant="primary">Book a Consultation</BookButton>
-              <a href={`tel:${NAP.phoneRaw}`} className="ac-btn ac-btn--outline">Call {NAP.phone}</a>
+              <a href={telHref()} className="ac-btn ac-btn--outline">Call {NAP.phone}</a>
             </div>
-            <PayBadges size="sm" label="Buy now, pay later with" align="flex-start" />
             <div style={{ display: "flex", gap: 8, alignItems: "center", font: "var(--ac-small)", color: "var(--ac-body)" }}>
               <MapPin size={15} color="var(--ac-gold)" />
               {NAP.street}, {NAP.city}, {NAP.state}
@@ -188,10 +196,9 @@ export default async function TeamMemberPage({ params }: { params: Promise<Param
         </div>
       </section>
 
-      <ReviewsStrip count={3} />
       <BookCTA
         heading={m.group === "Operations" ? "Come say hello" : `Book with ${firstName}`}
-        sub="Complimentary consultations, transparent pricing, and a plan built around your goals."
+        sub="Book your visit at Aesthetic Collective Ankeny."
       />
     </>
   );
