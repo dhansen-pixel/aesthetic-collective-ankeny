@@ -152,9 +152,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 48 }}>
-          {/* TODO: the West Des Moines pages show "Medically reviewed by <Medical
-              Director> · Last updated <date>". Ankeny's medical reviewer hasn't
-              been confirmed, so the line is omitted until it is. */}
+          {/* No "Medically reviewed by …" line on the Ankeny site (client
+              decision, Nov 2026) — unlike the West Des Moines pages. */}
 
           <Block title={s.whatIsTitle ?? `What is ${s.name}?`}>
             {s.whatIs && s.whatIs.length > 0 ? (

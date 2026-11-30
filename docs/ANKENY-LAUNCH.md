@@ -7,7 +7,7 @@
 | `hours` | Ankeny hours (one string per line) | footer, contact, location section |
 | `bookingUrl` | Ankeny online-booking link (e.g. Boulevard) | every Book button ("TODO: booking link") |
 | `email` | Ankeny email (optional) | hidden until set |
-| `instagram` | Ankeny Instagram (optional) | hidden until set |
+| `instagram` | ✅ set: @aestheticcollectiveankeny | Coming Soon page, header, footer, schema `sameAs` |
 | `gtmId` | Google Tag Manager container ID | GTM not loaded until set |
 
 ## 2. Content questions (in code as `TODO` comments)
@@ -16,10 +16,9 @@
 - **Providers**: roles confirmed (Allie + Diana injectors, Jaclyn esthetician). Their
   bios are verbatim WDM bios; Allie's and Jaclyn's mention laser services, which
   Ankeny won't offer — edit if you want Ankeny-specific bios.
-- **Medical reviewer**: WDM service pages say "Medically reviewed by <Medical
-  Director>". Who should it be for Ankeny? (Line is omitted until confirmed.)
-- **Claims in the copied WDM service copy** (kept verbatim, please confirm for
-  Ankeny): "ICU-trained nurses and nurse practitioners", "complimentary consultation".
+- **Medical reviewer**: decided — no "Medically reviewed by" line on Ankeny pages.
+- **Service copy claims**: confirmed for Ankeny — "ICU-trained" and "complimentary
+  consultation" stay as written.
 - **Pricing**: decided — no per-unit Botox price on the Ankeny site (WDM's "$12 per
   unit" lines were removed).
 - **Photos**: hero, page heroes and OG image use WDM treatment photos (no WDM interior

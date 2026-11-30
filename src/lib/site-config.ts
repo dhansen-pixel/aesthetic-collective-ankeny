@@ -34,8 +34,8 @@ export const LAUNCH = {
   bookingUrl: null as string | null,
   /** TODO: Ankeny contact email, if it has its own. */
   email: null as string | null,
-  /** TODO: Ankeny Instagram URL, if it has its own. */
-  instagram: null as string | null,
+  /** Ankeny Instagram (@aestheticcollectiveankeny). */
+  instagram: "https://www.instagram.com/aestheticcollectiveankeny/" as string | null,
   /** TODO: Google Tag Manager container ID for Ankeny (e.g. "GTM-XXXXXXX"). */
   gtmId: null as string | null,
 } as const;
