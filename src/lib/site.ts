@@ -1235,9 +1235,11 @@ export type TeamMember = {
 };
 
 /**
- * Ankeny providers. Bios + photos are reused verbatim from the West Des Moines
- * site. TODO: confirm each person's Ankeny role/availability; Mia's details
- * don't exist on any of our sites yet (see the placeholder entry).
+ * Ankeny team. Roles confirmed by the client (Nov 2026): Allie Arthur and Diana
+ * Cavan — injectors; Jaclyn Campioni — esthetician; Mia Mattingly — Client
+ * Coordinator. Bios + photos are reused verbatim from the West Des Moines site.
+ * TODO: Mia's headshot + bio; Allie's and Jaclyn's WDM bios mention laser
+ * services, which Ankeny doesn't offer.
  */
 export const TEAM: TeamMember[] = [
   {
@@ -1274,13 +1276,12 @@ export const TEAM: TeamMember[] = [
     tags: ["Laser", "Microneedling", "Hydrafacials", "Acne"],
   },
   {
-    // TODO: Mia's full name, credentials, role, bio and photo. No record of Mia
-    // exists on the West Des Moines or Plano sites, so nothing is filled in.
-    slug: "mia",
-    name: "Mia",
+    // Client Coordinator (confirmed). TODO: headshot (to come) and a short bio.
+    slug: "mia-mattingly",
+    name: "Mia Mattingly",
     credentials: "",
-    role: todo("Mia's role"),
-    group: "Injectors",
+    role: "Client Coordinator",
+    group: "Operations",
     photo: TEAM_PHOTO_PLACEHOLDER,
     bio: todo("Mia's bio"),
     tags: [],

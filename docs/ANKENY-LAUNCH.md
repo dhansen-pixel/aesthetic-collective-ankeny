@@ -11,10 +11,11 @@
 | `gtmId` | Google Tag Manager container ID | GTM not loaded until set |
 
 ## 2. Content questions (in code as `TODO` comments)
-- **Mia** (`src/lib/site.ts`, TEAM): full name, credentials, role, bio, headshot —
-  no record of Mia exists on the WDM or Plano sites.
-- **Providers**: confirm Allie, Diana and Jaclyn's roles/availability at Ankeny.
-  Their bios are verbatim WDM bios and mention laser services, which Ankeny won't offer.
+- **Mia Mattingly, Client Coordinator** (`src/lib/site.ts`, TEAM): headshot (coming
+  later — the brand mark shows until then) and a short bio.
+- **Providers**: roles confirmed (Allie + Diana injectors, Jaclyn esthetician). Their
+  bios are verbatim WDM bios; Allie's and Jaclyn's mention laser services, which
+  Ankeny won't offer — edit if you want Ankeny-specific bios.
 - **Medical reviewer**: WDM service pages say "Medically reviewed by <Medical
   Director>". Who should it be for Ankeny? (Line is omitted until confirmed.)
 - **Claims in the copied WDM service copy** (kept verbatim, please confirm for
