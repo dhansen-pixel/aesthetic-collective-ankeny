@@ -7,11 +7,11 @@
 // design tokens/components so it matches the main site exactly.
 
 import Image from "next/image";
-import { MapPin, Phone } from "lucide-react";
+import { AtSign, MapPin, Phone } from "lucide-react";
 import { Btn, Eyebrow, Rule } from "./ui";
 import { MapEmbed } from "./MapEmbed";
 import { NAP } from "@/lib/site";
-import { OPENING, WDM } from "@/lib/site-config";
+import { LAUNCH, OPENING, WDM } from "@/lib/site-config";
 
 export function ComingSoon() {
   return (
@@ -62,6 +62,25 @@ export function ComingSoon() {
               {NAP.street}, {NAP.city}, {NAP.state} {NAP.zip}
             </span>
           </a>
+          {LAUNCH.instagram && (
+            <a
+              href={LAUNCH.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex",
+                gap: 8,
+                alignItems: "center",
+                font: "var(--ac-small)",
+                color: "var(--ac-blush)",
+                textDecoration: "none",
+                letterSpacing: ".5px",
+              }}
+            >
+              <AtSign size={16} strokeWidth={1.8} style={{ flex: "none" }} />
+              Follow @aestheticcollectiveankeny
+            </a>
+          )}
         </div>
       </section>
 

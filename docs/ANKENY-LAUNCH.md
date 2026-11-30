@@ -7,7 +7,7 @@
 | `hours` | Ankeny hours (one string per line) | footer, contact, location section |
 | `bookingUrl` | Ankeny online-booking link (e.g. Boulevard) | every Book button ("TODO: booking link") |
 | `email` | Ankeny email (optional) | hidden until set |
-| `instagram` | Ankeny Instagram (optional) | hidden until set |
+| `instagram` | ✅ set: @aestheticcollectiveankeny | Coming Soon page, header, footer, schema `sameAs` |
 | `gtmId` | Google Tag Manager container ID | GTM not loaded until set |
 
 ## 2. Content questions (in code as `TODO` comments)
