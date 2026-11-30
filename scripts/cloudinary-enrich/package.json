@@ -1,0 +1,6 @@
+{
+  "name": "cloudinary-enrich",
+  "private": true,
+  "type": "module",
+  "description": "Cloudinary AI Vision asset enrichment CLI (admin tool, not part of the Next app)."
+}

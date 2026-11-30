@@ -1,0 +1,198 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { AtSign, MapPin } from "lucide-react";
+import { ReviewsStrip, BookCTA } from "@/components/sections";
+import { JsonLd } from "@/components/snippets";
+import { BookButton } from "@/components/BookButton";
+import { PayBadges } from "@/components/PayBadges";
+import { NAP, TEAM, teamBySlug } from "@/lib/site";
+import { cld, cldOgCard } from "@/lib/cloudinary";
+import { pageMeta } from "@/lib/seo";
+import { breadcrumbSchema, jsonLd, personSchema } from "@/lib/schema";
+
+// /team/<slug> — individual provider bio page. A medical trust-signal (E-E-A-T)
+// page: the provider's real name, credentials, role, photo, bio, and specialty
+// links to the services they perform. Person JSON-LD via personSchema (Dr.
+// Hansen keeps her stable DR_HANSEN_ID there).
+
+type Params = { slug: string };
+
+export function generateStaticParams() {
+  return TEAM.map((m) => ({ slug: m.slug }));
+}
+
+// Specialty chips that map cleanly to a service page become internal links;
+// anything unmapped renders as a plain chip.
+const TAG_LINKS: Record<string, string> = {
+  Botox: "/services/injectables/botox-dysport-xeomin",
+  Neurotoxins: "/services/injectables/botox-dysport-xeomin",
+  "Dermal Fillers": "/services/injectables/dermal-fillers",
+  Fillers: "/services/injectables/dermal-fillers",
+  Sculptra: "/services/injectables/dermal-fillers",
+  "Facial Balancing": "/services/injectables/dermal-fillers",
+  Injectables: "/services/injectables",
+  Regenerative: "/services/injectables/rejuvenation-therapies",
+  BBL: "/services/laser-treatments/bbl-photofacial",
+  Laser: "/services/laser-treatments",
+  Lasers: "/services/laser-treatments",
+  Microneedling: "/services/skincare/medical-microneedling",
+  "Medical Microneedling": "/services/skincare/medical-microneedling",
+  Facials: "/services/skincare/custom-facials",
+  Hydrafacials: "/services/skincare",
+  Skincare: "/services/skincare",
+  Acne: "/services/skincare",
+  "Weight Loss": "/services/functional-medicine",
+};
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { slug } = await params;
+  const m = teamBySlug(slug);
+  if (!m) return {};
+  const creds = m.credentials ? `, ${m.credentials}` : "";
+  const desc = m.bio.length > 152 ? `${m.bio.slice(0, 152).replace(/\s+\S*$/, "")}…` : m.bio;
+  return pageMeta({
+    title: `${m.name}${creds} — ${m.role} | Aesthetic Collective`,
+    titleAbsolute: true,
+    description: desc,
+    canonical: `/team/${m.slug}`,
+    image: cldOgCard(m.photo),
+  });
+}
+
+export default async function TeamMemberPage({ params }: { params: Promise<Params> }) {
+  const { slug } = await params;
+  const m = teamBySlug(slug);
+  if (!m) notFound();
+
+  const portrait = cld(m.photo, { w: 900, h: 1100, crop: "fill", gravity: "face" });
+  const firstName = m.name.split(" ")[0];
+
+  return (
+    <>
+      <JsonLd
+        data={jsonLd(
+          personSchema(m),
+          breadcrumbSchema([
+            { label: "Home", href: "/" },
+            { label: "Team", href: "/team" },
+            { label: m.name, href: `/team/${m.slug}` },
+          ])
+        )}
+      />
+
+      <section
+        className="ac-detail-grid"
+        style={{
+          maxWidth: 1400,
+          margin: "0 auto",
+          padding: "var(--ac-space-6) var(--ac-gutter) var(--ac-space-7)",
+          display: "grid",
+          gridTemplateColumns: "1fr 1.4fr",
+          gap: 64,
+          alignItems: "start",
+        }}
+      >
+        {/* Portrait */}
+        <div style={{ position: "relative" }}>
+          <div className="ac-card" style={{ padding: 0, overflow: "hidden" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={portrait}
+              alt={`${m.name}, ${m.credentials || m.role} at Aesthetic Collective in West Des Moines`}
+              style={{ width: "100%", height: "auto", display: "block", aspectRatio: "9 / 11", objectFit: "cover" }}
+            />
+          </div>
+        </div>
+
+        {/* Bio */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+          <nav aria-label="Breadcrumb" style={{ font: "var(--ac-meta)", color: "var(--ac-muted)", textTransform: "uppercase", letterSpacing: "2px" }}>
+            <Link href="/" style={{ color: "inherit", textDecoration: "none" }}>Home</Link>
+            {" / "}
+            <Link href="/team" style={{ color: "inherit", textDecoration: "none" }}>Team</Link>
+            {" / "}
+            <span style={{ color: "var(--ac-gold)" }}>{m.name}</span>
+          </nav>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <h1 style={{ font: "var(--ac-h1, 300 clamp(34px,4vw,52px)/1.1 var(--ac-font))", color: "var(--ac-ink)", margin: 0 }}>
+              {m.name}
+              {m.credentials && (
+                <span style={{ font: "600 0.42em/1 var(--ac-font)", color: "var(--ac-gold)", letterSpacing: "1px" }}>
+                  {" "}
+                  {m.credentials}
+                </span>
+              )}
+            </h1>
+            <div style={{ font: "700 13px/1.4 var(--ac-font)", letterSpacing: "2px", textTransform: "uppercase", color: "var(--ac-muted)" }}>
+              {m.role} · Aesthetic Collective, West Des Moines
+            </div>
+            {m.note && (
+              <div style={{ font: "italic 300 14px/1.4 var(--ac-font)", color: "var(--ac-muted)" }}>{m.note}</div>
+            )}
+          </div>
+
+          <hr className="ac-rule" />
+
+          <p style={{ font: "var(--ac-lead)", color: "var(--ac-body)", margin: 0 }}>{m.bio}</p>
+
+          {m.tags.length > 0 && (
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <div style={{ font: "600 13px/1 var(--ac-font)", letterSpacing: "2px", textTransform: "uppercase", color: "var(--ac-muted)" }}>
+                Specialties
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {m.tags.map((t) =>
+                  TAG_LINKS[t] ? (
+                    <Link key={t} href={TAG_LINKS[t]} className="ac-team-chip" style={{ textDecoration: "none", color: "var(--ac-ink)" }}>
+                      {t} →
+                    </Link>
+                  ) : (
+                    <span key={t} className="ac-team-chip">
+                      {t}
+                    </span>
+                  )
+                )}
+              </div>
+            </div>
+          )}
+
+          {m.instagram && (
+            <a
+              href={m.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ display: "inline-flex", alignItems: "center", gap: 8, font: "600 14px/1 var(--ac-font)", color: "var(--ac-gold)", textDecoration: "none", alignSelf: "flex-start" }}
+            >
+              <AtSign size={16} strokeWidth={1.8} /> Follow {firstName} on Instagram
+            </a>
+          )}
+
+          {/* Booking card */}
+          <div className="ac-card ac-card--bordered" style={{ padding: 28, display: "flex", flexDirection: "column", gap: 16, marginTop: 10 }}>
+            <p style={{ font: "var(--ac-small)", color: "var(--ac-body)", margin: 0 }}>
+              Every visit starts with a complimentary consultation — tell us your goals and{" "}
+              {m.group === "Operations" ? "our team" : firstName} will help build your plan.
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+              <BookButton variant="primary">Book a Consultation</BookButton>
+              <a href={`tel:${NAP.phoneRaw}`} className="ac-btn ac-btn--outline">Call {NAP.phone}</a>
+            </div>
+            <PayBadges size="sm" label="Buy now, pay later with" align="flex-start" />
+            <div style={{ display: "flex", gap: 8, alignItems: "center", font: "var(--ac-small)", color: "var(--ac-body)" }}>
+              <MapPin size={15} color="var(--ac-gold)" />
+              {NAP.street}, {NAP.city}, {NAP.state}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ReviewsStrip count={3} />
+      <BookCTA
+        heading={m.group === "Operations" ? "Come say hello" : `Book with ${firstName}`}
+        sub="Complimentary consultations, transparent pricing, and a plan built around your goals."
+      />
+    </>
+  );
+}

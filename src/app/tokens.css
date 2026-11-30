@@ -1,0 +1,126 @@
+/* ============================================================
+   AESTHETIC COLLECTIVE — Design Tokens
+   Colors + Typography for the brand's web surfaces.
+   Source of truth: the Claude Design handoff (applied design) + brand logos.
+   Typeface: Figtree, self-hosted via next/font (var: --font-figtree).
+   ============================================================ */
+
+:root {
+  /* ---------- BRAND PALETTE ---------- */
+  /* Warm darks — structure, headings, dark surfaces */
+  --ac-ink:        #33342F;   /* warm charcoal — primary dark: headings, dark sections, borders */
+  --ac-charcoal:   #33342F;   /* alias of --ac-ink */
+  --ac-navy:       #33342F;   /* deprecated alias (was navy) → warm charcoal */
+  --ac-navy-deep:  #292A26;   /* deepest charcoal (utility bar) */
+
+  /* Warm tan — the signature accent family (from the logo) */
+  --ac-gold:       #BA9A87;   /* muted tan — primary accent: filled CTA, badges, rules */
+  --ac-tan:        #BA9A87;   /* canonical name for the accent */
+  --ac-gold-deep:  #CDB3A3;   /* lighter tan — hover / highlight */
+  --ac-tan-deep:   #A8826D;   /* deeper tan — pressed / emphasis */
+  --ac-blush:      #F3D6BE;   /* soft blush — accent text on dark, soft badges */
+  --ac-tan-logo:   #BB9A88;   /* logo tile mauve-tan */
+
+  /* Neutrals — surfaces, text, lines */
+  --ac-white:      #FFFFFF;
+  --ac-cream:      #F6F2E9;   /* warm canvas */
+  --ac-cream-2:    #FAF6F5;   /* logo cream / off-white */
+  --ac-body:       #6B6668;   /* body copy */
+  --ac-muted:      #B3ACA6;   /* muted text, eyebrow labels */
+  --ac-border:     #EAE6E7;   /* hairline borders, dividers */
+  --ac-surface-2:  #F4F4F1;   /* alt light surface */
+
+  /* ---------- TYPOGRAPHY ---------- */
+  --ac-font: var(--font-figtree), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Weights */
+  --ac-w-light: 300;   /* display & large headings — the luxury voice */
+  --ac-w-reg:   400;   /* body */
+  --ac-w-med:   500;   /* nav, meta */
+  --ac-w-semi:  600;   /* small headings, emphasis */
+  --ac-w-bold:  700;   /* eyebrow + button labels */
+
+  /* Type scale — 1.250 Major Third. Display weight is Light. */
+  --ac-display: var(--ac-w-light) 72px/80px var(--ac-font);  /* hero */
+  --ac-h1:      var(--ac-w-light) 56px/64px var(--ac-font);
+  --ac-h2:      var(--ac-w-light) 42px/50px var(--ac-font);
+  --ac-h3:      var(--ac-w-light) 28px/36px var(--ac-font);
+  --ac-h4:      var(--ac-w-semi)  21px/28px var(--ac-font);
+  --ac-lead:    var(--ac-w-reg)   21px/30px var(--ac-font);  /* intros / subheads */
+  --ac-body-f:  var(--ac-w-reg)   17px/28px var(--ac-font);  /* default copy */
+  --ac-small:   var(--ac-w-reg)   15px/24px var(--ac-font);
+  --ac-meta:    var(--ac-w-med)   14px/20px var(--ac-font);
+
+  /* Eyebrow / button label — uppercase, tracked */
+  --ac-label-size: 13px;
+  --ac-label-tracking: 2px;
+
+  /* ---------- SHAPE & DEPTH ---------- */
+  /* The brand is SHARP — buttons, cards, badges have square corners. */
+  --ac-radius: 0px;
+  --ac-radius-pill: 999px;     /* only avatars / circular nav dots */
+
+  --ac-shadow-card: 0 10px 30px rgba(0,0,0,0.10);
+  --ac-shadow-float: 0 20px 50px rgba(0,0,0,0.15);
+  --ac-shadow-soft: 0 8px 24px rgba(0,0,0,0.06);
+
+  /* ---------- SPACING ---------- */
+  /* 10px base rhythm; section padding is generous. */
+  --ac-space-1: 8px;
+  --ac-space-2: 16px;
+  --ac-space-3: 24px;
+  --ac-space-4: 40px;
+  --ac-space-5: 64px;
+  --ac-space-6: 80px;
+  --ac-space-7: 120px;        /* between major sections */
+  --ac-gutter: 40px;          /* page edge gutter */
+  --ac-maxw: 1400px;          /* content max width inside 1920 frame */
+
+  /* ---------- MOTION ---------- */
+  --ac-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ac-dur: 0.4s;
+}
+
+/* ============================================================
+   SEMANTIC TYPE CLASSES — apply directly in markup
+   ============================================================ */
+.ac-display { font: var(--ac-display); color: var(--ac-ink); letter-spacing: -0.5px; }
+.ac-h1 { font: var(--ac-h1); color: var(--ac-ink); }
+.ac-h2 { font: var(--ac-h2); color: var(--ac-ink); }
+.ac-h3 { font: var(--ac-h3); color: var(--ac-ink); }
+.ac-h4 { font: var(--ac-h4); color: var(--ac-ink); }
+.ac-lead { font: var(--ac-lead); color: var(--ac-body); }
+.ac-body { font: var(--ac-body-f); color: var(--ac-body); }
+.ac-small { font: var(--ac-small); color: var(--ac-body); }
+.ac-meta { font: var(--ac-meta); color: var(--ac-muted); }
+
+/* Eyebrow label — the recurring tracked, uppercase kicker */
+.ac-eyebrow {
+  font-family: var(--ac-font);
+  font-weight: var(--ac-w-bold);
+  font-size: var(--ac-label-size);
+  letter-spacing: var(--ac-label-tracking);
+  text-transform: uppercase;
+  color: var(--ac-gold);
+  line-height: 20px;
+}
+
+/* Display headings are often set UPPERCASE for section openers */
+.ac-display--caps,
+.ac-h1--caps,
+.ac-h2--caps { text-transform: uppercase; letter-spacing: 1px; }
+
+/* ============================================================
+   RESPONSIVE TYPE — scale display sizes down on smaller screens
+   ============================================================ */
+@media (max-width: 900px) {
+  :root {
+    --ac-display: var(--ac-w-light) 44px/50px var(--ac-font);
+    --ac-h1:      var(--ac-w-light) 38px/44px var(--ac-font);
+    --ac-h2:      var(--ac-w-light) 32px/40px var(--ac-font);
+    --ac-h3:      var(--ac-w-light) 24px/32px var(--ac-font);
+    --ac-gutter:  22px;
+    --ac-space-7: 72px;
+    --ac-space-6: 56px;
+  }
+}
