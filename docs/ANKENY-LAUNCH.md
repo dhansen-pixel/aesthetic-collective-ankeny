@@ -20,7 +20,8 @@
   Director>". Who should it be for Ankeny? (Line is omitted until confirmed.)
 - **Claims in the copied WDM service copy** (kept verbatim, please confirm for
   Ankeny): "ICU-trained nurses and nurse practitioners", "complimentary consultation".
-- **Pricing**: WDM's "Botox starts at $12 per unit" was removed; add Ankeny pricing if wanted.
+- **Pricing**: decided — no per-unit Botox price on the Ankeny site (WDM's "$12 per
+  unit" lines were removed).
 - **Photos**: hero, page heroes and OG image use WDM treatment photos (no WDM interior
   shots). Swap in Ankeny photos when available.
 - **Privacy policy**: an Ankeny privacy policy page (the WDM one names the WDM practice).

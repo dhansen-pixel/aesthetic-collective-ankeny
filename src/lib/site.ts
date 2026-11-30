@@ -277,8 +277,8 @@ export type Service = {
 
 export const SERVICES: Service[] = [
   {
-    // TODO: Ankeny pricing. The WDM "$12 per unit" line was removed (it is the
-    // West Des Moines price); add Ankeny's once confirmed, if you want it shown.
+    // No per-unit price on the Ankeny site (client decision, Nov 2026) — the WDM
+    // "$12 per unit" lines were removed on purpose; don't re-add them.
     slug: "botox-dysport-xeomin",
     cat: "injectables",
     name: "Botox, Dysport & Xeomin",
