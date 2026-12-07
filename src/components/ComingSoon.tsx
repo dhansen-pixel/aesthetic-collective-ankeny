@@ -13,6 +13,7 @@ import { OpeningListForm } from "./OpeningListForm";
 import { cld } from "@/lib/cloudinary";
 import { PRELAUNCH_SERVICES, PRELAUNCH_TEAM, prelaunchFaqs } from "@/lib/prelaunch";
 import { NAP } from "@/lib/site";
+import { openingListWebhookUrl } from "@/lib/opening-list";
 import { OPENING, WDM } from "@/lib/site-config";
 
 const sectionPad: CSSProperties = {
@@ -104,18 +105,37 @@ export function ComingSoon() {
       </section>
 
       <section id="opening-list" className="ac-prelaunch-section" style={{ background: "var(--ac-cream)" }}>
-        <div className="ac-split" style={{ ...sectionPad, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+        {openingListWebhookUrl() ? (
+          <div className="ac-split" style={{ ...sectionPad, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+              <Eyebrow>Opening list</Eyebrow>
+              <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Hear about the Ankeny opening</h2>
+              <Rule />
+              <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
+                Leave your name and email to join the Ankeny opening list. Phone is optional. Choose the services you
+                want to hear about.
+              </p>
+            </div>
+            <OpeningListForm />
+          </div>
+        ) : (
+          <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 18, maxWidth: 760 }}>
             <Eyebrow>Opening list</Eyebrow>
             <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Hear about the Ankeny opening</h2>
             <Rule />
             <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
-              Leave your name and email to join the Ankeny opening list. Phone is optional. Choose the services you
-              want to hear about.
+              Our Ankeny opening list is almost ready. In the meantime, you can book at West Des Moines,{" "}
+              <a href={WDM.bookUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--ac-navy)" }}>
+                {WDM.bookUrl}
+              </a>{" "}
+              or{" "}
+              <a href={`tel:${WDM.phoneRaw}`} style={{ color: "var(--ac-navy)" }}>
+                {WDM.phone}
+              </a>
+              .
             </p>
           </div>
-          <OpeningListForm />
-        </div>
+        )}
       </section>
 
       <section id="services" className="ac-prelaunch-section" style={{ background: "#fff" }}>

@@ -6,6 +6,7 @@
 //   - src/lib/site.ts — TEAM entries allie-arthur, diana-cavan, jaclyn-campioni
 //   - src/lib/cloudinary.ts — TEAM_PHOTO.allie, TEAM_PHOTO.diana, TEAM_PHOTO.jaclyn
 // Mia does not appear in that repo, so this page shows her first name only.
+// Allie's and Jaclyn's specialty sentences omit laser and HydraFacial.
 
 import { TEAM_PHOTO } from "./cloudinary";
 import { NAP } from "./site";
@@ -75,7 +76,7 @@ export const PRELAUNCH_TEAM: readonly PrelaunchPerson[] = [
     credentials: "BSN, RN",
     role: "Nurse Injector",
     photoId: TEAM_PHOTO.allie,
-    bio: "Allie is a detail-oriented nurse injector with 5+ years of patient care, most recently in the neonatal ICU. She specializes in neurotoxins, dermal fillers, laser services and microneedling — always with a careful, natural touch.",
+    bio: "Allie is a detail-oriented nurse injector with 5+ years of patient care, most recently in the neonatal ICU. She specializes in neurotoxins, dermal fillers and microneedling — always with a careful, natural touch.",
   },
   {
     id: "diana",
@@ -91,7 +92,7 @@ export const PRELAUNCH_TEAM: readonly PrelaunchPerson[] = [
     credentials: "LE",
     role: "Licensed Esthetician",
     photoId: TEAM_PHOTO.jaclyn,
-    bio: "Jaclyn is a licensed esthetician with a passion for helping patients feel confident in their own skin. A 2024 esthetics graduate, she specializes in laser treatments, microneedling and HydraFacials, along with custom facials and targeted care for acne-prone skin.",
+    bio: "Jaclyn is a licensed esthetician with a passion for helping patients feel confident in their own skin. A 2024 esthetics graduate, she specializes in microneedling, custom facials and targeted care for acne-prone skin.",
   },
   {
     id: "mia",
