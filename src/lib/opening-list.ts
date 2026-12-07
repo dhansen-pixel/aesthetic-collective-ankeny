@@ -1,11 +1,10 @@
 // Opening-list signup. Validates the coming-soon form and describes the JSON
 // posted to OPENING_LIST_WEBHOOK_URL. Nothing is stored in this app.
 //
-// West Des Moines and Plano collect leads with Tally embeds (form ids J9GGGJ
-// and 7RjEKZ) that stamp a `source` hidden field. Those forms belong to those
-// locations. There is no Ankeny Tally form in either repo, so this route is
-// the stand-in: same idea (a source tag on each submission), delivery left as
-// an env var until Darya points it at an HTTPS webhook she controls.
+// Darya's destination is a Google Sheet behind an Apps Script web app:
+// https://script.google.com/macros/s/<id>/exec?k=<key>
+// doPost appends a row, then Apps Script answers 302 to script.googleusercontent.com.
+// That redirect is a successful save. The route does not follow it.
 
 export const OPENING_LIST_SOURCE = "ankeny_opening_list";
 
@@ -166,6 +165,8 @@ function blockedHost(hostname: string): boolean {
 /**
  * HTTPS webhook from the environment. Empty, invalid, or private targets
  * count as "not configured" so the form never pretends a signup was saved.
+ * script.google.com is allowed. The query string, including Apps Script's `k`,
+ * is kept.
  */
 export function openingListWebhookUrl(env: NodeJS.ProcessEnv = process.env): string | null {
   const raw = env[OPENING_LIST_WEBHOOK_ENV]?.trim();
@@ -179,5 +180,32 @@ export function openingListWebhookUrl(env: NodeJS.ProcessEnv = process.env): str
   if (url.protocol !== "https:") return null;
   if (url.username || url.password) return null;
   if (blockedHost(url.hostname)) return null;
-  return url.toString();
+  return url.href;
+}
+
+/**
+ * Whether a webhook response means the signup was saved.
+ * Any 2xx counts. Apps Script's doPost then 302s to script.googleusercontent.com;
+ * that redirect counts only when the webhook host is script.google.com.
+ * Callers keep redirect: "manual" and do not follow Location.
+ */
+export function isOpeningListWebhookSuccess(webhookUrl: string, status: number, location: string | null): boolean {
+  if (status >= 200 && status < 300) return true;
+  if (status < 300 || status >= 400) return false;
+
+  let webhookHost: string;
+  try {
+    webhookHost = new URL(webhookUrl).hostname.toLowerCase();
+  } catch {
+    return false;
+  }
+  if (webhookHost !== "script.google.com") return false;
+  if (!location) return false;
+
+  try {
+    const redirected = new URL(location);
+    return redirected.hostname.toLowerCase().endsWith(".googleusercontent.com");
+  } catch {
+    return false;
+  }
 }

@@ -1,20 +1,19 @@
 // POST /api/opening-list
 //
 // Validates the coming-soon opening-list form and forwards one JSON object to
-// OPENING_LIST_WEBHOOK_URL. TODO (Darya): set that variable in the Vercel
-// project for Production and Preview, to an https:// endpoint you control that
-// accepts a JSON POST. Until it is set, this route does not store the
-// submission.
+// OPENING_LIST_WEBHOOK_URL. Darya sets that to the Google Apps Script web app
+// for the opening-list Sheet:
+// https://script.google.com/macros/s/<id>/exec?k=<key>
+// Until it is set, this route does not store the submission.
 //
-// Do not point it at the West Des Moines Tally form (J9GGGJ) or the Plano
-// Tally form (7RjEKZ). Those inboxes are for those locations, and a Tally
-// embed URL does not accept this JSON body.
-//
-// Each delivered body includes source: "ankeny_opening_list".
+// Apps Script doPost saves the row and replies 302 to script.googleusercontent.com.
+// redirect stays "manual": that 302 is success and is not followed. Any other
+// 3xx is a failure. Each delivered body includes source: "ankeny_opening_list".
 
 import { NextResponse } from "next/server";
 import {
   OPENING_LIST_RESULTS,
+  isOpeningListWebhookSuccess,
   openingListPayload,
   openingListWebhookUrl,
   parseOpeningList,
@@ -146,7 +145,7 @@ export async function POST(request: Request) {
       cache: "no-store",
       signal: ac.signal,
     });
-    if (res.status < 200 || res.status >= 300) {
+    if (!isOpeningListWebhookSuccess(webhook, res.status, res.headers.get("location"))) {
       console.error(`[opening-list] webhook responded ${res.status}. Submission was not confirmed.`);
       return respond(request, "error", 502);
     }
