@@ -9,9 +9,10 @@ import {
 import { ComingSoon } from "@/components/ComingSoon";
 import { JsonLd } from "@/components/snippets";
 import { pageMeta } from "@/lib/seo";
-import { jsonLd } from "@/lib/schema";
+import { PRELAUNCH_META_DESCRIPTION } from "@/lib/prelaunch";
+import { jsonLd, prelaunchJsonLd } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
-import { IS_OPEN, OPENING } from "@/lib/site-config";
+import { IS_OPEN } from "@/lib/site-config";
 
 // Next strips the trailing slash from a root canonical, so the home page renders
 // its own <link> to match the sitemap's <loc> (https://www.ac-ankeny.com/).
@@ -30,7 +31,7 @@ export const metadata: Metadata = withOwnCanonical(IS_OPEN
   : pageMeta({
       title: "Coming Soon: Med Spa in Ankeny, IA | Aesthetic Collective",
       titleAbsolute: true,
-      description: `Aesthetic Collective is opening in Ankeny, IA — ${OPENING} at 1345 SW Park Square Dr, Suite 102. Book at our West Des Moines location in the meantime.`,
+      description: PRELAUNCH_META_DESCRIPTION,
       canonical: "/",
     }));
 
@@ -40,7 +41,7 @@ export default function HomePage() {
     return (
       <>
         <link rel="canonical" href={`${SITE_URL}/`} />
-        <JsonLd data={jsonLd()} />
+        <JsonLd data={prelaunchJsonLd()} />
         <ComingSoon />
       </>
     );

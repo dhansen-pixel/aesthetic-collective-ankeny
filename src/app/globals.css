@@ -628,3 +628,103 @@ ul {
   .lp-tx-block--reverse .lp-tx-media { order: 0; }
   .lp-tx-copy { padding: 24px 22px 30px; }
 }
+
+/* ============================================================
+   COMING-SOON PRELAUNCH (opening list, services, team, FAQ)
+   ============================================================ */
+.ac-prelaunch-section { scroll-margin-top: 16px; }
+
+.ac-prelaunch-jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+}
+.ac-prelaunch-jump a {
+  color: var(--ac-blush);
+  font: var(--ac-small);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.ac-prelaunch-jump a:hover { color: #fff; }
+
+.ac-prelaunch-services,
+.ac-prelaunch-team {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.ac-prelaunch-team { align-items: start; }
+@media (max-width: 800px) {
+  .ac-prelaunch-services,
+  .ac-prelaunch-team { grid-template-columns: 1fr; }
+}
+
+.ac-interest-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ac-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--ac-border);
+  background: #fff;
+  cursor: pointer;
+  font: var(--ac-body-f);
+  color: var(--ac-ink);
+}
+.ac-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--ac-ink);
+}
+
+.ac-prelaunch-submit {
+  white-space: normal;
+  width: 100%;
+}
+
+/* Honeypot: off-screen, still in the tab-and-DOM order for naive bots. */
+.ac-hp {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ac-faq {
+  border-bottom: 1px solid var(--ac-border);
+}
+.ac-faq summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 48px;
+  padding: 18px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font: var(--ac-h4);
+  color: var(--ac-ink);
+}
+.ac-faq summary::-webkit-details-marker { display: none; }
+.ac-faq summary::after {
+  content: "+";
+  color: var(--ac-gold);
+  font-size: 22px;
+  line-height: 1;
+  flex: none;
+}
+.ac-faq[open] summary::after { content: "−"; }
