@@ -1,19 +1,51 @@
 // ComingSoon.tsx — the whole site while SITE_STATUS = "coming-soon".
 //
-// Deliberately simple: brand mark, "Coming Soon to Ankeny", the opening window,
-// the address + an embedded map, and — instead of a booking button — a link to
-// the West Des Moines site so people can book there in the meantime (WDM's
-// existing contact methods only; no new forms). Built entirely from the shared
-// design tokens/components so it matches the main site exactly.
+// Brand mark, opening window, address, opening-list signup, service preview,
+// team, FAQ, and a link to book at West Des Moines. No Ankeny phone, hours,
+// prices, or exact opening date.
 
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { MapPin, Phone } from "lucide-react";
 import { Btn, Eyebrow, Rule } from "./ui";
 import { MapEmbed } from "./MapEmbed";
+import { OpeningListForm } from "./OpeningListForm";
+import { cld } from "@/lib/cloudinary";
+import { PRELAUNCH_SERVICES, PRELAUNCH_TEAM, prelaunchFaqs } from "@/lib/prelaunch";
 import { NAP } from "@/lib/site";
+import { openingListWebhookUrl } from "@/lib/opening-list";
 import { OPENING, WDM } from "@/lib/site-config";
 
+const sectionPad: CSSProperties = {
+  maxWidth: 1100,
+  margin: "0 auto",
+  padding: "var(--ac-space-7) var(--ac-gutter)",
+};
+
+function FaqAnswer({ text }: { text: string }) {
+  if (!text.includes(WDM.bookUrl) || !text.includes(WDM.phone)) {
+    return <p style={{ margin: 0 }}>{text}</p>;
+  }
+  const [beforeUrl, afterUrl] = text.split(WDM.bookUrl);
+  const [between, afterPhone] = afterUrl.split(WDM.phone);
+  return (
+    <p style={{ margin: 0 }}>
+      {beforeUrl}
+      <a href={WDM.bookUrl} style={{ color: "var(--ac-navy)" }}>
+        {WDM.bookUrl}
+      </a>
+      {between}
+      <a href={`tel:${WDM.phoneRaw}`} style={{ color: "var(--ac-navy)" }}>
+        {WDM.phone}
+      </a>
+      {afterPhone}
+    </p>
+  );
+}
+
 export function ComingSoon() {
+  const faqs = prelaunchFaqs();
+
   return (
     <main>
       <section style={{ background: "var(--ac-ink)", color: "#fff" }}>
@@ -41,8 +73,9 @@ export function ComingSoon() {
           <Eyebrow color="var(--ac-blush)">Opening {OPENING}</Eyebrow>
           <h1 style={{ font: "var(--ac-h1)", color: "#fff", margin: 0 }}>Coming Soon to Ankeny</h1>
           <Rule style={{ margin: "0 auto" }} />
-          <p style={{ font: "var(--ac-lead)", color: "rgba(255,255,255,.85)", margin: 0, maxWidth: 620 }}>
-            Aesthetic Collective is opening its third location in Ankeny, Iowa — {OPENING}.
+          <p style={{ font: "var(--ac-lead)", color: "rgba(255,255,255,.85)", margin: 0, maxWidth: 640 }}>
+            Aesthetic Collective is opening its third location in Ankeny, Iowa — {OPENING}. Join the opening list,
+            or book at West Des Moines until then.
           </p>
           <a
             href={NAP.mapUrl}
@@ -62,6 +95,143 @@ export function ComingSoon() {
               {NAP.street}, {NAP.city}, {NAP.state} {NAP.zip}
             </span>
           </a>
+          <nav aria-label="On this page" className="ac-prelaunch-jump">
+            <a href="#opening-list">Opening list</a>
+            <a href="#services">Services</a>
+            <a href="#team">Team</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+        </div>
+      </section>
+
+      <section id="opening-list" className="ac-prelaunch-section" style={{ background: "var(--ac-cream)" }}>
+        {openingListWebhookUrl() ? (
+          <div className="ac-split" style={{ ...sectionPad, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+              <Eyebrow>Opening list</Eyebrow>
+              <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Hear about the Ankeny opening</h2>
+              <Rule />
+              <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
+                Leave your name and email to join the Ankeny opening list. Phone is optional. Choose the services you
+                want to hear about.
+              </p>
+            </div>
+            <OpeningListForm />
+          </div>
+        ) : (
+          <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 18, maxWidth: 760 }}>
+            <Eyebrow>Opening list</Eyebrow>
+            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Hear about the Ankeny opening</h2>
+            <Rule />
+            <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
+              Our Ankeny opening list is almost ready. In the meantime, you can book at West Des Moines,{" "}
+              <a href={WDM.bookUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--ac-navy)" }}>
+                {WDM.bookUrl}
+              </a>{" "}
+              or{" "}
+              <a href={`tel:${WDM.phoneRaw}`} style={{ color: "var(--ac-navy)" }}>
+                {WDM.phone}
+              </a>
+              .
+            </p>
+          </div>
+        )}
+      </section>
+
+      <section id="services" className="ac-prelaunch-section" style={{ background: "#fff" }}>
+        <div style={sectionPad}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 18, marginBottom: 36 }}>
+            <Eyebrow>Services</Eyebrow>
+            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>What Ankeny plans to offer</h2>
+            <Rule />
+          </div>
+          <div className="ac-prelaunch-services">
+            {PRELAUNCH_SERVICES.map((service) => (
+              <article key={service.id} className="ac-card ac-card--bordered" style={{ padding: "26px 24px" }}>
+                <h3 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: "0 0 12px" }}>{service.name}</h3>
+                <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>{service.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="team" className="ac-prelaunch-section" style={{ background: "var(--ac-cream)" }}>
+        <div style={sectionPad}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 18, marginBottom: 36, maxWidth: 720 }}>
+            <Eyebrow>Team</Eyebrow>
+            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Meet the team</h2>
+            <Rule />
+            <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
+              Allie, Diana, Jaclyn, and Mia are joining from Aesthetic Collective West Des Moines.
+            </p>
+          </div>
+          <div className="ac-prelaunch-team">
+            {PRELAUNCH_TEAM.map((person) => (
+              <article key={person.id} className="ac-card" style={{ overflow: "hidden", display: "flex", flexDirection: "column" }}>
+                {person.photoId ? (
+                  // Face-cropped portrait, same delivery helper the team page uses.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={cld(person.photoId, { w: 640, h: 760, crop: "fill", gravity: "face" })}
+                    alt={person.firstName}
+                    width={640}
+                    height={760}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ width: "100%", height: "auto", aspectRatio: "4 / 5", objectFit: "cover" }}
+                  />
+                ) : null}
+                <div style={{ padding: "20px 22px 24px", display: "flex", flexDirection: "column", gap: 8 }}>
+                  <h3 style={{ font: "300 24px/1.2 var(--ac-font)", color: "var(--ac-ink)", margin: 0 }}>
+                    {person.firstName}
+                    {person.credentials ? (
+                      <span style={{ font: "600 13px/1 var(--ac-font)", color: "var(--ac-gold)", letterSpacing: ".5px" }}>
+                        {" "}
+                        {person.credentials}
+                      </span>
+                    ) : null}
+                  </h3>
+                  {person.role ? (
+                    <p
+                      style={{
+                        font: "700 11px/1.4 var(--ac-font)",
+                        letterSpacing: "1.5px",
+                        textTransform: "uppercase",
+                        color: "var(--ac-muted)",
+                        margin: 0,
+                      }}
+                    >
+                      {person.role}
+                    </p>
+                  ) : null}
+                  {person.bio ? (
+                    <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: "6px 0 0" }}>{person.bio}</p>
+                  ) : null}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" className="ac-prelaunch-section" style={{ background: "#fff" }}>
+        <div style={{ ...sectionPad, maxWidth: 860 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 18, marginBottom: 12 }}>
+            <Eyebrow>FAQ</Eyebrow>
+            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Questions</h2>
+            <Rule />
+          </div>
+          <div>
+            {faqs.map((faq, i) => (
+              <details key={faq.q} className="ac-faq" {...(i === 0 ? { open: true } : {})}>
+                <summary>{faq.q}</summary>
+                <div style={{ padding: "0 0 22px", font: "var(--ac-body-f)", color: "var(--ac-body)", maxWidth: 680 }}>
+                  <FaqAnswer text={faq.a} />
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

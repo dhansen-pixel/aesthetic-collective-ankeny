@@ -14,10 +14,15 @@ type Entry = {
   priority: number;
 };
 
-// Coming Soon mode: only the home page exists (every other URL redirects to /).
+// Coming Soon mode: the home page, plus llms.txt (a static file, not redirected).
 // Open mode: every page of the full site.
 function buildEntries(): Entry[] {
-  if (!IS_OPEN) return [{ path: "/", changefreq: "weekly", priority: 1.0 }];
+  if (!IS_OPEN) {
+    return [
+      { path: "/", changefreq: "weekly", priority: 1.0 },
+      { path: "/llms.txt", changefreq: "monthly", priority: 0.3 },
+    ];
+  }
 
   const core: Entry[] = [
     { path: "/", changefreq: "weekly", priority: 1.0 },

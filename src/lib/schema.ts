@@ -10,6 +10,8 @@
 //     are picked up automatically when set in site-config.ts).
 //   • Schema text comes from the same strings the page renders.
 
+import { cld } from "./cloudinary";
+import { PRELAUNCH_SERVICES, PRELAUNCH_TEAM, prelaunchFaqs } from "./prelaunch";
 import { FAQ, NAP, Service, SITE_URL, TeamMember } from "./site";
 import { LAUNCH } from "./site-config";
 
@@ -149,5 +151,48 @@ export function jsonLd(...nodes: object[]): string {
   return JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [medicalBusinessEntity(), websiteSchema(), ...nodes],
+  }).replace(/</g, "\\u003c");
+}
+
+/**
+ * Coming-soon home graph: the existing MedicalBusiness, plus employees and
+ * makesOffer drawn only from the pre-launch page. Offers carry no price.
+ * Person fields are omitted when the West Des Moines profile doesn't have them.
+ */
+export function prelaunchJsonLd(): string {
+  const people = PRELAUNCH_TEAM.map((m) => ({
+    "@type": "Person",
+    "@id": `${SITE_URL}/#${m.id}`,
+    name: m.firstName,
+    ...(m.credentials ? { honorificSuffix: m.credentials } : {}),
+    ...(m.role ? { jobTitle: m.role } : {}),
+    ...(m.bio ? { description: m.bio } : {}),
+    ...(m.photoId
+      ? { image: cld(m.photoId, { w: 800, h: 1000, crop: "fill", gravity: "face" }) }
+      : {}),
+    worksFor: bizRef(),
+  }));
+
+  const makesOffer = PRELAUNCH_SERVICES.map((s) => ({
+    "@type": "Offer",
+    url: `${SITE_URL}/#services`,
+    itemOffered: {
+      "@type": "Service",
+      name: s.name,
+      description: s.description,
+      provider: bizRef(),
+      areaServed: { "@type": "City", name: `${NAP.city}, ${NAP.state}` },
+    },
+  }));
+
+  const business = {
+    ...medicalBusinessEntity(),
+    employee: people.map((p) => ({ "@id": p["@id"] })),
+    makesOffer,
+  };
+
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [business, websiteSchema(), ...people, faqSchema(prelaunchFaqs())],
   }).replace(/</g, "\\u003c");
 }

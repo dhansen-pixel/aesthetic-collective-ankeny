@@ -1237,9 +1237,9 @@ export type TeamMember = {
 /**
  * Ankeny team. Roles confirmed by the client (Nov 2026): Allie Arthur and Diana
  * Cavan — injectors; Jaclyn Campioni — esthetician; Mia Mattingly — Client
- * Coordinator. Bios + photos are reused verbatim from the West Des Moines site.
- * TODO: Mia's headshot + bio; Allie's and Jaclyn's WDM bios mention laser
- * services, which Ankeny doesn't offer.
+ * Coordinator. Bios + photos are reused from the West Des Moines site. Allie's
+ * and Jaclyn's bios omit laser and HydraFacial, which Ankeny will not offer.
+ * TODO: Mia's headshot + bio.
  */
 export const TEAM: TeamMember[] = [
   {
@@ -1250,8 +1250,8 @@ export const TEAM: TeamMember[] = [
     group: "Injectors",
     photo: TEAM_PHOTO.allie,
     instagram: "https://www.instagram.com/allieinjects/",
-    bio: "Allie is a detail-oriented nurse injector with 5+ years of patient care, most recently in the neonatal ICU. She specializes in neurotoxins, dermal fillers, laser services and microneedling — always with a careful, natural touch.",
-    tags: ["Neurotoxins", "Fillers", "Laser", "Microneedling"],
+    bio: "Allie is a detail-oriented nurse injector with 5+ years of patient care, most recently in the neonatal ICU. She specializes in neurotoxins, dermal fillers and microneedling — always with a careful, natural touch.",
+    tags: ["Neurotoxins", "Fillers", "Microneedling"],
   },
   {
     slug: "diana-cavan",
@@ -1272,8 +1272,8 @@ export const TEAM: TeamMember[] = [
     group: "Estheticians",
     photo: TEAM_PHOTO.jaclyn,
     instagram: "https://www.instagram.com/jaclyn_esthetics/",
-    bio: "Jaclyn is a licensed esthetician with a passion for helping patients feel confident in their own skin. A 2024 esthetics graduate, she specializes in laser treatments, microneedling and HydraFacials, along with custom facials and targeted care for acne-prone skin.",
-    tags: ["Laser", "Microneedling", "Hydrafacials", "Acne"],
+    bio: "Jaclyn is a licensed esthetician with a passion for helping patients feel confident in their own skin. A 2024 esthetics graduate, she specializes in microneedling, custom facials and targeted care for acne-prone skin.",
+    tags: ["Microneedling", "Acne"],
   },
   {
     // Client Coordinator (confirmed). TODO: headshot (to come) and a short bio.

@@ -3,6 +3,7 @@ import { Figtree } from "next/font/google";
 import "./globals.css";
 import { SiteChrome } from "@/components/SiteChrome";
 import { GoogleTagManager, GTM_ID } from "@/components/GoogleTagManager";
+import { PRELAUNCH_META_DESCRIPTION } from "@/lib/prelaunch";
 import { NAP, SITE_URL } from "@/lib/site";
 import { IS_OPEN } from "@/lib/site-config";
 import { OG_IMAGE_URL } from "@/lib/cloudinary";
@@ -15,8 +16,9 @@ const figtree = Figtree({
 });
 
 const DEFAULT_TITLE = "Med Spa in Ankeny, IA | Aesthetic Collective";
-const DEFAULT_DESCRIPTION =
-  "Aesthetic Collective Ankeny at 1345 SW Park Square Dr — injectables, facials & skin treatments, and functional medicine & wellness. Opening Spring 2027.";
+const DEFAULT_DESCRIPTION = IS_OPEN
+  ? "Aesthetic Collective Ankeny at 1345 SW Park Square Dr — injectables, facials & skin treatments, and functional medicine & wellness."
+  : PRELAUNCH_META_DESCRIPTION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
