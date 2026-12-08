@@ -12,9 +12,11 @@ were deliberately NOT carried over.
 ## The launch switch
 `src/lib/site-config.ts` → `SITE_STATUS` = `"coming-soon"` (default) | `"open"`.
 - coming-soon: `/` renders `ComingSoon`. `/services` and one page per service in
- the home preview (`/services/<id>`) stay public. `src/proxy.ts` 307-redirects
- every other page URL to `/`. Sitemap lists `/`, `/services`, those service
- pages, and `/llms.txt`. Indexable (no noindex).
+ the home preview (`/services/<id>`) stay public. Unknown URLs return 404
+ (`src/app/not-found.tsx`). `/faq`, `/team`, `/about`, `/contact`, and
+ `/opening-list` permanently redirect (308) to the homepage and its anchors.
+ Sitemap lists `/`, `/services`, those service pages, and `/llms.txt`.
+ Indexable (no noindex).
 - open: full site (home, /services tree minus Laser, /team, /contact).
 - Launch-only values live in `LAUNCH` in the same file (phone, hours, booking URL,
   email, Instagram, GTM ID). While `null` they render as visible "TODO: …" text and

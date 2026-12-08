@@ -20,7 +20,8 @@ const withOwnCanonical = (m: Metadata): Metadata => ({ ...m, alternates: { canon
 
 // While SITE_STATUS = "coming-soon", this page is the coming-soon home.
 // /services and the home-preview service pages stay public (src/proxy.ts).
-// Every other page URL redirects here.
+// /about, /contact, /faq, /team, and /opening-list permanently redirect here.
+// Unknown URLs render not-found.tsx with a 404.
 export const metadata: Metadata = withOwnCanonical(IS_OPEN
   ? pageMeta({
       title: "Med Spa in Ankeny, IA | Aesthetic Collective",

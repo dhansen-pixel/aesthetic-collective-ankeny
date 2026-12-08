@@ -16,6 +16,7 @@ import {
 } from "@/lib/site";
 import { cldOgCard } from "@/lib/cloudinary";
 import { pageMeta } from "@/lib/seo";
+import { IS_OPEN } from "@/lib/site-config";
 import {
   breadcrumbSchema,
   faqSchema,
@@ -25,7 +26,10 @@ import {
 
 type Params = { category: string; service: string };
 
+// Unpublished during coming-soon, so these URLs are not prerendered as 200s.
+// src/proxy.ts rewrites them to the not-found page; notFound() is the backup.
 export function generateStaticParams() {
+  if (!IS_OPEN) return [];
   return SERVICES.map((s) => ({ category: s.cat, service: s.slug }));
 }
 
@@ -104,6 +108,8 @@ function Paras({ items }: { items: string[] }) {
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<Params> }) {
+  // Before any await, so the response can still be a non-streamed 404.
+  if (!IS_OPEN) notFound();
   const { service } = await params;
   const s = SERVICE_BY_SLUG[service];
   if (!s) notFound();
