@@ -1,7 +1,144 @@
-import { Btn, Eyebrow } from "@/components/ui";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { Btn, Eyebrow, Rule } from "@/components/ui";
+import { PRELAUNCH_SERVICES } from "@/lib/prelaunch";
 import { NAP } from "@/lib/site";
+import { IS_OPEN, OPENING, WDM } from "@/lib/site-config";
 
-export default function NotFound() {
+const ADDRESS = `${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}`;
+
+// not-found cannot rely on the root layout's homepage canonical. A 404 that
+// points canonical at "/" is the duplicate-URL signal this page exists to stop.
+export const metadata: Metadata = {
+  title: { absolute: "Page not found | Aesthetic Collective" },
+  description: `This page isn't part of the Aesthetic Collective Ankeny site. Opening ${OPENING} at ${ADDRESS}.`,
+  robots: { index: false, follow: false },
+  alternates: { canonical: null },
+};
+
+const linkStyle: CSSProperties = {
+  color: "var(--ac-navy)",
+  font: "var(--ac-body-f)",
+  textDecoration: "underline",
+  textUnderlineOffset: 3,
+  minHeight: 44,
+  display: "inline-flex",
+  alignItems: "center",
+};
+
+function ComingSoonNotFound() {
+  const pages = [
+    { href: "/", label: "Home" },
+    { href: "/services", label: "Services" },
+    ...PRELAUNCH_SERVICES.map((service) => ({
+      href: `/services/${service.id}`,
+      label: service.name,
+    })),
+    { href: "/#opening-list", label: "Opening list" },
+  ];
+
+  return (
+    <main style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+      <section style={{ background: "var(--ac-ink)", color: "#fff" }}>
+        <div
+          style={{
+            maxWidth: 720,
+            margin: "0 auto",
+            padding: "64px var(--ac-gutter) 56px",
+            textAlign: "center",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 18,
+          }}
+        >
+          <Image
+            src="/brand/logo-ac-blush.svg"
+            alt="Aesthetic Collective"
+            width={64}
+            height={55}
+            style={{ height: 64, width: "auto" }}
+            priority
+            unoptimized
+          />
+          <Eyebrow color="var(--ac-blush)">404</Eyebrow>
+          <h1 style={{ font: "var(--ac-h1)", color: "#fff", margin: 0 }}>Page not found</h1>
+          <Rule style={{ margin: "0 auto" }} />
+          <p style={{ font: "var(--ac-lead)", color: "rgba(255,255,255,.85)", margin: 0, maxWidth: 560 }}>
+            This page isn&apos;t part of the Ankeny site. Aesthetic Collective is opening here in {OPENING}.
+          </p>
+          <p style={{ font: "var(--ac-body-f)", color: "var(--ac-cream-2)", margin: 0 }}>{ADDRESS}</p>
+        </div>
+      </section>
+
+      <section style={{ background: "var(--ac-cream)", flex: 1 }}>
+        <div
+          style={{
+            maxWidth: 720,
+            margin: "0 auto",
+            padding: "var(--ac-space-7) var(--ac-gutter)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            textAlign: "center",
+            gap: 28,
+          }}
+        >
+          <nav aria-label="Available pages">
+            <ul
+              style={{
+                listStyle: "none",
+                margin: 0,
+                padding: 0,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              {pages.map((page) => (
+                <li key={page.href}>
+                  <Link href={page.href} style={linkStyle}>
+                    {page.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center" }}>
+            <Btn variant="primary" href={WDM.bookUrl} external>
+              Book in West Des Moines
+            </Btn>
+            <a
+              href={`tel:${WDM.phoneRaw}`}
+              className="ac-btn ac-btn--outline"
+              style={{ whiteSpace: "normal", textAlign: "center", maxWidth: "100%" }}
+            >
+              West Des Moines {WDM.phone}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer
+        style={{
+          background: "var(--ac-ink)",
+          color: "var(--ac-on-ink)",
+          font: "var(--ac-small)",
+          textAlign: "center",
+          padding: "26px var(--ac-gutter)",
+        }}
+      >
+        © 2026 Aesthetic Collective · Ankeny, IA
+      </footer>
+    </main>
+  );
+}
+
+function OpenNotFound() {
   return (
     <section
       style={{
@@ -23,10 +160,26 @@ export default function NotFound() {
         your skin.
       </p>
       <div style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center" }}>
-        <Btn variant="primary" href="/">Back Home</Btn>
-        <Btn variant="outline" href="/services">Browse Treatments</Btn>
-        <Btn variant="text" href={`tel:${NAP.phoneRaw}`} external>Call {NAP.phone}</Btn>
+        <Btn variant="primary" href="/">
+          Back Home
+        </Btn>
+        <Btn variant="outline" href="/services">
+          Browse Treatments
+        </Btn>
+        <Btn variant="outline" href="/contact">
+          Contact
+        </Btn>
+        {NAP.phoneRaw ? (
+          <Btn variant="text" href={`tel:${NAP.phoneRaw}`} external>
+            Call {NAP.phone}
+          </Btn>
+        ) : null}
       </div>
     </section>
   );
+}
+
+export default function NotFound() {
+  if (!IS_OPEN) return <ComingSoonNotFound />;
+  return <OpenNotFound />;
 }

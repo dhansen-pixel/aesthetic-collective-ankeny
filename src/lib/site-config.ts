@@ -3,7 +3,9 @@
 // ┌──────────────────────────────────────────────────────────────────────┐
 // │  SITE_STATUS = "coming-soon"  → Coming Soon home, plus /services and   │
 // │                                 one page per home-preview service.     │
-// │                                 Every other URL redirects to /.        │
+// │                                 Unknown URLs 404. /about and /contact  │
+// │                                 308 to /. /faq, /team, /opening-list    │
+// │                                 308 to the matching homepage anchor.    │
 // │  SITE_STATUS = "open"         → the full site (home, services,         │
 // │                                 providers, contact/location)           │
 // └──────────────────────────────────────────────────────────────────────┘

@@ -8,6 +8,7 @@ import { BookButton } from "@/components/BookButton";
 import { NAP, TEAM, teamBySlug, telHref } from "@/lib/site";
 import { cld, cldOgCard, OG_IMAGE_URL } from "@/lib/cloudinary";
 import { pageMeta } from "@/lib/seo";
+import { IS_OPEN } from "@/lib/site-config";
 import { breadcrumbSchema, jsonLd, personSchema } from "@/lib/schema";
 
 // /team/<slug> — individual provider bio page. A medical trust-signal (E-E-A-T)
@@ -17,7 +18,9 @@ import { breadcrumbSchema, jsonLd, personSchema } from "@/lib/schema";
 
 type Params = { slug: string };
 
+// Provider bios stay unpublished during coming-soon. /team itself 308s home.
 export function generateStaticParams() {
+  if (!IS_OPEN) return [];
   return TEAM.map((m) => ({ slug: m.slug }));
 }
 
@@ -60,6 +63,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 export default async function TeamMemberPage({ params }: { params: Promise<Params> }) {
+  if (!IS_OPEN) notFound();
   const { slug } = await params;
   const m = teamBySlug(slug);
   if (!m) notFound();
