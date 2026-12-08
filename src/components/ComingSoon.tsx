@@ -11,7 +11,8 @@ import { Btn, Eyebrow, Rule } from "./ui";
 import { MapEmbed } from "./MapEmbed";
 import { OpeningListForm } from "./OpeningListForm";
 import { cld } from "@/lib/cloudinary";
-import { PRELAUNCH_SERVICES, PRELAUNCH_TEAM, prelaunchFaqs } from "@/lib/prelaunch";
+import { PrelaunchServiceCards } from "./PrelaunchServicePage";
+import { PRELAUNCH_TEAM, prelaunchFaqs } from "@/lib/prelaunch";
 import { NAP } from "@/lib/site";
 import { openingListWebhookUrl } from "@/lib/opening-list";
 import { OPENING, WDM } from "@/lib/site-config";
@@ -144,15 +145,11 @@ export function ComingSoon() {
             <Eyebrow>Services</Eyebrow>
             <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>What Ankeny plans to offer</h2>
             <Rule />
+            <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0, maxWidth: 640 }}>
+              Each service has its own page.
+            </p>
           </div>
-          <div className="ac-prelaunch-services">
-            {PRELAUNCH_SERVICES.map((service) => (
-              <article key={service.id} className="ac-card ac-card--bordered" style={{ padding: "26px 24px" }}>
-                <h3 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: "0 0 12px" }}>{service.name}</h3>
-                <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>{service.description}</p>
-              </article>
-            ))}
-          </div>
+          <PrelaunchServiceCards heading="h3" />
         </div>
       </section>
 

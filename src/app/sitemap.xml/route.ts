@@ -5,6 +5,7 @@
 // same sitemaps.org urlset as before. Entries are still generated from the data
 // layer so the sitemap stays in sync as pages are added.
 
+import { PRELAUNCH_SERVICES } from "@/lib/prelaunch";
 import { CATEGORIES, SERVICES, SITE_URL, TEAM } from "@/lib/site";
 import { IS_OPEN } from "@/lib/site-config";
 
@@ -14,12 +15,20 @@ type Entry = {
   priority: number;
 };
 
-// Coming Soon mode: the home page, plus llms.txt (a static file, not redirected).
+// Coming Soon mode: the home page, the pre-opening service pages, and llms.txt.
 // Open mode: every page of the full site.
 function buildEntries(): Entry[] {
   if (!IS_OPEN) {
     return [
       { path: "/", changefreq: "weekly", priority: 1.0 },
+      { path: "/services", changefreq: "monthly", priority: 0.8 },
+      ...PRELAUNCH_SERVICES.map(
+        (service): Entry => ({
+          path: `/services/${service.id}`,
+          changefreq: "monthly",
+          priority: 0.7,
+        })
+      ),
       { path: "/llms.txt", changefreq: "monthly", priority: 0.3 },
     ];
   }

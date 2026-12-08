@@ -1,8 +1,9 @@
 // site-config.ts — THE launch switch for the Ankeny site.
 //
 // ┌──────────────────────────────────────────────────────────────────────┐
-// │  SITE_STATUS = "coming-soon"  → only the branded Coming Soon page is   │
-// │                                 served; every other URL redirects to / │
+// │  SITE_STATUS = "coming-soon"  → Coming Soon home, plus /services and   │
+// │                                 one page per home-preview service.     │
+// │                                 Every other URL redirects to /.        │
 // │  SITE_STATUS = "open"         → the full site (home, services,         │
 // │                                 providers, contact/location)           │
 // └──────────────────────────────────────────────────────────────────────┘

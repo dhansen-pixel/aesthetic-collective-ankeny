@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { PageHero, BookCTA } from "@/components/sections";
+import { PrelaunchServicePage } from "@/components/PrelaunchServicePage";
 import { JsonLd, ServiceCard } from "@/components/snippets";
 import { FAQAccordion } from "@/components/FAQAccordion";
+import { openRedirectForSlug, prelaunchPageBySlug, prelaunchPages } from "@/lib/prelaunch-pages";
 import { CATEGORIES, NAP, catBySlug, servicesInCat } from "@/lib/site";
 import { cldOgCard } from "@/lib/cloudinary";
 import { pageMeta } from "@/lib/seo";
@@ -13,11 +15,17 @@ import {
   jsonLd,
   serviceSchema,
 } from "@/lib/schema";
+import { IS_OPEN } from "@/lib/site-config";
 
 type Params = { category: string };
 
 export function generateStaticParams() {
-  return CATEGORIES.map((c) => ({ category: c.slug }));
+  if (!IS_OPEN) return prelaunchPages().map((page) => ({ category: page.slug }));
+  const slugs = new Set(CATEGORIES.map((c) => c.slug));
+  for (const page of prelaunchPages()) {
+    if (openRedirectForSlug(page.slug)) slugs.add(page.slug);
+  }
+  return [...slugs].map((category) => ({ category }));
 }
 
 export async function generateMetadata({
@@ -26,6 +34,17 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { category } = await params;
+  if (!IS_OPEN) {
+    const page = prelaunchPageBySlug(category);
+    if (!page) return {};
+    return pageMeta({
+      title: page.title,
+      titleAbsolute: true,
+      description: page.metaDescription,
+      canonical: `/services/${page.slug}`,
+    });
+  }
+  if (openRedirectForSlug(category)) return {};
   const c = catBySlug(category);
   if (!c) return {};
   if (c.metaTitle) {
@@ -51,6 +70,13 @@ export async function generateMetadata({
 
 export default async function CategoryPage({ params }: { params: Promise<Params> }) {
   const { category } = await params;
+  if (!IS_OPEN) {
+    const page = prelaunchPageBySlug(category);
+    if (!page) notFound();
+    return <PrelaunchServicePage page={page} />;
+  }
+  const redirectTo = openRedirectForSlug(category);
+  if (redirectTo) permanentRedirect(redirectTo);
   const c = catBySlug(category);
   if (!c) notFound();
   const services = servicesInCat(category);

@@ -18,8 +18,9 @@ import { IS_OPEN } from "@/lib/site-config";
 // its own <link> to match the sitemap's <loc> (https://www.ac-ankeny.com/).
 const withOwnCanonical = (m: Metadata): Metadata => ({ ...m, alternates: { canonical: null } });
 
-// The home page is the whole site while SITE_STATUS = "coming-soon"
-// (src/lib/site-config.ts); every other URL redirects here (src/proxy.ts).
+// While SITE_STATUS = "coming-soon", this page is the coming-soon home.
+// /services and the home-preview service pages stay public (src/proxy.ts).
+// Every other page URL redirects here.
 export const metadata: Metadata = withOwnCanonical(IS_OPEN
   ? pageMeta({
       title: "Med Spa in Ankeny, IA | Aesthetic Collective",
