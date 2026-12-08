@@ -6,7 +6,7 @@ import { GoogleTagManager, GTM_ID } from "@/components/GoogleTagManager";
 import { PRELAUNCH_META_DESCRIPTION } from "@/lib/prelaunch";
 import { NAP, SITE_URL } from "@/lib/site";
 import { IS_OPEN } from "@/lib/site-config";
-import { OG_IMAGE_URL } from "@/lib/cloudinary";
+import { OG_IMAGE_ALT, OG_IMAGE_URL } from "@/lib/cloudinary";
 
 const figtree = Figtree({
   subsets: ["latin"],
@@ -37,13 +37,13 @@ export const metadata: Metadata = {
     siteName: NAP.locationName,
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: NAP.locationName }],
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: OG_IMAGE_ALT }],
   },
   twitter: {
     card: "summary_large_image",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: [OG_IMAGE_URL],
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: OG_IMAGE_ALT }],
   },
   // Indexable in BOTH modes — the Coming Soon page should be discoverable.
   robots: {
