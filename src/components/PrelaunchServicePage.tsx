@@ -1,0 +1,418 @@
+// Pre-opening service pages. Rendered while SITE_STATUS is "coming-soon",
+// without the open-site header (that header shows Ankeny phone and booking
+// placeholders). Copy comes from src/lib/prelaunch-pages.ts.
+
+import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Phone } from "lucide-react";
+import { OpeningListForm } from "./OpeningListForm";
+import { JsonLd } from "./snippets";
+import { Btn, Eyebrow, Rule } from "./ui";
+import { openingListWebhookUrl } from "@/lib/opening-list";
+import type { PrelaunchPage } from "@/lib/prelaunch-pages";
+import { PRELAUNCH_SERVICES } from "@/lib/prelaunch";
+import { breadcrumbSchema, faqSchema, jsonLd, prelaunchServiceNode } from "@/lib/schema";
+import { NAP } from "@/lib/site";
+import { OPENING, WDM } from "@/lib/site-config";
+
+const sectionPad: CSSProperties = {
+  maxWidth: 1100,
+  margin: "0 auto",
+  padding: "var(--ac-space-7) var(--ac-gutter)",
+};
+
+const prose: CSSProperties = {
+  display: "flex",
+  flexDirection: "column",
+  gap: 16,
+  maxWidth: 720,
+};
+
+function Paras({ items }: { items: readonly string[] }) {
+  return (
+    <>
+      {items.map((p) => (
+        <p key={p} style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
+          {p}
+        </p>
+      ))}
+    </>
+  );
+}
+
+function FaqAnswer({ text }: { text: string }) {
+  if (!text.includes(WDM.bookUrl) || !text.includes(WDM.phone)) {
+    return <p style={{ margin: 0 }}>{text}</p>;
+  }
+  const [beforeUrl, afterUrl] = text.split(WDM.bookUrl);
+  const [between, afterPhone] = afterUrl.split(WDM.phone);
+  return (
+    <p style={{ margin: 0 }}>
+      {beforeUrl}
+      <a href={WDM.bookUrl} style={{ color: "var(--ac-navy)" }}>
+        {WDM.bookUrl}
+      </a>
+      {between}
+      <a href={`tel:${WDM.phoneRaw}`} style={{ color: "var(--ac-navy)" }}>
+        {WDM.phone}
+      </a>
+      {afterPhone}
+    </p>
+  );
+}
+
+const navLink: CSSProperties = {
+  color: "var(--ac-blush)",
+  font: "var(--ac-small)",
+  letterSpacing: "1px",
+  textTransform: "uppercase",
+  textDecoration: "none",
+  minHeight: 44,
+  display: "inline-flex",
+  alignItems: "center",
+};
+
+function Shell({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <header style={{ background: "var(--ac-ink)", color: "#fff" }}>
+        <div
+          style={{
+            maxWidth: 1100,
+            margin: "0 auto",
+            padding: "18px var(--ac-gutter)",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 16,
+            flexWrap: "wrap",
+          }}
+        >
+          <Link href="/" style={{ display: "inline-flex", alignItems: "center" }}>
+            <Image
+              src="/brand/logo-ac-blush.svg"
+              alt="Aesthetic Collective"
+              width={48}
+              height={41}
+              style={{ height: 48, width: "auto" }}
+              unoptimized
+            />
+          </Link>
+          <nav aria-label="Primary" style={{ display: "flex", flexWrap: "wrap", gap: "0 18px" }}>
+            <Link href="/" style={navLink}>
+              Home
+            </Link>
+            <Link href="/services" style={navLink}>
+              Services
+            </Link>
+            <Link href="#opening-list" style={navLink}>
+              Opening list
+            </Link>
+          </nav>
+          <p style={{ font: "var(--ac-small)", letterSpacing: "1px", textTransform: "uppercase", color: "var(--ac-blush)", margin: 0 }}>
+            Opening {OPENING}
+          </p>
+        </div>
+      </header>
+      {children}
+      <footer
+        style={{
+          background: "var(--ac-ink)",
+          color: "rgba(255,255,255,0.45)",
+          font: "var(--ac-small)",
+          textAlign: "center",
+          padding: "26px var(--ac-gutter)",
+        }}
+      >
+        © 2026 Aesthetic Collective · Ankeny, IA
+      </footer>
+    </>
+  );
+}
+
+function Crumbs({ current }: { current?: string }) {
+  const linkStyle: CSSProperties = { color: "var(--ac-navy)", textDecoration: "underline", textUnderlineOffset: 3 };
+  return (
+    <nav aria-label="Breadcrumb" style={{ font: "var(--ac-small)", color: "var(--ac-muted)" }}>
+      <Link href="/" style={linkStyle}>
+        Home
+      </Link>
+      <span aria-hidden="true"> / </span>
+      {current ? (
+        <>
+          <Link href="/services" style={linkStyle}>
+            Services
+          </Link>
+          <span aria-hidden="true"> / </span>
+          <span aria-current="page">{current}</span>
+        </>
+      ) : (
+        <span aria-current="page">Services</span>
+      )}
+    </nav>
+  );
+}
+
+function ComingNote({ subject }: { subject: string }) {
+  return (
+    <p
+      style={{
+        margin: 0,
+        padding: "14px 16px",
+        background: "var(--ac-blush)",
+        color: "var(--ac-ink)",
+        font: "var(--ac-body-f)",
+        maxWidth: 720,
+      }}
+    >
+      <strong>Coming {OPENING}.</strong> {subject} at the Ankeny location yet. An exact opening date is not set.
+    </p>
+  );
+}
+
+function AddressLine() {
+  return (
+    <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
+      <a href={NAP.mapUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--ac-navy)" }}>
+        {NAP.street}, {NAP.city}, {NAP.state} {NAP.zip}
+      </a>
+    </p>
+  );
+}
+
+function OpeningListSection() {
+  return (
+    <section id="opening-list" className="ac-prelaunch-section" style={{ background: "var(--ac-cream)" }}>
+      {openingListWebhookUrl() ? (
+        <div className="ac-split" style={{ ...sectionPad, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            <Eyebrow>Opening list</Eyebrow>
+            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Join the opening list</h2>
+            <Rule />
+            <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
+              Leave your name and email to hear about the Ankeny opening. Phone is optional.
+            </p>
+          </div>
+          <OpeningListForm />
+        </div>
+      ) : (
+        <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 18, maxWidth: 760 }}>
+          <Eyebrow>Opening list</Eyebrow>
+          <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Join the opening list</h2>
+          <Rule />
+          <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
+            The Ankeny opening list is almost ready. You can still book at West Des Moines in the meantime.
+          </p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function WestDesMoinesSection() {
+  return (
+    <section style={{ background: "#fff" }}>
+      <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 18, maxWidth: 760 }}>
+        <Eyebrow>In the meantime</Eyebrow>
+        <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+          Can&apos;t wait? Book now at our West Des Moines location
+        </h2>
+        <Rule />
+        <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
+          Until Ankeny opens, you can book at Aesthetic Collective in West Des Moines. The phone number below is the
+          West Des Moines studio.
+        </p>
+        <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 6 }}>
+          <Btn variant="primary" href={WDM.bookUrl} external>
+            Book in West Des Moines
+          </Btn>
+          <a href={`tel:${WDM.phoneRaw}`} className="ac-btn ac-btn--outline">
+            <Phone size={16} strokeWidth={1.8} style={{ marginRight: 8 }} />
+            {WDM.phone}
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function PrelaunchServiceCards({ heading }: { heading: "h2" | "h3" }) {
+  const Heading = heading;
+  return (
+    <div className="ac-prelaunch-services">
+      {PRELAUNCH_SERVICES.map((service) => (
+        <article key={service.id} className="ac-card ac-card--bordered" style={{ padding: "26px 24px" }}>
+          <Heading style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: "0 0 12px" }}>
+            <Link
+              href={`/services/${service.id}`}
+              style={{
+                color: "inherit",
+                textDecoration: "underline",
+                textUnderlineOffset: 3,
+                textDecorationColor: "var(--ac-gold)",
+              }}
+            >
+              {service.name}
+            </Link>
+          </Heading>
+          <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: "0 0 14px" }}>{service.description}</p>
+          <Link
+            href={`/services/${service.id}`}
+            style={{
+              font: "var(--ac-small)",
+              color: "var(--ac-navy)",
+              textDecoration: "underline",
+              textUnderlineOffset: 3,
+            }}
+          >
+            Learn more
+          </Link>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export function PrelaunchServicesIndex() {
+  return (
+    <Shell>
+      <JsonLd
+        data={jsonLd(
+          ...PRELAUNCH_SERVICES.map((service) =>
+            prelaunchServiceNode(service.name, service.description, service.id)
+          ),
+          breadcrumbSchema([
+            { label: "Home", href: "/" },
+            { label: "Services", href: "/services" },
+          ])
+        )}
+      />
+      <main>
+        <section style={{ background: "#fff" }}>
+          <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 18 }}>
+            <Crumbs />
+            <Eyebrow>Opening {OPENING}</Eyebrow>
+            <h1 style={{ font: "var(--ac-h1)", color: "var(--ac-ink)", margin: 0, maxWidth: "18em" }}>
+              Services in Ankeny, Iowa (Opening {OPENING})
+            </h1>
+            <Rule />
+            <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0, maxWidth: 720 }}>
+              These are the services Aesthetic Collective plans to offer in Ankeny. Each one has its own page.
+            </p>
+            <ComingNote subject="These services are not available" />
+            <AddressLine />
+            <PrelaunchServiceCards heading="h2" />
+          </div>
+        </section>
+        <OpeningListSection />
+        <WestDesMoinesSection />
+      </main>
+    </Shell>
+  );
+}
+
+export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
+  return (
+    <Shell>
+      <JsonLd
+        data={jsonLd(
+          prelaunchServiceNode(page.name, page.about[0], page.slug),
+          faqSchema([...page.faqs]),
+          breadcrumbSchema([
+            { label: "Home", href: "/" },
+            { label: "Services", href: "/services" },
+            { label: page.name, href: `/services/${page.slug}` },
+          ])
+        )}
+      />
+      <main>
+        <article style={{ background: "#fff" }}>
+          <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 28 }}>
+            <Crumbs current={page.name} />
+            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+              <Eyebrow>Opening {OPENING}</Eyebrow>
+              <h1 style={{ font: "var(--ac-h1)", color: "var(--ac-ink)", margin: 0, maxWidth: "16em" }}>
+                {page.name} in Ankeny, Iowa (Opening {OPENING})
+              </h1>
+              <Rule />
+              <ComingNote subject="This service is not available" />
+              <AddressLine />
+            </div>
+
+            <section style={prose} aria-labelledby="what-it-is">
+              <h2 id="what-it-is" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+                What it is
+              </h2>
+              <Paras items={page.about} />
+            </section>
+
+            <section style={prose} aria-labelledby="who-its-for">
+              <h2 id="who-its-for" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+                Who it&apos;s for
+              </h2>
+              <Paras items={page.who} />
+            </section>
+
+            <section style={prose} aria-labelledby="what-to-expect">
+              <h2 id="what-to-expect" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+                What to expect
+              </h2>
+              <Paras items={page.expect} />
+            </section>
+
+            {page.options.length > 0 ? (
+              <section style={prose} aria-labelledby="planned-options">
+                <h2 id="planned-options" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+                  Planned options
+                </h2>
+                {page.options.map((option) => (
+                  <div key={option.name} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                    <h3 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: 0 }}>{option.name}</h3>
+                    <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>{option.text}</p>
+                  </div>
+                ))}
+              </section>
+            ) : null}
+
+            {page.related.length > 0 ? (
+              <nav aria-label="Related services" style={prose}>
+                <h2 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: 0 }}>Related services</h2>
+                <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 8 }}>
+                  {page.related.map((item) => (
+                    <li key={item.slug} style={{ font: "var(--ac-body-f)", color: "var(--ac-body)" }}>
+                      <Link
+                        href={`/services/${item.slug}`}
+                        style={{ color: "var(--ac-navy)", textDecoration: "underline", textUnderlineOffset: 3 }}
+                      >
+                        {item.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
+
+            <section className="ac-prelaunch-section" style={{ ...prose, maxWidth: 760 }} aria-labelledby="service-faq">
+              <h2 id="service-faq" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+                Questions
+              </h2>
+              <div>
+                {page.faqs.map((faq, i) => (
+                  <details key={faq.q} className="ac-faq" {...(i === 0 ? { open: true } : {})}>
+                    <summary>{faq.q}</summary>
+                    <div style={{ padding: "0 0 22px", font: "var(--ac-body-f)", color: "var(--ac-body)", maxWidth: 680 }}>
+                      <FaqAnswer text={faq.a} />
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          </div>
+        </article>
+        <OpeningListSection />
+        <WestDesMoinesSection />
+      </main>
+    </Shell>
+  );
+}

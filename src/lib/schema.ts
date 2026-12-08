@@ -102,6 +102,18 @@ export function categoryService(name: string, description: string, slug: string)
   };
 }
 
+/** Pre-opening service page. Description must be text the page renders. No price. */
+export function prelaunchServiceNode(name: string, description: string, slug: string) {
+  return {
+    "@type": "Service",
+    name,
+    description,
+    url: `${SITE_URL}/services/${slug}`,
+    provider: bizRef(),
+    areaServed: { "@type": "City", name: `${NAP.city}, ${NAP.state}` },
+  };
+}
+
 export function faqSchema(faqs: FAQ[]) {
   return {
     "@type": "FAQPage",
@@ -175,14 +187,8 @@ export function prelaunchJsonLd(): string {
 
   const makesOffer = PRELAUNCH_SERVICES.map((s) => ({
     "@type": "Offer",
-    url: `${SITE_URL}/#services`,
-    itemOffered: {
-      "@type": "Service",
-      name: s.name,
-      description: s.description,
-      provider: bizRef(),
-      areaServed: { "@type": "City", name: `${NAP.city}, ${NAP.state}` },
-    },
+    url: `${SITE_URL}/services/${s.id}`,
+    itemOffered: prelaunchServiceNode(s.name, s.description, s.id),
   }));
 
   const business = {

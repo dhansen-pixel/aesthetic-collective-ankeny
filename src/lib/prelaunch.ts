@@ -1,4 +1,6 @@
 // Pre-launch copy for the coming-soon home page.
+// Each PRELAUNCH_SERVICES entry has a public page at /services/<id>
+// (see ./prelaunch-pages.ts).
 //
 // Service names are the Ankeny list for this phase: no laser category, no
 // Dysport, and no prices. Team credentials, titles, bios, and photo ids are
@@ -100,6 +102,13 @@ export const PRELAUNCH_TEAM: readonly PrelaunchPerson[] = [
   },
 ];
 
+/** Paths that stay public while SITE_STATUS is "coming-soon". */
+export function isComingSoonPublicPath(pathname: string): boolean {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (path === "/services") return true;
+  return PRELAUNCH_SERVICES.some((service) => path === `/services/${service.id}`);
+}
+
 function serviceList(): string {
   const parts = PRELAUNCH_SERVICES.map((s) =>
     s.products.length > 0 ? `${s.name} (${s.products.join(", ")})` : s.name
@@ -119,7 +128,7 @@ export function prelaunchFaqs(): FAQ[] {
     },
     {
       q: "Which services will be offered?",
-      a: `The Services section on this page lists what Ankeny plans to offer: ${serviceList()}.`,
+      a: `The Services section on this page lists what Ankeny plans to offer, and each one links to its own page: ${serviceList()}.`,
     },
     {
       q: "How do I hear about opening specials?",

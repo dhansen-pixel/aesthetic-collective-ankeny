@@ -1,20 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, BookCTA } from "@/components/sections";
+import { PrelaunchServicesIndex } from "@/components/PrelaunchServicePage";
 import { JsonLd, ServiceCard } from "@/components/snippets";
 import { Btn, Eyebrow } from "@/components/ui";
+import { PRELAUNCH_SERVICES_INDEX } from "@/lib/prelaunch-pages";
 import { CATEGORIES, servicesInCat } from "@/lib/site";
 import { PROVIDER } from "@/lib/cloudinary";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, categoryService, jsonLd } from "@/lib/schema";
+import { IS_OPEN } from "@/lib/site-config";
 
-export const metadata: Metadata = pageMeta({
-  title: "Med Spa Services in Ankeny, IA | Aesthetic Collective",
-  titleAbsolute: true,
-  description:
-    "Explore Botox, dermal fillers, lip filler, facials & skin treatments, hormone therapy and medical weight loss at Aesthetic Collective Ankeny.",
-  canonical: "/services",
-});
+export const metadata: Metadata = IS_OPEN
+  ? pageMeta({
+      title: "Med Spa Services in Ankeny, IA | Aesthetic Collective",
+      titleAbsolute: true,
+      description:
+        "Explore Botox, dermal fillers, lip filler, facials & skin treatments, hormone therapy and medical weight loss at Aesthetic Collective Ankeny.",
+      canonical: "/services",
+    })
+  : pageMeta({
+      title: PRELAUNCH_SERVICES_INDEX.title,
+      titleAbsolute: true,
+      description: PRELAUNCH_SERVICES_INDEX.metaDescription,
+      canonical: "/services",
+    });
 
 // Hub-level category blurbs from the brief's /services copy (distinct from the
 // homepage card blurbs, which describe the same categories differently).
@@ -28,6 +38,7 @@ const HUB_BLURB: Record<string, string> = {
 };
 
 export default function ServicesHubPage() {
+  if (!IS_OPEN) return <PrelaunchServicesIndex />;
   return (
     <>
       <JsonLd
