@@ -23,6 +23,23 @@ const sectionPad: CSSProperties = {
   padding: "var(--ac-space-7) var(--ac-gutter)",
 };
 
+/** Face-cropped portrait. srcset stays on f_auto/q_auto; 1x can take the smaller file. */
+function teamPortrait(publicId: string) {
+  const ratio = 760 / 640;
+  const widths = [480, 640] as const;
+  const srcSet = widths
+    .map((w) => {
+      const h = Math.round(w * ratio);
+      return `${cld(publicId, { w, h, crop: "fill", gravity: "face" })} ${w}w`;
+    })
+    .join(", ");
+  return {
+    src: cld(publicId, { w: 640, h: 760, crop: "fill", gravity: "face" }),
+    srcSet,
+    sizes: "(max-width: 800px) calc(100vw - 44px), 420px",
+  };
+}
+
 function FaqAnswer({ text }: { text: string }) {
   if (!text.includes(WDM.bookUrl) || !text.includes(WDM.phone)) {
     return <p style={{ margin: 0 }}>{text}</p>;
@@ -170,7 +187,7 @@ export function ComingSoon() {
                   // Face-cropped portrait, same delivery helper the team page uses.
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={cld(person.photoId, { w: 640, h: 760, crop: "fill", gravity: "face" })}
+                    {...teamPortrait(person.photoId)}
                     alt={person.firstName}
                     width={640}
                     height={760}
@@ -183,7 +200,7 @@ export function ComingSoon() {
                   <h3 style={{ font: "300 24px/1.2 var(--ac-font)", color: "var(--ac-ink)", margin: 0 }}>
                     {person.firstName}
                     {person.credentials ? (
-                      <span style={{ font: "600 13px/1 var(--ac-font)", color: "var(--ac-gold)", letterSpacing: ".5px" }}>
+                      <span style={{ font: "600 13px/1 var(--ac-font)", color: "var(--ac-tan-text)", letterSpacing: ".5px" }}>
                         {" "}
                         {person.credentials}
                       </span>
@@ -281,7 +298,7 @@ export function ComingSoon() {
       <footer
         style={{
           background: "var(--ac-ink)",
-          color: "rgba(255,255,255,0.45)",
+          color: "var(--ac-on-ink)",
           font: "var(--ac-small)",
           textAlign: "center",
           padding: "26px var(--ac-gutter)",

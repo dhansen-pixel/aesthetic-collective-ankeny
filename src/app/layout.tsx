@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Figtree } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SiteChrome } from "@/components/SiteChrome";
 import { GoogleTagManager, GTM_ID } from "@/components/GoogleTagManager";
@@ -8,11 +8,17 @@ import { NAP, SITE_URL } from "@/lib/site";
 import { IS_OPEN } from "@/lib/site-config";
 import { OG_IMAGE_ALT, OG_IMAGE_URL } from "@/lib/cloudinary";
 
-const figtree = Figtree({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-figtree",
+// Latin variable Figtree (weights 300–700), vendored in src/fonts.
+// next/font/google fetches the files from Google during `next build`, which
+// failed a Vercel build on 2026-12-07. Local files keep that fetch out of the build.
+const figtree = localFont({
+  src: "../fonts/Figtree-Variable.woff2",
+  weight: "300 700",
+  style: "normal",
   display: "swap",
+  variable: "--font-figtree",
+  adjustFontFallback: "Arial",
+  preload: true,
 });
 
 const DEFAULT_TITLE = "Med Spa in Ankeny, IA | Aesthetic Collective";

@@ -96,6 +96,7 @@ function Shell({ children }: { children: ReactNode }) {
               width={48}
               height={41}
               style={{ height: 48, width: "auto" }}
+              priority
               unoptimized
             />
           </Link>
@@ -119,7 +120,7 @@ function Shell({ children }: { children: ReactNode }) {
       <footer
         style={{
           background: "var(--ac-ink)",
-          color: "rgba(255,255,255,0.45)",
+          color: "var(--ac-on-ink)",
           font: "var(--ac-small)",
           textAlign: "center",
           padding: "26px var(--ac-gutter)",
@@ -266,7 +267,7 @@ export function PrelaunchServiceCards({ heading }: { heading: "h2" | "h3" }) {
               textUnderlineOffset: 3,
             }}
           >
-            Learn more
+            Learn more about {service.name}
           </Link>
         </article>
       ))}

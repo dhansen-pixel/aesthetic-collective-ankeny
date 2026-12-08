@@ -42,7 +42,7 @@ export function Btn({
 
 export function Eyebrow({
   children,
-  color = "var(--ac-gold)",
+  color = "var(--ac-tan-text)",
   style,
 }: {
   children: ReactNode;

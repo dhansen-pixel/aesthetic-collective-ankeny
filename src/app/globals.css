@@ -88,9 +88,9 @@ ul {
   white-space: nowrap;
 }
 
-/* Primary — tan fill, white text */
-.ac-btn--primary { background: var(--ac-gold); color: #fff; }
-.ac-btn--primary:hover { background: var(--ac-gold-deep); }
+/* Primary — tan fill, ink text */
+.ac-btn--primary { background: var(--ac-gold); color: var(--ac-ink); }
+.ac-btn--primary:hover { background: var(--ac-gold-deep); color: var(--ac-ink); }
 
 /* Secondary — white fill, charcoal text (for use on imagery/dark) */
 .ac-btn--secondary { background: #fff; color: var(--ac-navy-deep); }
@@ -722,7 +722,7 @@ ul {
 .ac-faq summary::-webkit-details-marker { display: none; }
 .ac-faq summary::after {
   content: "+";
-  color: var(--ac-gold);
+  color: var(--ac-tan-text);
   font-size: 22px;
   line-height: 1;
   flex: none;
