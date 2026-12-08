@@ -10,7 +10,7 @@
 
 import type { Metadata } from "next";
 import { NAP } from "./site";
-import { OG_IMAGE_URL } from "./cloudinary";
+import { OG_IMAGE_ALT, OG_IMAGE_URL } from "./cloudinary";
 
 export type PageMetaInput = {
   /** Page <title>. The root layout's template appends " | Aesthetic Collective". */
@@ -29,6 +29,8 @@ export type PageMetaInput = {
   ogDescription?: string;
   /** Override the OG/Twitter image URL (defaults to the site OG image). */
   image?: string;
+  /** Alt for that image. Defaults to the branded card (place line included). */
+  imageAlt?: string;
   /** Set false for thin/utility pages that should not be indexed. */
   index?: boolean;
 };
@@ -42,10 +44,12 @@ export function pageMeta({
   ogTitle,
   ogDescription,
   image = OG_IMAGE_URL,
+  imageAlt = OG_IMAGE_ALT,
   index = true,
 }: PageMetaInput): Metadata {
   const ogT = ogTitle ?? (titleAbsolute ? title : `${title} | ${NAP.name}`);
   const ogD = ogDescription ?? description;
+  const card = { url: image, width: 1200, height: 630, alt: imageAlt };
   return {
     title: titleAbsolute ? { absolute: title } : title,
     description,
@@ -57,13 +61,13 @@ export function pageMeta({
       siteName: NAP.name,
       type: "website",
       locale: "en_US",
-      images: [{ url: image, width: 1200, height: 630 }],
+      images: [card],
     },
     twitter: {
       card: "summary_large_image",
       title: ogT,
       description: ogD,
-      images: [image],
+      images: [card],
     },
     ...(index ? {} : { robots: { index: false, follow: true } }),
   };

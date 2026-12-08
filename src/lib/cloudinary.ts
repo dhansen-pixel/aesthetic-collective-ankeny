@@ -10,18 +10,28 @@ const IMG_BASE = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload`;
 const VID_BASE = `https://res.cloudinary.com/${CLOUD_NAME}/video/upload`;
 
 /**
+ * Second line on every branded OG card. Checked at 1200×630 with the existing
+ * Montserrat 21 / letter-spacing 10 treatment: the line stays fully on the card
+ * with about 220px of margin on each side. Season only — no exact opening date.
+ */
+export const OG_CARD_PLACE_LINE = "OPENING SPRING 2027 · ANKENY, IOWA";
+
+/** Alt text for the branded card: the photo plus the place line burned into it. */
+export const OG_IMAGE_ALT = `Aesthetic Collective photo labeled ${OG_CARD_PLACE_LINE}`;
+
+/**
  * Branded Open Graph / link-unfurl card (1200×630): the photo filled edge to
- * edge with an ink-colored brand band along the bottom ("AESTHETIC COLLECTIVE ·
- * WEST DES MOINES, IOWA" in white + blush). Built entirely from Cloudinary
- * text-overlay transformations, so every page/category gets a branded card
- * from its own photo with no pre-rendered assets.
+ * edge with an ink-colored brand band along the bottom ("AESTHETIC COLLECTIVE"
+ * in white, "OPENING SPRING 2027 · ANKENY, IOWA" in blush). Built entirely from
+ * Cloudinary text-overlay transformations, so every page/category gets a branded
+ * card from its own photo with no pre-rendered assets.
  */
 export function cldOgCard(publicId: string): string {
   // Commas/slashes in overlay text must be DOUBLE-encoded (%252C) — a
   // single-encoded %2C decodes to "," and breaks Cloudinary's URL parsing.
   const enc = (s: string) => encodeURIComponent(s).replace(/%2C/g, "%252C").replace(/%2F/g, "%252F");
   const line1 = enc("  AESTHETIC  COLLECTIVE  ");
-  const line2 = enc("  WEST DES MOINES, IOWA  ");
+  const line2 = enc(`  ${OG_CARD_PLACE_LINE}  `);
   return [
     IMG_BASE,
     "f_jpg,q_auto:good,c_fill,g_auto,w_1200,h_630",
