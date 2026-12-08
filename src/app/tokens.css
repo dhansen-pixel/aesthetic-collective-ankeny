@@ -2,7 +2,7 @@
    AESTHETIC COLLECTIVE — Design Tokens
    Colors + Typography for the brand's web surfaces.
    Source of truth: the Claude Design handoff (applied design) + brand logos.
-   Typeface: Figtree, self-hosted via next/font (var: --font-figtree).
+   Typeface: Figtree, vendored and loaded with next/font/local (var: --font-figtree).
    ============================================================ */
 
 :root {
@@ -20,13 +20,15 @@
   --ac-tan-deep:   #A8826D;   /* deeper tan — pressed / emphasis */
   --ac-blush:      #F3D6BE;   /* soft blush — accent text on dark, soft badges */
   --ac-tan-logo:   #BB9A88;   /* logo tile mauve-tan */
+  --ac-tan-text:   #7D624F;   /* tan used as text; AA on white and cream */
 
   /* Neutrals — surfaces, text, lines */
   --ac-white:      #FFFFFF;
   --ac-cream:      #F6F2E9;   /* warm canvas */
   --ac-cream-2:    #FAF6F5;   /* logo cream / off-white */
   --ac-body:       #6B6668;   /* body copy */
-  --ac-muted:      #B3ACA6;   /* muted text, eyebrow labels */
+  --ac-muted:      #6C686A;   /* secondary text; AA on white and cream */
+  --ac-on-ink:     #C4BFB6;   /* quiet text on --ac-ink; AA */
   --ac-border:     #EAE6E7;   /* hairline borders, dividers */
   --ac-surface-2:  #F4F4F1;   /* alt light surface */
 
@@ -101,7 +103,7 @@
   font-size: var(--ac-label-size);
   letter-spacing: var(--ac-label-tracking);
   text-transform: uppercase;
-  color: var(--ac-gold);
+  color: var(--ac-tan-text);
   line-height: 20px;
 }
 
