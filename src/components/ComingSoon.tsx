@@ -6,6 +6,7 @@
 
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
 import { Btn, Eyebrow, Rule } from "./ui";
 import { MapEmbed } from "./MapEmbed";
@@ -113,6 +114,10 @@ export function ComingSoon() {
               {NAP.street}, {NAP.city}, {NAP.state} {NAP.zip}
             </span>
           </a>
+          <nav aria-label="Primary" className="ac-prelaunch-jump">
+            <Link href="/about">About</Link>
+            <Link href="/services">Services</Link>
+          </nav>
           <nav aria-label="On this page" className="ac-prelaunch-jump">
             <a href="#opening-list">Opening list</a>
             <a href="#services">Services</a>
@@ -304,7 +309,11 @@ export function ComingSoon() {
           padding: "26px var(--ac-gutter)",
         }}
       >
-        © 2026 Aesthetic Collective · Ankeny, IA
+        <nav aria-label="Footer" className="ac-prelaunch-jump" style={{ justifyContent: "center" }}>
+          <Link href="/about">About</Link>
+          <Link href="/services">Services</Link>
+        </nav>
+        <p style={{ margin: "8px 0 0" }}>© 2026 Aesthetic Collective · Ankeny, IA</p>
       </footer>
     </main>
   );

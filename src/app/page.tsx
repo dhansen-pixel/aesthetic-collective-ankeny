@@ -19,8 +19,8 @@ import { IS_OPEN } from "@/lib/site-config";
 const withOwnCanonical = (m: Metadata): Metadata => ({ ...m, alternates: { canonical: null } });
 
 // While SITE_STATUS = "coming-soon", this page is the coming-soon home.
-// /services and the home-preview service pages stay public (src/proxy.ts).
-// /about, /contact, /faq, /team, and /opening-list permanently redirect here.
+// /services, the home-preview service pages, and /about stay public (src/proxy.ts).
+// /contact, /faq, /team, and /opening-list permanently redirect here.
 // Unknown URLs render not-found.tsx with a 404.
 export const metadata: Metadata = withOwnCanonical(IS_OPEN
   ? pageMeta({

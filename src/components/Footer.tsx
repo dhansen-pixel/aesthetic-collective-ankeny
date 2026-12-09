@@ -22,6 +22,7 @@ const colTitle: React.CSSProperties = {
 };
 
 const EXPLORE: [string, string][] = [
+  ["About", "/about"],
   ["Our Providers", "/team"],
   ["All Services", "/services"],
   ["Contact & Location", "/contact"],

@@ -107,6 +107,9 @@ function Shell({ children }: { children: ReactNode }) {
             <Link href="/services" style={navLink}>
               Services
             </Link>
+            <Link href="/about" style={navLink}>
+              About
+            </Link>
             <Link href="#opening-list" style={navLink}>
               Opening list
             </Link>
