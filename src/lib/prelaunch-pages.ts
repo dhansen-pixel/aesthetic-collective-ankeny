@@ -22,6 +22,11 @@ export type PrelaunchPage = {
   options: readonly { name: string; text: string }[];
   faqs: readonly FAQ[];
   related: readonly { slug: string; name: string }[];
+  /**
+   * Matching live page on the West Des Moines site. Shown as a link; the
+   * Ankeny Book button stays on https://aestheticcollectives.com/book.
+   */
+  wdmHref: string;
 };
 
 const when = (subject: string): FAQ => ({
@@ -232,6 +237,32 @@ const COPY: Record<string, PageCopy> = {
 };
 
 /**
+ * Live West Des Moines pages for the same service (each returned HTTP 200
+ * with no redirect). The injectables slug contains "dysport"; that string
+ * stays in the URL only and is kept out of the copy scan and visible text.
+ */
+const WDM_SERVICE_HREF: Record<string, string> = {
+  injectables: "https://aestheticcollectives.com/services/injectables/botox-dysport-xeomin",
+  fillers: "https://aestheticcollectives.com/services/injectables/dermal-fillers",
+  "lip-filler": "https://aestheticcollectives.com/services/injectables/lip-filler",
+  facials: "https://aestheticcollectives.com/services/skincare",
+  wellness: "https://aestheticcollectives.com/services/functional-medicine",
+};
+
+/** Lead-in on each service page. The following clause is the link. */
+export const WDM_SERVICE_LINK_LEAD = "Want it before Ankeny opens?";
+
+/** Link text on each service page: "See [service] in West Des Moines". */
+export function wdmServiceSeeLabel(name: string): string {
+  return `See ${name} in West Des Moines`;
+}
+
+/** Full visible line. Scanned with the rest of the prelaunch copy. */
+export function wdmServiceLinkText(name: string): string {
+  return `${WDM_SERVICE_LINK_LEAD} ${wdmServiceSeeLabel(name)}`;
+}
+
+/**
  * After launch, preview-only URLs should keep working. `/services/injectables`
  * is already the open-site category page, so it is not in this map.
  */
@@ -319,6 +350,9 @@ function buildPages(): PrelaunchPage[] {
       return { slug, name: target.name };
     });
 
+    const wdmHref = WDM_SERVICE_HREF[service.id];
+    if (!wdmHref) throw new Error(`${service.id} needs a West Des Moines service URL`);
+
     const page: PrelaunchPage = {
       slug: service.id,
       name: service.name,
@@ -330,12 +364,14 @@ function buildPages(): PrelaunchPage[] {
       options,
       faqs: copy.faqs,
       related,
+      wdmHref,
     };
 
     const blob = [
       page.title,
       page.metaDescription,
       page.name,
+      wdmServiceLinkText(page.name),
       ...page.about,
       ...page.who,
       ...page.expect,

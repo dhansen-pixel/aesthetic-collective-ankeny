@@ -10,7 +10,7 @@ import { OpeningListForm } from "./OpeningListForm";
 import { JsonLd } from "./snippets";
 import { Btn, Eyebrow, Rule } from "./ui";
 import { openingListWebhookUrl } from "@/lib/opening-list";
-import type { PrelaunchPage } from "@/lib/prelaunch-pages";
+import { WDM_SERVICE_LINK_LEAD, wdmServiceSeeLabel, type PrelaunchPage } from "@/lib/prelaunch-pages";
 import { PRELAUNCH_SERVICES } from "@/lib/prelaunch";
 import { breadcrumbSchema, faqSchema, jsonLd, prelaunchServiceNode } from "@/lib/schema";
 import { NAP } from "@/lib/site";
@@ -211,7 +211,13 @@ function OpeningListSection() {
   );
 }
 
-function WestDesMoinesSection() {
+const contentLink: CSSProperties = {
+  color: "var(--ac-navy)",
+  textDecoration: "underline",
+  textUnderlineOffset: 3,
+};
+
+function WestDesMoinesSection({ service }: { service?: PrelaunchPage }) {
   return (
     <section style={{ background: "#fff" }}>
       <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 18, maxWidth: 760 }}>
@@ -224,6 +230,14 @@ function WestDesMoinesSection() {
           Until Ankeny opens, you can book at Aesthetic Collective in West Des Moines. The phone number below is the
           West Des Moines studio.
         </p>
+        {service ? (
+          <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
+            {WDM_SERVICE_LINK_LEAD}{" "}
+            <a href={service.wdmHref} target="_blank" rel="noopener noreferrer" style={contentLink}>
+              {wdmServiceSeeLabel(service.name)}
+            </a>
+          </p>
+        ) : null}
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 6 }}>
           <Btn variant="primary" href={WDM.bookUrl} external>
             Book in West Des Moines
@@ -412,7 +426,7 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
           </div>
         </article>
         <OpeningListSection />
-        <WestDesMoinesSection />
+        <WestDesMoinesSection service={page} />
       </main>
     </Shell>
   );
