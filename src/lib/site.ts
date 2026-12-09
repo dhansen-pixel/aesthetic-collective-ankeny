@@ -1293,8 +1293,7 @@ export const teamBySlug = (slug: string) => TEAM.find((t) => t.slug === slug);
 /** Placeholder photo id for providers without a headshot yet (renders the brand mark). */
 export { TEAM_PHOTO_PLACEHOLDER };
 
-/** The practice's other locations — cross-linked in the footer. */
+/** The practice's other location — cross-linked in the footer. */
 export const OTHER_LOCATIONS = [
   { label: "West Des Moines, IA", href: "https://aestheticcollectives.com", external: true },
-  { label: "Plano, TX", href: "https://ac-plano.com", external: true },
 ] as const;

@@ -20,7 +20,6 @@ import {
   BOOK_TEXT,
   FOUNDER_SENTENCE,
   OPENING_LIST_TEXT,
-  PLANO_LOCATION,
   SERVICES_LINK_LABEL,
   TEAM_SENTENCE,
   WHERE_HEADING,
@@ -178,9 +177,8 @@ function AboutArticle() {
             </h2>
             <Rule />
           </div>
-          <div className="ac-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
+          <div style={{ maxWidth: 520 }}>
             <LocationCard {...WDM_LOCATION} />
-            <LocationCard {...PLANO_LOCATION} />
           </div>
         </div>
       </section>

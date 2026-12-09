@@ -1,14 +1,13 @@
 // About page copy and JSON-LD.
 //
-// Facts are limited to what the three live sites already publish:
+// Facts are limited to what the Ankeny and West Des Moines sites already publish:
 //   - https://www.ac-ankeny.com/ (third location, Spring 2027, Ankeny address,
 //     planned services, first names joining from West Des Moines)
 //   - https://aestheticcollectives.com/about (founder, West Des Moines address
 //     and phone, Facebook)
-//   - https://ac-plano.com/about (founder, Plano address and phone, Facebook)
 // No Ankeny phone, hours, prices, laser services, reviews, results, or a
-// "Medically reviewed by" line. Founder credentials are the sister sites'
-// published name line, not an Ankeny provider listing.
+// "Medically reviewed by" line. Founder credentials are the West Des Moines
+// about page's published name line, not an Ankeny provider listing.
 
 import "server-only";
 import { PRELAUNCH_SERVICES } from "./prelaunch";
@@ -26,11 +25,11 @@ export const ABOUT_H1 = ABOUT_TITLE;
 export const ABOUT_CRUMB = "About";
 
 export const ABOUT_META_DESCRIPTION =
-  "Aesthetic Collective operates in West Des Moines, Iowa and Plano, Texas. The Ankeny location opens Spring 2027. See the services planned here.";
+  "Aesthetic Collective operates in West Des Moines, Iowa. The Ankeny location opens Spring 2027. See the services planned here.";
 
 export const ABOUT_EYEBROW = `Opening ${OPENING}`;
 
-/** Published on both sister about pages as the person who founded the practice. */
+/** Published on the West Des Moines about page as the person who founded the practice. */
 export const FOUNDER_SENTENCE = "Dr. Darya Hansen, DNP, ARNP, founded Aesthetic Collective.";
 
 export const WHERE_HEADING = "Where Aesthetic Collective operates";
@@ -66,17 +65,6 @@ export const WDM_LOCATION = {
   phoneNote: "That phone number is West Des Moines, not Ankeny.",
 } as const;
 
-/** Plano address and phone from that location's live about page. */
-export const PLANO_LOCATION = {
-  heading: "Plano, Texas",
-  linkLabel: "Aesthetic Collective in Plano",
-  href: "https://ac-plano.com",
-  address: "7800 Dallas Parkway, Suite 100, Plano, TX 75024",
-  phone: "(469) 829-2975",
-  phoneRaw: "4698292975",
-  phoneNote: "That phone number is Plano, not Ankeny.",
-} as const;
-
 export const BRAND_ID = `${SITE_URL}/#organization`;
 
 export type IdentityLink = { href: string; label: string };
@@ -85,18 +73,15 @@ export type IdentityLink = { href: string; label: string };
 export function identityLinks(): IdentityLink[] {
   const links: IdentityLink[] = [
     { href: WDM_LOCATION.href, label: WDM_LOCATION.linkLabel },
-    { href: PLANO_LOCATION.href, label: PLANO_LOCATION.linkLabel },
     { href: NAP.facebook, label: "Aesthetic Collective on Facebook" },
   ];
   if (LAUNCH.instagram) links.push({ href: LAUNCH.instagram, label: "Instagram" });
   return links;
 }
 
-/** Facebook (and Instagram, once Ankeny has one). The two studios are linked as locations. */
+/** Facebook (and Instagram, once Ankeny has one). West Des Moines is linked as a location. */
 export function profileLinks(): IdentityLink[] {
-  return identityLinks().filter(
-    (link) => link.href !== WDM_LOCATION.href && link.href !== PLANO_LOCATION.href
-  );
+  return identityLinks().filter((link) => link.href !== WDM_LOCATION.href);
 }
 
 export function plannedServiceLines(): { href: string; text: string }[] {
@@ -203,8 +188,15 @@ function assertAboutCopy() {
   if (!links.some((link) => link.href === "https://aestheticcollectives.com")) {
     throw new Error("About page must link the West Des Moines site");
   }
-  if (!links.some((link) => link.href === "https://ac-plano.com")) {
-    throw new Error("About page must link the Plano site");
+  const allowedIdentity = new Set<string>([
+    WDM.url,
+    NAP.facebook,
+    ...(LAUNCH.instagram ? [LAUNCH.instagram] : []),
+  ]);
+  for (const link of links) {
+    if (!allowedIdentity.has(link.href)) {
+      throw new Error(`Unexpected identity link: ${link.href}`);
+    }
   }
 
   const blob = [
@@ -225,20 +217,15 @@ function assertAboutCopy() {
     WDM_LOCATION.address,
     WDM_LOCATION.phone,
     WDM_LOCATION.phoneNote,
-    PLANO_LOCATION.heading,
-    PLANO_LOCATION.linkLabel,
-    PLANO_LOCATION.address,
-    PLANO_LOCATION.phone,
-    PLANO_LOCATION.phoneNote,
     ankenyAddressLine(),
     ...plannedServiceLines().map((line) => line.text),
     ...links.map((link) => link.label),
   ].join("\n");
 
   if (!blob.includes(WDM.phone)) throw new Error("West Des Moines phone must stay labeled on the page");
-  const withoutKnownPhones = blob.replaceAll(WDM.phone, "").replaceAll(PLANO_LOCATION.phone, "");
+  const withoutKnownPhones = blob.replaceAll(WDM.phone, "");
   if (/\(\d{3}\)/.test(withoutKnownPhones)) {
-    throw new Error("About copy has a phone number that is not West Des Moines or Plano");
+    throw new Error("About copy has a phone number that is not West Des Moines");
   }
 
   for (const pattern of BANNED) {

@@ -3,8 +3,7 @@
 # Aesthetic Collective — Ankeny, IA (www.ac-ankeny.com)
 
 Third location's site, forked from the West Des Moines site (same design system,
-components and templates) — set up the same way ac-plano.com is separate from
-aestheticcollectives.com. `ARCHITECTURE.md` / `DECISIONS.md` are inherited from the
+components and templates), separate from aestheticcollectives.com. `ARCHITECTURE.md` / `DECISIONS.md` are inherited from the
 WDM repo and describe the shared design system; WDM-only integrations they mention
 (Featurable reviews, Boulevard, GHL popup, Tally forms, GTM container, blog, /lp)
 were deliberately NOT carried over.
