@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { PageHero, BookCTA } from "@/components/sections";
 import { PrelaunchServicePage } from "@/components/PrelaunchServicePage";
 import { JsonLd, ServiceCard } from "@/components/snippets";
 import { FAQAccordion } from "@/components/FAQAccordion";
+import { INJECTABLES_GUIDE_LINK } from "@/lib/neuromodulator-guide";
+import { NEUROMODULATOR_GUIDE_PATH } from "@/lib/prelaunch";
 import { openRedirectForSlug, prelaunchPageBySlug, prelaunchPages } from "@/lib/prelaunch-pages";
 import { CATEGORIES, NAP, catBySlug, servicesInCat } from "@/lib/site";
 import { cldOgCard } from "@/lib/cloudinary";
@@ -124,6 +127,16 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
       )}
 
       <section style={{ maxWidth: 1400, margin: "0 auto", padding: "var(--ac-space-7) var(--ac-gutter)" }}>
+        {category === "injectables" ? (
+          <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: "0 0 28px" }}>
+            <Link
+              href={NEUROMODULATOR_GUIDE_PATH}
+              style={{ color: "var(--ac-navy)", textDecoration: "underline", textUnderlineOffset: 3 }}
+            >
+              {INJECTABLES_GUIDE_LINK}
+            </Link>
+          </p>
+        ) : null}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px,1fr))", gap: 30 }}>
           {services.map((s) => (
             <ServiceCard key={s.slug} s={s} blurb={s.catBlurb} />

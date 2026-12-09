@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Btn, Eyebrow, Rule } from "@/components/ui";
+import { GUIDE_NAV_LABEL, NEUROMODULATOR_GUIDE_PATH } from "@/lib/neuromodulator-guide";
 import { PRELAUNCH_SERVICES } from "@/lib/prelaunch";
 import { NAP } from "@/lib/site";
 import { IS_OPEN, OPENING, WDM } from "@/lib/site-config";
@@ -36,6 +37,7 @@ function ComingSoonNotFound() {
       href: `/services/${service.id}`,
       label: service.name,
     })),
+    { href: NEUROMODULATOR_GUIDE_PATH, label: GUIDE_NAV_LABEL },
     { href: "/#opening-list", label: "Opening list" },
   ];
 
