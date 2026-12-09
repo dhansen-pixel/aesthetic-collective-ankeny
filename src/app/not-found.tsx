@@ -31,6 +31,7 @@ const linkStyle: CSSProperties = {
 function ComingSoonNotFound() {
   const pages = [
     { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
     { href: "/services", label: "Services" },
     ...PRELAUNCH_SERVICES.map((service) => ({
       href: `/services/${service.id}`,
@@ -162,6 +163,9 @@ function OpenNotFound() {
       <div style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center" }}>
         <Btn variant="primary" href="/">
           Back Home
+        </Btn>
+        <Btn variant="outline" href="/about">
+          About
         </Btn>
         <Btn variant="outline" href="/services">
           Browse Treatments

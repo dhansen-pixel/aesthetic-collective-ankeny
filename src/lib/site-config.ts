@@ -1,12 +1,12 @@
 // site-config.ts — THE launch switch for the Ankeny site.
 //
 // ┌──────────────────────────────────────────────────────────────────────┐
-// │  SITE_STATUS = "coming-soon"  → Coming Soon home, plus /services and   │
-// │                                 one page per home-preview service.     │
-// │                                 Unknown URLs 404. /about and /contact  │
-// │                                 308 to /. /faq, /team, /opening-list    │
-// │                                 308 to the matching homepage anchor.    │
-// │  SITE_STATUS = "open"         → the full site (home, services,         │
+// │  SITE_STATUS = "coming-soon"  → Coming Soon home, plus /services,      │
+// │                                 one page per home-preview service,     │
+// │                                 and /about. Unknown URLs 404.          │
+// │                                 /contact 308 to /. /faq, /team, and    │
+// │                                 /opening-list 308 to homepage anchors. │
+// │  SITE_STATUS = "open"         → the full site (home, about, services,  │
 // │                                 providers, contact/location)           │
 // └──────────────────────────────────────────────────────────────────────┘
 //

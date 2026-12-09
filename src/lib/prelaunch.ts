@@ -105,6 +105,7 @@ export const PRELAUNCH_TEAM: readonly PrelaunchPerson[] = [
 /** Paths that stay public while SITE_STATUS is "coming-soon". */
 export function isComingSoonPublicPath(pathname: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (path === "/about") return true;
   if (path === "/services") return true;
   return PRELAUNCH_SERVICES.some((service) => path === `/services/${service.id}`);
 }

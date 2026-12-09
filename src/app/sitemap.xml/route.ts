@@ -15,12 +15,13 @@ type Entry = {
   priority: number;
 };
 
-// Coming Soon mode: the home page, the pre-opening service pages, and llms.txt.
-// Open mode: every page of the full site.
+// Coming Soon mode: the home page, /about, the pre-opening service pages, and llms.txt.
+// Open mode: every page of the full site, including /about.
 function buildEntries(): Entry[] {
   if (!IS_OPEN) {
     return [
       { path: "/", changefreq: "weekly", priority: 1.0 },
+      { path: "/about", changefreq: "monthly", priority: 0.6 },
       { path: "/services", changefreq: "monthly", priority: 0.8 },
       ...PRELAUNCH_SERVICES.map(
         (service): Entry => ({
@@ -35,6 +36,7 @@ function buildEntries(): Entry[] {
 
   const core: Entry[] = [
     { path: "/", changefreq: "weekly", priority: 1.0 },
+    { path: "/about", changefreq: "monthly", priority: 0.7 },
     { path: "/services", changefreq: "monthly", priority: 0.9 },
     { path: "/contact", changefreq: "monthly", priority: 0.8 },
   ];

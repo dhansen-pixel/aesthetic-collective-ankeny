@@ -19,9 +19,10 @@ import { CATEGORIES, NAP, servicesInCat, telHref } from "@/lib/site";
 import { Btn } from "./ui";
 import { BookButton } from "./BookButton";
 
-// Ankeny: the open site is home, services, providers and contact/location only.
+// Ankeny: the open site is home, services, about, providers, and contact/location.
 const NAV_LINKS: { label: string; href: string; menu?: "services" | "locations" }[] = [
   { label: "Services", href: "/services", menu: "services" },
+  { label: "About", href: "/about" },
   { label: "Providers", href: "/team" },
   { label: "Contact & Location", href: "/contact" },
 ];
@@ -388,6 +389,7 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
           </div>
         )}
 
+        <Link href="/about" onClick={onClose} style={linkStyle}>About</Link>
         <Link href="/team" onClick={onClose} style={linkStyle}>Providers</Link>
         <Link href="/contact" onClick={onClose} style={linkStyle}>Contact &amp; Location</Link>
 
