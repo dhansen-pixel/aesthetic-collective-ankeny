@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Btn, Eyebrow, Rule } from "@/components/ui";
-import { PRELAUNCH_SERVICES } from "@/lib/prelaunch";
+import { PRELAUNCH_SERVICES, STANDALONE_PRELAUNCH_PAGES } from "@/lib/prelaunch";
 import { NAP } from "@/lib/site";
 import { IS_OPEN, OPENING, WDM } from "@/lib/site-config";
 
@@ -36,6 +36,10 @@ function ComingSoonNotFound() {
     ...PRELAUNCH_SERVICES.map((service) => ({
       href: `/services/${service.id}`,
       label: service.name,
+    })),
+    ...STANDALONE_PRELAUNCH_PAGES.map((page) => ({
+      href: `/services/${page.id}`,
+      label: page.name,
     })),
     { href: "/#opening-list", label: "Opening list" },
   ];

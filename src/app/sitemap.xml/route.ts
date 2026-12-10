@@ -5,7 +5,7 @@
 // same sitemaps.org urlset as before. Entries are still generated from the data
 // layer so the sitemap stays in sync as pages are added.
 
-import { PRELAUNCH_SERVICES } from "@/lib/prelaunch";
+import { PRELAUNCH_SERVICES, STANDALONE_PRELAUNCH_PAGES } from "@/lib/prelaunch";
 import { CATEGORIES, SERVICES, SITE_URL, TEAM } from "@/lib/site";
 import { IS_OPEN } from "@/lib/site-config";
 
@@ -26,6 +26,13 @@ function buildEntries(): Entry[] {
       ...PRELAUNCH_SERVICES.map(
         (service): Entry => ({
           path: `/services/${service.id}`,
+          changefreq: "monthly",
+          priority: 0.7,
+        })
+      ),
+      ...STANDALONE_PRELAUNCH_PAGES.map(
+        (page): Entry => ({
+          path: `/services/${page.id}`,
           changefreq: "monthly",
           priority: 0.7,
         })
