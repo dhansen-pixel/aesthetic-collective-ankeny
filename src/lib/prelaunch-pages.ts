@@ -1,12 +1,13 @@
 // Copy for the pre-opening service pages (/services and /services/<id>).
 //
 // One page per PRELAUNCH_SERVICES entry — the home page preview is the list.
-// Do not add a service here that is not in that list. No prices, no laser,
-// no Dysport, no invented results, statistics, reviews, credentials, hours,
-// or an exact opening date.
+// STANDALONE_PRELAUNCH_PAGES are public too, but they are not home cards.
+// Do not add a service here that is not in one of those lists. No prices, no
+// laser, no Dysport, no invented results, statistics, reviews, credentials,
+// hours, or an exact opening date. Tie Ankeny only to West Des Moines.
 
 import "server-only";
-import { PRELAUNCH_SERVICES } from "./prelaunch";
+import { PRELAUNCH_SERVICES, STANDALONE_PRELAUNCH_PAGES } from "./prelaunch";
 import { OPENING, WDM } from "./site-config";
 import type { FAQ } from "./site";
 
@@ -19,9 +20,11 @@ export type PrelaunchPage = {
   about: readonly string[];
   who: readonly string[];
   expect: readonly string[];
-  options: readonly { name: string; text: string }[];
+  options: readonly { name: string; text: string; href?: string }[];
   faqs: readonly FAQ[];
   related: readonly { slug: string; name: string }[];
+  /** Short line for the /services index. Home preview cards do not use this. */
+  indexDescription?: string;
   /**
    * Matching live page on the West Des Moines site. Shown as a link; the
    * Ankeny Book button stays on https://aestheticcollectives.com/book.
@@ -45,10 +48,12 @@ type PageCopy = {
   about: readonly string[];
   who: readonly string[];
   expect: readonly string[];
-  options?: readonly { name: string; text: string }[];
+  options?: readonly { name: string; text: string; href?: string }[];
   faqs: readonly FAQ[];
-  /** Other preview slugs to link. */
+  /** Other prelaunch slugs to link, including standalone pages. */
   related?: readonly string[];
+  /** Shown on /services for standalone pages only. */
+  indexDescription?: string;
 };
 
 const COPY: Record<string, PageCopy> = {
@@ -218,6 +223,7 @@ const COPY: Record<string, PageCopy> = {
       {
         name: "Medical Weight Loss",
         text: "Medical weight loss is a visit about weight with a provider. This page does not name a medication or an amount of weight.",
+        href: "/services/medical-weight-loss",
       },
     ],
     faqs: [
@@ -232,7 +238,50 @@ const COPY: Record<string, PageCopy> = {
       },
       bookNow(),
     ],
-    related: [],
+    related: ["medical-weight-loss"],
+  },
+  "medical-weight-loss": {
+    title: `Medical Weight Loss in Ankeny, IA (Opening ${OPENING})`,
+    metaDescription: `Medical weight loss is not offered in Ankeny yet. The location opens ${OPENING}. Join the opening list or book West Des Moines.`,
+    indexDescription: `Planned under Functional Medicine & Wellness. Not offered in Ankeny yet. The location opens ${OPENING}.`,
+    about: [
+      `Medical weight loss is not offered in Ankeny yet. The Ankeny location opens ${OPENING}. There is no exact opening date. The West Des Moines medical weight loss page describes it as a physician-guided program tailored to your health history, lifestyle, and goals, rather than diet and exercise alone. Plans may include nutritional guidance, lifestyle recommendations, ongoing monitoring, and medication when it is medically appropriate.`,
+      "That page describes medical weight loss as a physician-guided approach to weight management that goes beyond diet and exercise alone. Programs there are tailored to health history, lifestyle, goals, and individual needs. Treatment plans may include nutritional guidance, lifestyle recommendations, ongoing monitoring, and medication options when medically appropriate. The stated goal is to help patients build sustainable habits and long-term strategies that support overall health and wellness.",
+      "The same page says the program may address difficulty losing weight despite diet and exercise, weight regain, metabolic health concerns, and lifestyle and nutrition support. For weight regain, it says the program provides accountability and structured support designed to encourage long-term success. It also lists personalized treatment plans, physician-guided care, ongoing accountability and support, nutrition and lifestyle guidance, evidence-based treatment recommendations, medication options when appropriate, regular progress monitoring, and a focus on sustainable, long-term results.",
+    ],
+    who: [
+      "The West Des Moines page says individuals who are struggling to achieve their weight management goals, or who are looking for structured professional support, may benefit from a consultation. It is not for everyone. A provider decides whether it is appropriate. This page is general information, not medical advice. The service is not offered in Ankeny yet.",
+    ],
+    expect: [
+      "At West Des Moines, the visit starts with a review of health history, lifestyle, weight management goals, and any factors that may be affecting progress.",
+      "A provider may recommend laboratory testing and develop a customized treatment plan based on individual needs and goals.",
+      "Follow-up visits help track progress, make adjustments when necessary, and provide continued support. Ankeny does not offer this visit yet.",
+    ],
+    faqs: [
+      when("medical weight loss"),
+      {
+        q: "Are GLP-1 medications part of medical weight loss in Ankeny?",
+        a: "Not yet. Ankeny does not offer medical weight loss. The West Des Moines page says that, when medically appropriate, GLP-1 medications may be included as part of a comprehensive, physician-supervised weight loss program.",
+      },
+      {
+        q: "Who is a candidate for medical weight loss?",
+        a: "The West Des Moines page says individuals who are struggling to achieve their weight management goals, or who are looking for structured professional support, may benefit from a consultation. A provider decides whether it is appropriate. It is not offered in Ankeny yet.",
+      },
+      {
+        q: "How much weight can I expect to lose?",
+        a: "The West Des Moines page says results vary based on the individual, treatment plan, lifestyle factors, and adherence to recommendations. A provider discusses expectations at a consultation. This page does not state an amount of weight. The service is not offered in Ankeny yet.",
+      },
+      {
+        q: "Are medications required?",
+        a: "The West Des Moines page says no. Treatment plans are personalized, and medication recommendations are based on individual needs and medical appropriateness. Ankeny does not offer medical weight loss yet.",
+      },
+      {
+        q: "Who oversees the medical weight loss program?",
+        a: "The West Des Moines page says qualified healthcare providers oversee the program, monitor progress, and adjust recommendations. This page does not name an Ankeny provider. The service is not offered in Ankeny yet.",
+      },
+      bookNow(),
+    ],
+    related: ["wellness"],
   },
 };
 
@@ -247,6 +296,8 @@ const WDM_SERVICE_HREF: Record<string, string> = {
   "lip-filler": "https://aestheticcollectives.com/services/injectables/lip-filler",
   facials: "https://aestheticcollectives.com/services/skincare",
   wellness: "https://aestheticcollectives.com/services/functional-medicine",
+  // Confirmed HTTP 200 with no redirect on 2026-12-10. Canonical URL on the live site.
+  "medical-weight-loss": "https://aestheticcollectives.com/services/functional-medicine/weight-loss",
 };
 
 /** Lead-in on each service page. The following clause is the link. */
@@ -271,6 +322,7 @@ const OPEN_REDIRECT: Record<string, string> = {
   "lip-filler": "/services/injectables/lip-filler",
   facials: "/services/skincare",
   wellness: "/services/functional-medicine",
+  "medical-weight-loss": "/services/functional-medicine/weight-loss",
 };
 
 export function openRedirectForSlug(slug: string): string | null {
@@ -313,10 +365,98 @@ function assertClean(label: string, text: string) {
   }
 }
 
+function knownServiceName(slug: string): string | undefined {
+  return (
+    PRELAUNCH_SERVICES.find((service) => service.id === slug)?.name ??
+    STANDALONE_PRELAUNCH_PAGES.find((page) => page.id === slug)?.name
+  );
+}
+
+function buildOne(
+  id: string,
+  name: string,
+  products: readonly string[],
+  matchProducts: boolean
+): PrelaunchPage {
+  const copy = COPY[id];
+  if (!copy) throw new Error(`No prelaunch page copy for ${id}`);
+  const options = copy.options ?? [];
+  const isStandalone = STANDALONE_PRELAUNCH_PAGES.some((page) => page.id === id);
+  if (matchProducts) {
+    if (options.length !== products.length) {
+      throw new Error(`${id} must describe every product on the home preview`);
+    }
+    products.forEach((product, i) => {
+      if (options[i]?.name !== product) {
+        throw new Error(`${id} option ${i} must be "${product}"`);
+      }
+    });
+  }
+  if (isStandalone && !copy.indexDescription) throw new Error(`${id} needs an index description`);
+  if (!isStandalone && copy.indexDescription) {
+    throw new Error(`${id} index description is only for standalone pages`);
+  }
+  if (copy.about.length === 0) throw new Error(`${id} needs a description`);
+  if (copy.title.length > 60) {
+    throw new Error(`${id} title is ${copy.title.length} characters: ${copy.title}`);
+  }
+
+  const related = (copy.related ?? []).map((slug) => {
+    if (slug === id) throw new Error(`${id} cannot relate to itself`);
+    const targetName = knownServiceName(slug);
+    if (!targetName) throw new Error(`${id} related slug "${slug}" is not a prelaunch page`);
+    return { slug, name: targetName };
+  });
+
+  const wdmHref = WDM_SERVICE_HREF[id];
+  if (!wdmHref) throw new Error(`${id} needs a West Des Moines service URL`);
+
+  const page: PrelaunchPage = {
+    slug: id,
+    name,
+    title: copy.title,
+    metaDescription: copy.metaDescription,
+    about: copy.about,
+    who: copy.who,
+    expect: copy.expect,
+    options,
+    faqs: copy.faqs,
+    related,
+    wdmHref,
+    ...(copy.indexDescription ? { indexDescription: copy.indexDescription } : {}),
+  };
+
+  const blob = [
+    page.title,
+    page.metaDescription,
+    page.name,
+    page.indexDescription ?? "",
+    wdmServiceLinkText(page.name),
+    ...page.about,
+    ...page.who,
+    ...page.expect,
+    ...page.options.flatMap((o) => [o.name, o.text, o.href ?? ""]),
+    ...page.faqs.flatMap((f) => [f.q, f.a]),
+    ...page.related.map((r) => r.name),
+  ].join("\n");
+  assertClean(id, blob);
+  return page;
+}
+
 function buildPages(): PrelaunchPage[] {
-  const known = new Set(PRELAUNCH_SERVICES.map((s) => s.id));
+  const standaloneIds = new Set(STANDALONE_PRELAUNCH_PAGES.map((page) => page.id));
+  const previewIds = new Set(PRELAUNCH_SERVICES.map((service) => service.id));
+  for (const id of standaloneIds) {
+    if (previewIds.has(id)) {
+      throw new Error(`${id} cannot be both a home preview service and a standalone page`);
+    }
+  }
+  const known = new Set([...previewIds, ...standaloneIds]);
   for (const id of Object.keys(COPY)) {
-    if (!known.has(id)) throw new Error(`Prelaunch page "${id}" is not on the home preview`);
+    if (!known.has(id)) throw new Error(`Prelaunch page "${id}" is not a public coming-soon service`);
+  }
+  for (const id of known) {
+    if (!COPY[id]) throw new Error(`No prelaunch page copy for ${id}`);
   }
 
   const titles = [PRELAUNCH_SERVICES_INDEX.title];
@@ -325,63 +465,11 @@ function buildPages(): PrelaunchPage[] {
     throw new Error(`Services index title is ${PRELAUNCH_SERVICES_INDEX.title.length} characters`);
   }
 
-  const pages = PRELAUNCH_SERVICES.map((service) => {
-    const copy = COPY[service.id];
-    if (!copy) throw new Error(`No prelaunch page copy for ${service.id}`);
-    const options = copy.options ?? [];
-    if (options.length !== service.products.length) {
-      throw new Error(`${service.id} must describe every product on the home preview`);
-    }
-    service.products.forEach((product, i) => {
-      if (options[i]?.name !== product) {
-        throw new Error(`${service.id} option ${i} must be "${product}"`);
-      }
-    });
-    if (copy.about.length === 0) throw new Error(`${service.id} needs a description`);
-    if (copy.title.length > 60) {
-      throw new Error(`${service.id} title is ${copy.title.length} characters: ${copy.title}`);
-    }
-    titles.push(copy.title);
-
-    const related = (copy.related ?? []).map((slug) => {
-      if (slug === service.id) throw new Error(`${service.id} cannot relate to itself`);
-      const target = PRELAUNCH_SERVICES.find((s) => s.id === slug);
-      if (!target) throw new Error(`${service.id} related slug "${slug}" is not on the home preview`);
-      return { slug, name: target.name };
-    });
-
-    const wdmHref = WDM_SERVICE_HREF[service.id];
-    if (!wdmHref) throw new Error(`${service.id} needs a West Des Moines service URL`);
-
-    const page: PrelaunchPage = {
-      slug: service.id,
-      name: service.name,
-      title: copy.title,
-      metaDescription: copy.metaDescription,
-      about: copy.about,
-      who: copy.who,
-      expect: copy.expect,
-      options,
-      faqs: copy.faqs,
-      related,
-      wdmHref,
-    };
-
-    const blob = [
-      page.title,
-      page.metaDescription,
-      page.name,
-      wdmServiceLinkText(page.name),
-      ...page.about,
-      ...page.who,
-      ...page.expect,
-      ...page.options.flatMap((o) => [o.name, o.text]),
-      ...page.faqs.flatMap((f) => [f.q, f.a]),
-      ...page.related.map((r) => r.name),
-    ].join("\n");
-    assertClean(service.id, blob);
-    return page;
-  });
+  const pages = [
+    ...PRELAUNCH_SERVICES.map((service) => buildOne(service.id, service.name, service.products, true)),
+    ...STANDALONE_PRELAUNCH_PAGES.map((page) => buildOne(page.id, page.name, [], false)),
+  ];
+  for (const page of pages) titles.push(page.title);
 
   if (new Set(titles).size !== titles.length) {
     throw new Error("Prelaunch page titles must be unique");
@@ -397,4 +485,15 @@ export function prelaunchPages(): readonly PrelaunchPage[] {
 
 export function prelaunchPageBySlug(slug: string): PrelaunchPage | undefined {
   return PAGES.find((p) => p.slug === slug);
+}
+
+export type StandaloneIndexCard = { id: string; name: string; description: string };
+
+/** Cards for /services only. The home preview stays on PRELAUNCH_SERVICES. */
+export function standaloneIndexCards(): readonly StandaloneIndexCard[] {
+  return STANDALONE_PRELAUNCH_PAGES.map((item) => {
+    const page = PAGES.find((entry) => entry.slug === item.id);
+    if (!page?.indexDescription) throw new Error(`${item.id} is missing an index description`);
+    return { id: page.slug, name: page.name, description: page.indexDescription };
+  });
 }

@@ -10,7 +10,13 @@ import { OpeningListForm } from "./OpeningListForm";
 import { JsonLd } from "./snippets";
 import { Btn, Eyebrow, Rule } from "./ui";
 import { openingListWebhookUrl } from "@/lib/opening-list";
-import { WDM_SERVICE_LINK_LEAD, wdmServiceSeeLabel, type PrelaunchPage } from "@/lib/prelaunch-pages";
+import {
+  WDM_SERVICE_LINK_LEAD,
+  standaloneIndexCards,
+  wdmServiceSeeLabel,
+  type PrelaunchPage,
+  type StandaloneIndexCard,
+} from "@/lib/prelaunch-pages";
 import { PRELAUNCH_SERVICES } from "@/lib/prelaunch";
 import { breadcrumbSchema, faqSchema, jsonLd, prelaunchServiceNode } from "@/lib/schema";
 import { NAP } from "@/lib/site";
@@ -255,11 +261,25 @@ function WestDesMoinesSection({ service }: { service?: PrelaunchPage }) {
   );
 }
 
-export function PrelaunchServiceCards({ heading }: { heading: "h2" | "h3" }) {
+export function PrelaunchServiceCards({
+  heading,
+  extra = [],
+}: {
+  heading: "h2" | "h3";
+  extra?: readonly StandaloneIndexCard[];
+}) {
   const Heading = heading;
+  const cards = [
+    ...PRELAUNCH_SERVICES.map((service) => ({
+      id: service.id,
+      name: service.name,
+      description: service.description,
+    })),
+    ...extra,
+  ];
   return (
     <div className="ac-prelaunch-services">
-      {PRELAUNCH_SERVICES.map((service) => (
+      {cards.map((service) => (
         <article key={service.id} className="ac-card ac-card--bordered" style={{ padding: "26px 24px" }}>
           <Heading style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: "0 0 12px" }}>
             <Link
@@ -293,6 +313,7 @@ export function PrelaunchServiceCards({ heading }: { heading: "h2" | "h3" }) {
 }
 
 export function PrelaunchServicesIndex() {
+  const extras = standaloneIndexCards();
   return (
     <Shell>
       <JsonLd
@@ -300,6 +321,7 @@ export function PrelaunchServicesIndex() {
           ...PRELAUNCH_SERVICES.map((service) =>
             prelaunchServiceNode(service.name, service.description, service.id)
           ),
+          ...extras.map((card) => prelaunchServiceNode(card.name, card.description, card.id)),
           breadcrumbSchema([
             { label: "Home", href: "/" },
             { label: "Services", href: "/services" },
@@ -320,7 +342,7 @@ export function PrelaunchServicesIndex() {
             </p>
             <ComingNote subject="These services are not available" />
             <AddressLine />
-            <PrelaunchServiceCards heading="h2" />
+            <PrelaunchServiceCards heading="h2" extra={extras} />
           </div>
         </section>
         <OpeningListSection />
@@ -386,7 +408,15 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
                 </h2>
                 {page.options.map((option) => (
                   <div key={option.name} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                    <h3 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: 0 }}>{option.name}</h3>
+                    <h3 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: 0 }}>
+                      {option.href ? (
+                        <Link href={option.href} style={contentLink}>
+                          {option.name}
+                        </Link>
+                      ) : (
+                        option.name
+                      )}
+                    </h3>
                     <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>{option.text}</p>
                   </div>
                 ))}

@@ -11,10 +11,11 @@ were deliberately NOT carried over.
 ## The launch switch
 `src/lib/site-config.ts` → `SITE_STATUS` = `"coming-soon"` (default) | `"open"`.
 - coming-soon: `/` renders `ComingSoon`. `/services`, one page per service in
- the home preview (`/services/<id>`), and `/about` stay public. Unknown URLs
- return 404 (`src/app/not-found.tsx`). `/faq`, `/team`, `/contact`, and
- `/opening-list` permanently redirect (308) to the homepage and its anchors.
- Sitemap lists `/`, `/about`, `/services`, those service pages, and `/llms.txt`.
+ the home preview (`/services/<id>`), `/services/medical-weight-loss`, and
+ `/about` stay public. Unknown URLs return 404 (`src/app/not-found.tsx`).
+ `/faq`, `/team`, `/contact`, and `/opening-list` permanently redirect (308)
+ to the homepage and its anchors. Sitemap lists `/`, `/about`, `/services`,
+ those service pages, `/services/medical-weight-loss`, and `/llms.txt`.
  Indexable (no noindex).
 - open: full site (home, /about, /services tree minus Laser, /team, /contact).
 - Launch-only values live in `LAUNCH` in the same file (phone, hours, booking URL,
