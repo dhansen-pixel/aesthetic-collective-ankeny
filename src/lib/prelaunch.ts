@@ -1,5 +1,6 @@
 // Pre-launch copy for the coming-soon home page.
-// Each PRELAUNCH_SERVICES entry has a public page at /services/<id>
+// Each PRELAUNCH_SERVICES entry has a public page at /services/<id>.
+// STANDALONE_PRELAUNCH_PAGES are extra public pages that are not home cards
 // (see ./prelaunch-pages.ts).
 //
 // Service names are the Ankeny list for this phase: no laser category, no
@@ -59,6 +60,15 @@ export const PRELAUNCH_SERVICES: readonly PrelaunchService[] = [
   },
 ];
 
+/**
+ * Public coming-soon service pages that are not home-preview cards.
+ * Medical weight loss stays a Functional Medicine & Wellness product and
+ * also has its own page.
+ */
+export const STANDALONE_PRELAUNCH_PAGES: readonly { id: string; name: string }[] = [
+  { id: "medical-weight-loss", name: "Medical Weight Loss" },
+];
+
 export type PrelaunchPerson = {
   id: string;
   /** Shown on the page. Last names are not displayed. */
@@ -112,8 +122,10 @@ export const NEUROMODULATOR_GUIDE_PATH =
 /** Paths that stay public while SITE_STATUS is "coming-soon". */
 export function isComingSoonPublicPath(pathname: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (path === "/about") return true;
   if (path === "/services" || path === NEUROMODULATOR_GUIDE_PATH) return true;
-  return PRELAUNCH_SERVICES.some((service) => path === `/services/${service.id}`);
+  if (PRELAUNCH_SERVICES.some((service) => path === `/services/${service.id}`)) return true;
+  return STANDALONE_PRELAUNCH_PAGES.some((page) => path === `/services/${page.id}`);
 }
 
 function serviceList(): string {

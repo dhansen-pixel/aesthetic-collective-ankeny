@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Btn, Eyebrow, Rule } from "@/components/ui";
 import { GUIDE_NAV_LABEL, NEUROMODULATOR_GUIDE_PATH } from "@/lib/neuromodulator-guide";
-import { PRELAUNCH_SERVICES } from "@/lib/prelaunch";
+import { PRELAUNCH_SERVICES, STANDALONE_PRELAUNCH_PAGES } from "@/lib/prelaunch";
 import { NAP } from "@/lib/site";
 import { IS_OPEN, OPENING, WDM } from "@/lib/site-config";
 
@@ -32,10 +32,15 @@ const linkStyle: CSSProperties = {
 function ComingSoonNotFound() {
   const pages = [
     { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
     { href: "/services", label: "Services" },
     ...PRELAUNCH_SERVICES.map((service) => ({
       href: `/services/${service.id}`,
       label: service.name,
+    })),
+    ...STANDALONE_PRELAUNCH_PAGES.map((page) => ({
+      href: `/services/${page.id}`,
+      label: page.name,
     })),
     { href: NEUROMODULATOR_GUIDE_PATH, label: GUIDE_NAV_LABEL },
     { href: "/#opening-list", label: "Opening list" },
@@ -164,6 +169,9 @@ function OpenNotFound() {
       <div style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center" }}>
         <Btn variant="primary" href="/">
           Back Home
+        </Btn>
+        <Btn variant="outline" href="/about">
+          About
         </Btn>
         <Btn variant="outline" href="/services">
           Browse Treatments

@@ -102,8 +102,31 @@ export function categoryService(name: string, description: string, slug: string)
   };
 }
 
-/** Pre-opening service page. Description must be text the page renders. No price. */
-export function prelaunchServiceNode(name: string, description: string, slug: string) {
+const APPROVED_STARTING_PRICE = "Starts at $399 every 4–6 weeks";
+
+/**
+ * Starting price for the approved string only. The 4–6 week interval stays in
+ * the description. Schema.org has no billing duration for a 4–6 week range,
+ * so this offer sets no unitCode and no billingDuration.
+ */
+function startingPriceOffer(priceText: string | undefined) {
+  if (priceText !== APPROVED_STARTING_PRICE) return undefined;
+  const amount = priceText.match(/^Starts at \$(\d+) every 4–6 weeks$/)?.[1];
+  if (amount !== "399") return undefined;
+  return {
+    "@type": "Offer",
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      priceCurrency: "USD",
+      minPrice: Number(amount),
+      description: priceText,
+    },
+  };
+}
+
+/** Pre-opening service page. Description must be text the page renders. */
+export function prelaunchServiceNode(name: string, description: string, slug: string, priceText?: string) {
+  const offers = startingPriceOffer(priceText);
   return {
     "@type": "Service",
     name,
@@ -111,6 +134,7 @@ export function prelaunchServiceNode(name: string, description: string, slug: st
     url: `${SITE_URL}/services/${slug}`,
     provider: bizRef(),
     areaServed: { "@type": "City", name: `${NAP.city}, ${NAP.state}` },
+    ...(offers ? { offers } : {}),
   };
 }
 

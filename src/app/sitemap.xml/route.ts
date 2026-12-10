@@ -5,7 +5,7 @@
 // same sitemaps.org urlset as before. Entries are still generated from the data
 // layer so the sitemap stays in sync as pages are added.
 
-import { NEUROMODULATOR_GUIDE_PATH, PRELAUNCH_SERVICES } from "@/lib/prelaunch";
+import { NEUROMODULATOR_GUIDE_PATH, PRELAUNCH_SERVICES, STANDALONE_PRELAUNCH_PAGES } from "@/lib/prelaunch";
 import { CATEGORIES, SERVICES, SITE_URL, TEAM } from "@/lib/site";
 import { IS_OPEN } from "@/lib/site-config";
 
@@ -15,18 +15,26 @@ type Entry = {
   priority: number;
 };
 
-// Coming Soon mode: the home page, the pre-opening service pages, the
-// neuromodulator guide, and llms.txt.
-// Open mode: every page of the full site, plus the guide.
+// Coming Soon mode: the home page, /about, the pre-opening service pages,
+// medical weight loss, the neuromodulator guide, and llms.txt.
+// Open mode: every page of the full site, including /about and the guide.
 function buildEntries(): Entry[] {
   const guide: Entry = { path: NEUROMODULATOR_GUIDE_PATH, changefreq: "monthly", priority: 0.6 };
   if (!IS_OPEN) {
     return [
       { path: "/", changefreq: "weekly", priority: 1.0 },
+      { path: "/about", changefreq: "monthly", priority: 0.6 },
       { path: "/services", changefreq: "monthly", priority: 0.8 },
       ...PRELAUNCH_SERVICES.map(
         (service): Entry => ({
           path: `/services/${service.id}`,
+          changefreq: "monthly",
+          priority: 0.7,
+        })
+      ),
+      ...STANDALONE_PRELAUNCH_PAGES.map(
+        (page): Entry => ({
+          path: `/services/${page.id}`,
           changefreq: "monthly",
           priority: 0.7,
         })
@@ -38,6 +46,7 @@ function buildEntries(): Entry[] {
 
   const core: Entry[] = [
     { path: "/", changefreq: "weekly", priority: 1.0 },
+    { path: "/about", changefreq: "monthly", priority: 0.7 },
     { path: "/services", changefreq: "monthly", priority: 0.9 },
     { path: "/contact", changefreq: "monthly", priority: 0.8 },
   ];
