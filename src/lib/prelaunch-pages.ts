@@ -2,9 +2,11 @@
 //
 // One page per PRELAUNCH_SERVICES entry — the home page preview is the list.
 // STANDALONE_PRELAUNCH_PAGES are public too, but they are not home cards.
-// Do not add a service here that is not in one of those lists. No prices, no
-// laser, no Dysport, no invented results, statistics, reviews, credentials,
-// hours, or an exact opening date. Tie Ankeny only to West Des Moines.
+// Do not add a service here that is not in one of those lists. No prices,
+// except the medical weight loss page, which may say "Starts at $399" and
+// nothing else. No laser, no Dysport, no invented results, statistics,
+// reviews, credentials, hours, or an exact opening date. Tie Ankeny only to
+// West Des Moines.
 
 import "server-only";
 import { PRELAUNCH_SERVICES, STANDALONE_PRELAUNCH_PAGES } from "./prelaunch";
@@ -25,6 +27,10 @@ export type PrelaunchPage = {
   related: readonly { slug: string; name: string }[];
   /** Short line for the /services index. Home preview cards do not use this. */
   indexDescription?: string;
+  /** Replaces the shared "not available yet" note. Other pages leave this unset. */
+  lead?: string;
+  /** Shown once near the top. Only the approved medical weight loss price. */
+  priceLine?: string;
   /**
    * Matching live page on the West Des Moines site. Shown as a link; the
    * Ankeny Book button stays on https://aestheticcollectives.com/book.
@@ -54,7 +60,16 @@ type PageCopy = {
   related?: readonly string[];
   /** Shown on /services for standalone pages only. */
   indexDescription?: string;
+  /** Replaces the shared "not available yet" note. */
+  lead?: string;
+  /** Shown once near the top. Only the approved medical weight loss price. */
+  priceLine?: string;
 };
+
+/** The only price coming-soon copy may publish, and only on medical weight loss. */
+export const MEDICAL_WEIGHT_LOSS_PRICE = "Starts at $399";
+
+const MEDICAL_WEIGHT_LOSS_COST_QUESTION = "How much does medical weight loss cost?";
 
 const COPY: Record<string, PageCopy> = {
   injectables: {
@@ -242,42 +257,51 @@ const COPY: Record<string, PageCopy> = {
   },
   "medical-weight-loss": {
     title: `Medical Weight Loss in Ankeny, IA (Opening ${OPENING})`,
-    metaDescription: `Medical weight loss is not offered in Ankeny yet. The location opens ${OPENING}. Join the opening list or book West Des Moines.`,
-    indexDescription: `Planned under Functional Medicine & Wellness. Not offered in Ankeny yet. The location opens ${OPENING}.`,
+    metaDescription: `Medical weight loss is available now through virtual appointments. The Ankeny office opens ${OPENING}. Join the opening list or book West Des Moines.`,
+    indexDescription: `Available now through virtual appointments. The Ankeny office opens ${OPENING}.`,
+    lead: `Medical weight loss is available now through virtual appointments. The Ankeny office opens ${OPENING}. There is no exact opening date.`,
+    priceLine: MEDICAL_WEIGHT_LOSS_PRICE,
     about: [
-      `Medical weight loss is not offered in Ankeny yet. The Ankeny location opens ${OPENING}. There is no exact opening date. The West Des Moines medical weight loss page describes it as a physician-guided program tailored to your health history, lifestyle, and goals, rather than diet and exercise alone. Plans may include nutritional guidance, lifestyle recommendations, ongoing monitoring, and medication when it is medically appropriate.`,
+      `Medical weight loss is available now through virtual appointments. The Ankeny office opens ${OPENING}. There is no exact opening date. The West Des Moines medical weight loss page describes it as a physician-guided program tailored to your health history, lifestyle, and goals, rather than diet and exercise alone. Plans may include nutritional guidance, lifestyle recommendations, ongoing monitoring, and medication when it is medically appropriate.`,
       "That page describes medical weight loss as a physician-guided approach to weight management that goes beyond diet and exercise alone. Programs there are tailored to health history, lifestyle, goals, and individual needs. Treatment plans may include nutritional guidance, lifestyle recommendations, ongoing monitoring, and medication options when medically appropriate. The stated goal is to help patients build sustainable habits and long-term strategies that support overall health and wellness.",
       "The same page says the program may address difficulty losing weight despite diet and exercise, weight regain, metabolic health concerns, and lifestyle and nutrition support. For weight regain, it says the program provides accountability and structured support designed to encourage long-term success. It also lists personalized treatment plans, physician-guided care, ongoing accountability and support, nutrition and lifestyle guidance, evidence-based treatment recommendations, medication options when appropriate, regular progress monitoring, and a focus on sustainable, long-term results.",
     ],
     who: [
-      "The West Des Moines page says individuals who are struggling to achieve their weight management goals, or who are looking for structured professional support, may benefit from a consultation. It is not for everyone. A provider decides whether it is appropriate. This page is general information, not medical advice. The service is not offered in Ankeny yet.",
+      "The West Des Moines page says individuals who are struggling to achieve their weight management goals, or who are looking for structured professional support, may benefit from a consultation. It is not for everyone. A provider decides whether it is appropriate. This page is general information, not medical advice.",
     ],
     expect: [
       "At West Des Moines, the visit starts with a review of health history, lifestyle, weight management goals, and any factors that may be affecting progress.",
       "A provider may recommend laboratory testing and develop a customized treatment plan based on individual needs and goals.",
-      "Follow-up visits help track progress, make adjustments when necessary, and provide continued support. Ankeny does not offer this visit yet.",
+      "Follow-up visits help track progress, make adjustments when necessary, and provide continued support.",
     ],
     faqs: [
-      when("medical weight loss"),
       {
-        q: "Are GLP-1 medications part of medical weight loss in Ankeny?",
-        a: "Not yet. Ankeny does not offer medical weight loss. The West Des Moines page says that, when medically appropriate, GLP-1 medications may be included as part of a comprehensive, physician-supervised weight loss program.",
+        q: "When does the Ankeny office open?",
+        a: `The Ankeny office opens ${OPENING}. There is no exact opening date. Medical weight loss is available now through virtual appointments.`,
+      },
+      {
+        q: MEDICAL_WEIGHT_LOSS_COST_QUESTION,
+        a: MEDICAL_WEIGHT_LOSS_PRICE,
+      },
+      {
+        q: "Are GLP-1 medications part of medical weight loss?",
+        a: "The West Des Moines page says that, when medically appropriate, GLP-1 medications may be included as part of a comprehensive, physician-supervised weight loss program. Virtual appointments are available now.",
       },
       {
         q: "Who is a candidate for medical weight loss?",
-        a: "The West Des Moines page says individuals who are struggling to achieve their weight management goals, or who are looking for structured professional support, may benefit from a consultation. A provider decides whether it is appropriate. It is not offered in Ankeny yet.",
+        a: "The West Des Moines page says individuals who are struggling to achieve their weight management goals, or who are looking for structured professional support, may benefit from a consultation. A provider decides whether it is appropriate.",
       },
       {
         q: "How much weight can I expect to lose?",
-        a: "The West Des Moines page says results vary based on the individual, treatment plan, lifestyle factors, and adherence to recommendations. A provider discusses expectations at a consultation. This page does not state an amount of weight. The service is not offered in Ankeny yet.",
+        a: "The West Des Moines page says results vary based on the individual, treatment plan, lifestyle factors, and adherence to recommendations. A provider discusses expectations at a consultation. This page does not state an amount of weight.",
       },
       {
         q: "Are medications required?",
-        a: "The West Des Moines page says no. Treatment plans are personalized, and medication recommendations are based on individual needs and medical appropriateness. Ankeny does not offer medical weight loss yet.",
+        a: "The West Des Moines page says no. Treatment plans are personalized, and medication recommendations are based on individual needs and medical appropriateness.",
       },
       {
         q: "Who oversees the medical weight loss program?",
-        a: "The West Des Moines page says qualified healthcare providers oversee the program, monitor progress, and adjust recommendations. This page does not name an Ankeny provider. The service is not offered in Ankeny yet.",
+        a: "The West Des Moines page says qualified healthcare providers oversee the program, monitor progress, and adjust recommendations. This page does not name an Ankeny provider.",
       },
       bookNow(),
     ],
@@ -358,8 +382,22 @@ const BANNED: readonly RegExp[] = [
 ];
 
 function assertClean(label: string, text: string) {
+  let scanned = text;
+  if (label === "medical-weight-loss") {
+    const priceCount = text.split(MEDICAL_WEIGHT_LOSS_PRICE).length - 1;
+    if (priceCount < 1) throw new Error("medical-weight-loss must include the approved price");
+    if (!text.includes(MEDICAL_WEIGHT_LOSS_COST_QUESTION)) {
+      throw new Error("medical-weight-loss must ask the approved cost question");
+    }
+    // Drop only this page's approved price and its cost question. Any other
+    // dollar amount, price word, or billing period still fails the scan.
+    scanned = text.split(MEDICAL_WEIGHT_LOSS_PRICE).join("").split(MEDICAL_WEIGHT_LOSS_COST_QUESTION).join("");
+    if (/\bper\s+(month|visit|week|year)\b/i.test(scanned) || /\bmonthly\b/i.test(scanned)) {
+      throw new Error("medical-weight-loss price must not include a billing period");
+    }
+  }
   for (const pattern of BANNED) {
-    if (pattern.test(text)) {
+    if (pattern.test(scanned)) {
       throw new Error(`Prelaunch copy for ${label} matches ${pattern}`);
     }
   }
@@ -396,6 +434,16 @@ function buildOne(
   if (!isStandalone && copy.indexDescription) {
     throw new Error(`${id} index description is only for standalone pages`);
   }
+  if (id === "medical-weight-loss") {
+    if (copy.priceLine !== MEDICAL_WEIGHT_LOSS_PRICE) {
+      throw new Error("medical-weight-loss price must be the approved string");
+    }
+    if (!copy.lead?.includes("available now through virtual appointments")) {
+      throw new Error("medical-weight-loss must say virtual appointments are available now");
+    }
+  } else if (copy.priceLine || copy.lead) {
+    throw new Error(`${id} cannot set a price or a custom lead`);
+  }
   if (copy.about.length === 0) throw new Error(`${id} needs a description`);
   if (copy.title.length > 60) {
     throw new Error(`${id} title is ${copy.title.length} characters: ${copy.title}`);
@@ -424,6 +472,8 @@ function buildOne(
     related,
     wdmHref,
     ...(copy.indexDescription ? { indexDescription: copy.indexDescription } : {}),
+    ...(copy.lead ? { lead: copy.lead } : {}),
+    ...(copy.priceLine ? { priceLine: copy.priceLine } : {}),
   };
 
   const blob = [
@@ -431,6 +481,8 @@ function buildOne(
     page.metaDescription,
     page.name,
     page.indexDescription ?? "",
+    page.lead ?? "",
+    page.priceLine ?? "",
     wdmServiceLinkText(page.name),
     ...page.about,
     ...page.who,

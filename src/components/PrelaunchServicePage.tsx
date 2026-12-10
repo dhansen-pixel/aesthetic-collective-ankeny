@@ -164,20 +164,33 @@ function Crumbs({ current }: { current?: string }) {
   );
 }
 
+const noteBox: CSSProperties = {
+  margin: 0,
+  padding: "14px 16px",
+  background: "var(--ac-blush)",
+  color: "var(--ac-ink)",
+  font: "var(--ac-body-f)",
+  maxWidth: 720,
+};
+
 function ComingNote({ subject }: { subject: string }) {
   return (
-    <p
-      style={{
-        margin: 0,
-        padding: "14px 16px",
-        background: "var(--ac-blush)",
-        color: "var(--ac-ink)",
-        font: "var(--ac-body-f)",
-        maxWidth: 720,
-      }}
-    >
+    <p style={noteBox}>
       <strong>Coming {OPENING}.</strong> {subject} at the Ankeny location yet. An exact opening date is not set.
     </p>
+  );
+}
+
+function PageLead({ lead, priceLine }: { lead: string; priceLine?: string }) {
+  return (
+    <div style={{ ...noteBox, display: "flex", flexDirection: "column", gap: 10 }}>
+      <p style={{ margin: 0 }}>{lead}</p>
+      {priceLine ? (
+        <p style={{ margin: 0 }}>
+          <strong>{priceLine}</strong>
+        </p>
+      ) : null}
+    </div>
   );
 }
 
@@ -357,7 +370,7 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
     <Shell>
       <JsonLd
         data={jsonLd(
-          prelaunchServiceNode(page.name, page.about[0], page.slug),
+          prelaunchServiceNode(page.name, page.about[0], page.slug, page.priceLine),
           faqSchema([...page.faqs]),
           breadcrumbSchema([
             { label: "Home", href: "/" },
@@ -376,7 +389,11 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
                 {page.name} in Ankeny, Iowa (Opening {OPENING})
               </h1>
               <Rule />
-              <ComingNote subject="This service is not available" />
+              {page.lead ? (
+                <PageLead lead={page.lead} priceLine={page.priceLine} />
+              ) : (
+                <ComingNote subject="This service is not available" />
+              )}
               <AddressLine />
             </div>
 
