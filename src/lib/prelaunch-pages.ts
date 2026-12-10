@@ -3,7 +3,7 @@
 // One page per PRELAUNCH_SERVICES entry — the home page preview is the list.
 // STANDALONE_PRELAUNCH_PAGES are public too, but they are not home cards.
 // Do not add a service here that is not in one of those lists. No prices,
-// except the medical weight loss page, which may say "Starts at $399" and
+// except the medical weight loss page, which may say "Starts at $399 every 4–6 weeks" and
 // nothing else. No laser, no Dysport, no invented results, statistics,
 // reviews, credentials, hours, or an exact opening date. Tie Ankeny only to
 // West Des Moines.
@@ -67,7 +67,7 @@ type PageCopy = {
 };
 
 /** The only price coming-soon copy may publish, and only on medical weight loss. */
-export const MEDICAL_WEIGHT_LOSS_PRICE = "Starts at $399";
+export const MEDICAL_WEIGHT_LOSS_PRICE = "Starts at $399 every 4–6 weeks";
 
 const MEDICAL_WEIGHT_LOSS_COST_QUESTION = "How much does medical weight loss cost?";
 

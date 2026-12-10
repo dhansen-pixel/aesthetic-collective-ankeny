@@ -25,7 +25,7 @@ were deliberately NOT carried over.
 
 ## Rules
 - Only real Ankeny facts. No ratings/reviews/hours/credentials until provided.
-  No prices, except `/services/medical-weight-loss`, which may say "Starts at $399".
+  No prices, except `/services/medical-weight-loss`, which may say "Starts at $399 every 4–6 weeks".
 - Services = Injectables, Facials & Skin Treatments, Functional Medicine & Wellness
   (no Laser & Skin Resurfacing). Service copy is WDM verbatim with the city swapped.
 - Titles ≤ 60 chars; every page has a meta description; one JSON-LD graph per page
