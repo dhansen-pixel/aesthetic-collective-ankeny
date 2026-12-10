@@ -4,7 +4,7 @@
 // team, FAQ, and a link to book at West Des Moines. No Ankeny phone, hours,
 // prices, or exact opening date.
 
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
@@ -13,7 +13,12 @@ import { MapEmbed } from "./MapEmbed";
 import { OpeningListForm } from "./OpeningListForm";
 import { cld } from "@/lib/cloudinary";
 import { PrelaunchServiceCards } from "./PrelaunchServicePage";
-import { PRELAUNCH_TEAM, prelaunchFaqs } from "@/lib/prelaunch";
+import {
+  PRELAUNCH_MWL_URL,
+  PRELAUNCH_OPENING_LIST_URL,
+  PRELAUNCH_TEAM,
+  prelaunchFaqs,
+} from "@/lib/prelaunch";
 import { NAP } from "@/lib/site";
 import { openingListWebhookUrl } from "@/lib/opening-list";
 import { OPENING, WDM } from "@/lib/site-config";
@@ -41,25 +46,48 @@ function teamPortrait(publicId: string) {
   };
 }
 
+const faqLink: CSSProperties = { color: "var(--ac-navy)" };
+
+/**
+ * Visible answer text stays identical to the FAQPage string. Known URLs and
+ * the West Des Moines phone are wrapped as links. Longer URLs are matched
+ * first so the booking URL is not split on the site root.
+ */
+const FAQ_LINKS: readonly { text: string; href: string; external?: boolean }[] = [
+  { text: WDM.bookUrl, href: WDM.bookUrl, external: true },
+  { text: WDM.url, href: WDM.url, external: true },
+  { text: WDM.phone, href: `tel:${WDM.phoneRaw}` },
+  { text: PRELAUNCH_MWL_URL, href: "/services/medical-weight-loss" },
+  { text: PRELAUNCH_OPENING_LIST_URL, href: "#opening-list" },
+  { text: "opening list", href: "#opening-list" },
+].sort((a, b) => b.text.length - a.text.length);
+
 function FaqAnswer({ text }: { text: string }) {
-  if (!text.includes(WDM.bookUrl) || !text.includes(WDM.phone)) {
-    return <p style={{ margin: 0 }}>{text}</p>;
+  const nodes: ReactNode[] = [];
+  let i = 0;
+  let key = 0;
+  while (i < text.length) {
+    const link = FAQ_LINKS.find((item) => text.startsWith(item.text, i));
+    if (link) {
+      nodes.push(
+        <a
+          key={key++}
+          href={link.href}
+          style={faqLink}
+          {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {link.text}
+        </a>
+      );
+      i += link.text.length;
+      continue;
+    }
+    let j = i + 1;
+    while (j < text.length && !FAQ_LINKS.some((item) => text.startsWith(item.text, j))) j++;
+    nodes.push(text.slice(i, j));
+    i = j;
   }
-  const [beforeUrl, afterUrl] = text.split(WDM.bookUrl);
-  const [between, afterPhone] = afterUrl.split(WDM.phone);
-  return (
-    <p style={{ margin: 0 }}>
-      {beforeUrl}
-      <a href={WDM.bookUrl} style={{ color: "var(--ac-navy)" }}>
-        {WDM.bookUrl}
-      </a>
-      {between}
-      <a href={`tel:${WDM.phoneRaw}`} style={{ color: "var(--ac-navy)" }}>
-        {WDM.phone}
-      </a>
-      {afterPhone}
-    </p>
-  );
+  return <p style={{ margin: 0 }}>{nodes}</p>;
 }
 
 export function ComingSoon() {

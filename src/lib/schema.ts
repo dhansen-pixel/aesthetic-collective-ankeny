@@ -254,3 +254,29 @@ export function prelaunchJsonLd(): string {
     "@graph": [business, websiteSchema(), ...people, faqSchema(prelaunchFaqs())],
   }).replace(/</g, "\\u003c");
 }
+
+type FaqPageNode = {
+  "@type"?: string;
+  mainEntity?: { name: string; acceptedAnswer: { text: string } }[];
+};
+
+/** The home graph carries one FAQPage, and its text is the visible Q&A. */
+function assertPrelaunchFaqPage() {
+  const faqs = prelaunchFaqs();
+  const graph = JSON.parse(prelaunchJsonLd())["@graph"] as FaqPageNode[];
+  const faqNodes = graph.filter((node) => node["@type"] === "FAQPage");
+  if (faqNodes.length !== 1) {
+    throw new Error(`Coming-soon home JSON-LD has ${faqNodes.length} FAQPage nodes`);
+  }
+  const entities = faqNodes[0].mainEntity ?? [];
+  if (entities.length !== faqs.length) {
+    throw new Error("FAQPage question count does not match the visible FAQ");
+  }
+  faqs.forEach((faq, i) => {
+    if (entities[i].name !== faq.q || entities[i].acceptedAnswer.text !== faq.a) {
+      throw new Error(`FAQPage item ${i} does not match the visible Q&A`);
+    }
+  });
+}
+
+assertPrelaunchFaqPage();
