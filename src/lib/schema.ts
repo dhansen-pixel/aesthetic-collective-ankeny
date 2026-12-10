@@ -102,17 +102,17 @@ export function categoryService(name: string, description: string, slug: string)
   };
 }
 
-const APPROVED_STARTING_PRICE = "Starts at $399";
+const APPROVED_STARTING_PRICE = "Starts at $399 every 4–6 weeks";
 
 /**
- * A starting price with no billing period. Returned only for the approved
- * "Starts at $399" string. Any other text is ignored so a billing unit or a
- * second price cannot be attached by accident.
+ * Starting price for the approved string only. The 4–6 week interval stays in
+ * the description. Schema.org has no billing duration for a 4–6 week range,
+ * so this offer sets no unitCode and no billingDuration.
  */
 function startingPriceOffer(priceText: string | undefined) {
   if (priceText !== APPROVED_STARTING_PRICE) return undefined;
-  const amount = priceText.slice("Starts at $".length);
-  if (!/^\d+$/.test(amount)) return undefined;
+  const amount = priceText.match(/^Starts at \$(\d+) every 4–6 weeks$/)?.[1];
+  if (amount !== "399") return undefined;
   return {
     "@type": "Offer",
     priceSpecification: {
