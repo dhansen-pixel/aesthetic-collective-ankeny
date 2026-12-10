@@ -180,6 +180,34 @@ export function breadcrumbSchema(trail: Crumb[]) {
 }
 
 /**
+ * Article node for an educational guide. Headline and description must be
+ * strings the page renders. No reviewer, no patient image.
+ */
+export function articleSchema(opts: {
+  headline: string;
+  description: string;
+  path: string;
+  datePublished: string;
+}) {
+  return {
+    "@type": "Article",
+    headline: opts.headline,
+    description: opts.description,
+    datePublished: opts.datePublished,
+    author: {
+      "@type": "Organization",
+      name: NAP.name,
+      url: `${SITE_URL}/`,
+    },
+    publisher: bizRef(),
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}${opts.path}`,
+    },
+  };
+}
+
+/**
  * The page's single JSON-LD payload: business identity + the page's nodes in
  * one `@graph`. Escapes `<` so data strings can't close the <script>.
  */

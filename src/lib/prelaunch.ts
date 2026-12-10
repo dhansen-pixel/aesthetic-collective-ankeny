@@ -112,11 +112,18 @@ export const PRELAUNCH_TEAM: readonly PrelaunchPerson[] = [
   },
 ];
 
+/**
+ * Educational guide that stays public while SITE_STATUS is "coming-soon".
+ * The App Router page lives at the same path under src/app.
+ */
+export const NEUROMODULATOR_GUIDE_PATH =
+  "/guides/botox-vs-xeomin-vs-jeuveau-vs-daxxify";
+
 /** Paths that stay public while SITE_STATUS is "coming-soon". */
 export function isComingSoonPublicPath(pathname: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   if (path === "/about") return true;
-  if (path === "/services") return true;
+  if (path === "/services" || path === NEUROMODULATOR_GUIDE_PATH) return true;
   if (PRELAUNCH_SERVICES.some((service) => path === `/services/${service.id}`)) return true;
   return STANDALONE_PRELAUNCH_PAGES.some((page) => path === `/services/${page.id}`);
 }

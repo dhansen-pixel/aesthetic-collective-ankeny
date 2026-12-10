@@ -1,8 +1,8 @@
 // proxy.ts — the Coming Soon gate (Next 16 "proxy", formerly middleware).
 //
 // While SITE_STATUS is "coming-soon" (src/lib/site-config.ts):
-// - /, /services, the home-preview service pages, /services/medical-weight-loss,
-//   and /about stay public
+// - /, /about, /services, the home-preview service pages,
+//   /services/medical-weight-loss, and the neuromodulator guide stay public
 // - /contact, /faq, /team, and /opening-list permanently redirect
 //   (308) to the homepage or the matching section on it
 // - every other matched URL is rewritten to a missing path so Next returns

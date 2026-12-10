@@ -5,7 +5,7 @@
 // same sitemaps.org urlset as before. Entries are still generated from the data
 // layer so the sitemap stays in sync as pages are added.
 
-import { PRELAUNCH_SERVICES, STANDALONE_PRELAUNCH_PAGES } from "@/lib/prelaunch";
+import { NEUROMODULATOR_GUIDE_PATH, PRELAUNCH_SERVICES, STANDALONE_PRELAUNCH_PAGES } from "@/lib/prelaunch";
 import { CATEGORIES, SERVICES, SITE_URL, TEAM } from "@/lib/site";
 import { IS_OPEN } from "@/lib/site-config";
 
@@ -15,9 +15,11 @@ type Entry = {
   priority: number;
 };
 
-// Coming Soon mode: the home page, /about, the pre-opening service pages, and llms.txt.
-// Open mode: every page of the full site, including /about.
+// Coming Soon mode: the home page, /about, the pre-opening service pages,
+// medical weight loss, the neuromodulator guide, and llms.txt.
+// Open mode: every page of the full site, including /about and the guide.
 function buildEntries(): Entry[] {
+  const guide: Entry = { path: NEUROMODULATOR_GUIDE_PATH, changefreq: "monthly", priority: 0.6 };
   if (!IS_OPEN) {
     return [
       { path: "/", changefreq: "weekly", priority: 1.0 },
@@ -37,6 +39,7 @@ function buildEntries(): Entry[] {
           priority: 0.7,
         })
       ),
+      guide,
       { path: "/llms.txt", changefreq: "monthly", priority: 0.3 },
     ];
   }
@@ -61,7 +64,7 @@ function buildEntries(): Entry[] {
     { path: "/team", changefreq: "monthly", priority: 0.7 },
     ...TEAM.map((m) => ({ path: `/team/${m.slug}`, changefreq: "monthly" as const, priority: 0.5 })),
   ];
-  return [...core, ...categories, ...services, ...team];
+  return [...core, ...categories, ...services, ...team, guide];
 }
 
 const escapeXml = (s: string) =>

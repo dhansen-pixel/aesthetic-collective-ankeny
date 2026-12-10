@@ -10,6 +10,7 @@ import { OpeningListForm } from "./OpeningListForm";
 import { JsonLd } from "./snippets";
 import { Btn, Eyebrow, Rule } from "./ui";
 import { openingListWebhookUrl } from "@/lib/opening-list";
+import { INJECTABLES_GUIDE_LINK } from "@/lib/neuromodulator-guide";
 import {
   WDM_SERVICE_LINK_LEAD,
   standaloneIndexCards,
@@ -17,7 +18,7 @@ import {
   type PrelaunchPage,
   type StandaloneIndexCard,
 } from "@/lib/prelaunch-pages";
-import { PRELAUNCH_SERVICES } from "@/lib/prelaunch";
+import { NEUROMODULATOR_GUIDE_PATH, PRELAUNCH_SERVICES } from "@/lib/prelaunch";
 import { breadcrumbSchema, faqSchema, jsonLd, prelaunchServiceNode } from "@/lib/schema";
 import { NAP } from "@/lib/site";
 import { OPENING, WDM } from "@/lib/site-config";
@@ -79,7 +80,7 @@ const navLink: CSSProperties = {
   alignItems: "center",
 };
 
-function Shell({ children }: { children: ReactNode }) {
+export function PrelaunchFrame({ children }: { children: ReactNode }) {
   return (
     <>
       <header style={{ background: "var(--ac-ink)", color: "#fff" }}>
@@ -328,7 +329,7 @@ export function PrelaunchServiceCards({
 export function PrelaunchServicesIndex() {
   const extras = standaloneIndexCards();
   return (
-    <Shell>
+    <PrelaunchFrame>
       <JsonLd
         data={jsonLd(
           ...PRELAUNCH_SERVICES.map((service) =>
@@ -361,13 +362,13 @@ export function PrelaunchServicesIndex() {
         <OpeningListSection />
         <WestDesMoinesSection />
       </main>
-    </Shell>
+    </PrelaunchFrame>
   );
 }
 
 export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
   return (
-    <Shell>
+    <PrelaunchFrame>
       <JsonLd
         data={jsonLd(
           prelaunchServiceNode(page.name, page.about[0], page.slug, page.priceLine),
@@ -440,6 +441,14 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
               </section>
             ) : null}
 
+            {page.slug === "injectables" ? (
+              <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0, maxWidth: 720 }}>
+                <Link href={NEUROMODULATOR_GUIDE_PATH} style={contentLink}>
+                  {INJECTABLES_GUIDE_LINK}
+                </Link>
+              </p>
+            ) : null}
+
             {page.related.length > 0 ? (
               <nav aria-label="Related services" style={prose}>
                 <h2 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: 0 }}>Related services</h2>
@@ -478,6 +487,6 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
         <OpeningListSection />
         <WestDesMoinesSection service={page} />
       </main>
-    </Shell>
+    </PrelaunchFrame>
   );
 }
