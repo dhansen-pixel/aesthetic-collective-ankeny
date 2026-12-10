@@ -12,9 +12,13 @@
 // Allie's and Jaclyn's specialty sentences omit laser and HydraFacial.
 
 import { TEAM_PHOTO } from "./cloudinary";
-import { NAP } from "./site";
+import { NAP, SITE_URL } from "./site";
 import { OPENING, WDM } from "./site-config";
 import type { FAQ } from "./site";
+
+/** Absolute URLs cited in the home FAQ. The page links them in place. */
+export const PRELAUNCH_MWL_URL = `${SITE_URL}/services/medical-weight-loss`;
+export const PRELAUNCH_OPENING_LIST_URL = `${SITE_URL}/#opening-list`;
 
 export const PRELAUNCH_META_DESCRIPTION =
   "Opening Spring 2027 at 1345 SW Park Square Dr, Suite 102, Ankeny. Join the list for injectables, fillers, facials, and wellness, or book West Des Moines.";
@@ -129,11 +133,22 @@ function serviceList(): string {
   return `${parts.slice(0, -1).join(", ")}, and ${parts[parts.length - 1]}`;
 }
 
-/** FAQ copy. The same strings are rendered and emitted as FAQPage JSON-LD. */
+/**
+ * FAQ copy for the coming-soon home page. The same strings are rendered in
+ * the HTML and emitted as the page's single FAQPage node.
+ */
 export function prelaunchFaqs(): FAQ[] {
   return [
-    { q: "When does it open?", a: `${OPENING}.` },
+    { q: "When does the Ankeny location open?", a: `${OPENING}.` },
     { q: "Where is it?", a: `${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}.` },
+    {
+      q: "Is it connected to Aesthetic Collective in West Des Moines?",
+      a: `Yes. Ankeny is the third location of Aesthetic Collective and is connected to Aesthetic Collective in West Des Moines: ${WDM.url}.`,
+    },
+    {
+      q: "Can I get care before it opens?",
+      a: `Yes. Medical weight loss is available now to Ankeny patients through virtual appointments: ${PRELAUNCH_MWL_URL}. Injectables are available now at West Des Moines: ${WDM.url}.`,
+    },
     {
       q: "Can I book now?",
       a: `Yes. Book at West Des Moines: ${WDM.bookUrl} or ${WDM.phone}.`,
@@ -143,8 +158,66 @@ export function prelaunchFaqs(): FAQ[] {
       a: `The Services section on this page lists what Ankeny plans to offer, and each one links to its own page: ${serviceList()}.`,
     },
     {
+      q: "How do I hear when it opens?",
+      a: `Join the opening list: ${PRELAUNCH_OPENING_LIST_URL}.`,
+    },
+    {
       q: "How do I hear about opening specials?",
       a: "Join the opening list on this page.",
     },
   ];
 }
+
+const FAQ_BANNED: readonly RegExp[] = [
+  /plano/i,
+  /\blaser\b/i,
+  /dysport/i,
+  /\$/,
+  /\bprices?\b/i,
+  /\bpricing\b/i,
+  /medically reviewed/i,
+];
+
+function assertPrelaunchFaqs() {
+  const faqs = prelaunchFaqs();
+  const questions = faqs.map((faq) => faq.q);
+  if (new Set(questions).size !== questions.length) {
+    throw new Error("Coming-soon home FAQ has a duplicate question");
+  }
+
+  const opening = faqs.find((faq) => faq.q === "When does the Ankeny location open?");
+  if (opening?.a !== `${OPENING}.`) {
+    throw new Error("Opening FAQ must answer with the season only");
+  }
+
+  const where = faqs.find((faq) => faq.q === "Where is it?");
+  const address = `${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}.`;
+  if (where?.a !== address) throw new Error("Location FAQ must use the published address");
+
+  const connected = faqs.find((faq) => faq.q === "Is it connected to Aesthetic Collective in West Des Moines?");
+  if (!connected?.a.startsWith("Yes.") || !connected.a.includes(WDM.url)) {
+    throw new Error("Connection FAQ must say yes and cite the West Des Moines site");
+  }
+
+  const care = faqs.find((faq) => faq.q === "Can I get care before it opens?");
+  if (
+    !care?.a.includes("available now") ||
+    !care.a.includes("virtual appointments") ||
+    !care.a.includes(PRELAUNCH_MWL_URL) ||
+    !care.a.includes("Injectables are available now at West Des Moines")
+  ) {
+    throw new Error("Care FAQ must cite virtual medical weight loss and West Des Moines injectables");
+  }
+
+  const hear = faqs.find((faq) => faq.q === "How do I hear when it opens?");
+  if (!hear?.a.includes(PRELAUNCH_OPENING_LIST_URL)) {
+    throw new Error("Opening-list FAQ must cite the signup");
+  }
+
+  const blob = faqs.flatMap((faq) => [faq.q, faq.a]).join("\n");
+  for (const pattern of FAQ_BANNED) {
+    if (pattern.test(blob)) throw new Error(`Coming-soon home FAQ matches ${pattern}`);
+  }
+}
+
+assertPrelaunchFaqs();
