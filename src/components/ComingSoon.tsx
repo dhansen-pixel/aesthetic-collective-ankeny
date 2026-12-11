@@ -137,7 +137,6 @@ export function ComingSoon() {
           </nav>
           <nav aria-label="On this page" className="ac-prelaunch-jump">
             <a href="#opening-list">Opening list</a>
-            <a href="#services">Services</a>
             <a href="#team">Team</a>
             <a href="#faq">FAQ</a>
           </nav>
