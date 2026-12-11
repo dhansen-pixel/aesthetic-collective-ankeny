@@ -48,6 +48,12 @@ function teamPortrait(publicId: string) {
 
 const faqLink: CSSProperties = { color: "var(--ac-navy)" };
 
+/** Name, credentials, and role already shown on the card. No last names. */
+function portraitAlt(person: (typeof PRELAUNCH_TEAM)[number]) {
+  const detail = [person.credentials, person.role].filter(Boolean).join(", ");
+  return detail ? `Portrait of ${person.firstName}, ${detail}` : `Portrait of ${person.firstName}`;
+}
+
 /**
  * Visible answer text stays identical to the FAQPage string. Known URLs and
  * the West Des Moines phone are wrapped as links. Longer URLs are matched
@@ -221,7 +227,7 @@ export function ComingSoon() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     {...teamPortrait(person.photoId)}
-                    alt={person.firstName}
+                    alt={portraitAlt(person)}
                     width={640}
                     height={760}
                     loading="lazy"
