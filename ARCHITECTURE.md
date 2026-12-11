@@ -122,7 +122,7 @@ aesthetic-collective/
 │     ├─ image-loader.ts        # custom next/image loader (Cloudinary)
 │     ├─ featurable.ts          # server-only live reviews fetch + cache + fallback
 │     └─ schema.ts              # JSON-LD generators (MedicalBusiness, Service, FAQ…)
-├─ public/brand/                # logos (SVG) + marble texture
+├─ public/brand/                # logos (SVG)
 ├─ next.config.ts               # images loader/remotePatterns, turbopack.root, redirects
 ├─ .env.local                   # FEATURABLE_* (gitignored)  ·  .env.example committed
 └─ PROJECT_STATE / ARCHITECTURE / DECISIONS / TASKS .md

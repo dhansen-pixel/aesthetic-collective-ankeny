@@ -11,7 +11,7 @@ import { MapPin, Phone } from "lucide-react";
 import { Btn, Eyebrow, Rule } from "./ui";
 import { MapEmbed } from "./MapEmbed";
 import { OpeningListForm } from "./OpeningListForm";
-import { cld } from "@/lib/cloudinary";
+import { FacePortrait } from "./CldImage";
 import { PrelaunchServiceCards } from "./PrelaunchServicePage";
 import {
   PRELAUNCH_MWL_URL,
@@ -28,23 +28,6 @@ const sectionPad: CSSProperties = {
   margin: "0 auto",
   padding: "var(--ac-space-7) var(--ac-gutter)",
 };
-
-/** Face-cropped portrait. srcset stays on f_auto/q_auto; 1x can take the smaller file. */
-function teamPortrait(publicId: string) {
-  const ratio = 760 / 640;
-  const widths = [480, 640] as const;
-  const srcSet = widths
-    .map((w) => {
-      const h = Math.round(w * ratio);
-      return `${cld(publicId, { w, h, crop: "fill", gravity: "face" })} ${w}w`;
-    })
-    .join(", ");
-  return {
-    src: cld(publicId, { w: 640, h: 760, crop: "fill", gravity: "face" }),
-    srcSet,
-    sizes: "(max-width: 800px) calc(100vw - 44px), 420px",
-  };
-}
 
 const faqLink: CSSProperties = { color: "var(--ac-navy)" };
 
@@ -223,15 +206,9 @@ export function ComingSoon() {
             {PRELAUNCH_TEAM.map((person) => (
               <article key={person.id} className="ac-card" style={{ overflow: "hidden", display: "flex", flexDirection: "column" }}>
                 {person.photoId ? (
-                  // Face-cropped portrait, same delivery helper the team page uses.
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    {...teamPortrait(person.photoId)}
+                  <FacePortrait
+                    publicId={person.photoId}
                     alt={portraitAlt(person)}
-                    width={640}
-                    height={760}
-                    loading="lazy"
-                    decoding="async"
                     style={{ width: "100%", height: "auto", aspectRatio: "4 / 5", objectFit: "cover" }}
                   />
                 ) : null}

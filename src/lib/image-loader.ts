@@ -5,6 +5,8 @@
 // Public IDs are passed as the `src`; full Cloudinary URLs pass through
 // (only their transformation segment is upgraded).
 
+import { FACE_CROP_MAX_WIDTH, FACE_CROP_PREFIX, FACE_CROP_RATIO } from "./face-crop";
+
 const CLOUD = "aesthetic-collectives";
 const BASE = `https://res.cloudinary.com/${CLOUD}/image/upload`;
 
@@ -15,8 +17,17 @@ type LoaderProps = {
 };
 
 export default function cloudinaryLoader({ src, width, quality }: LoaderProps): string {
-  // Local assets live in /public (logos, marble texture) and SVGs aren't
-  // delivered via Cloudinary — serve them untouched by Next's static handler.
+  if (src.startsWith(FACE_CROP_PREFIX)) {
+    const id = src.slice(FACE_CROP_PREFIX.length).replace(/^\/+/, "");
+    const w = Math.min(width, FACE_CROP_MAX_WIDTH);
+    const h = Math.round(w * FACE_CROP_RATIO);
+    // q_auto matches cld() for these portraits. A numeric next/image quality
+    // would swap the file the page already delivers.
+    return `${BASE}/f_auto,q_auto,c_fill,g_face,w_${w},h_${h}/${id}`;
+  }
+
+  // Local assets live in /public (logos) and SVGs aren't delivered via
+  // Cloudinary — serve them untouched by Next's static handler.
   if (src.startsWith("/") || src.endsWith(".svg")) {
     return src;
   }

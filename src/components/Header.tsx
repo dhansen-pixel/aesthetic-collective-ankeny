@@ -231,7 +231,7 @@ export function Header() {
               width={44}
               height={38}
               style={{ height: 44, width: "auto" }}
-              priority
+              loading="eager"
               unoptimized
             />
             <span

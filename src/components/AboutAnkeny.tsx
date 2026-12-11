@@ -266,7 +266,7 @@ function AboutFrame({ children }: { children: ReactNode }) {
               width={48}
               height={41}
               style={{ height: 48, width: "auto" }}
-              priority
+              loading="eager"
               unoptimized
             />
           </Link>
