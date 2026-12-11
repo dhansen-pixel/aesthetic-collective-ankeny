@@ -8,9 +8,11 @@ const nextConfig: NextConfig = {
   },
   images: {
     // All photography/video is delivered from Cloudinary, already optimized
-    // (f_auto, q_auto) by our custom loader in src/lib/cloudinary.ts.
+    // (f_auto, q_auto) by our custom loader in src/lib/image-loader.ts.
     loader: "custom",
     loaderFile: "./src/lib/image-loader.ts",
+    // Defaults jump from 384 to 640. 480 is the 1x team-portrait candidate.
+    imageSizes: [32, 48, 64, 96, 128, 256, 384, 480],
     remotePatterns: [
       // Cloud was renamed dvxujkd0u → aesthetic-collectives (2026-06-07).
       // Canonical name is lowercase; delivery is case-insensitive, so allow both

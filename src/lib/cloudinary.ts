@@ -211,7 +211,7 @@ export const PAYMENT = {
   klarna: { id: "klarna_kf7aq1", w: 691, h: 289 },
 } as const;
 
-// Marble texture (decorative section background). Delivered through Cloudinary
-// with f_auto (WebP/AVIF) + q_auto at a background-appropriate width, so it ships
-// ~70 KB instead of the 1.35 MB local original. Used as a CSS background-image.
+// Marble texture on Cloudinary. No page references it. The 1.4 MB JPEG that
+// used to live at public/brand/texture-marble.jpg was unreferenced and is not
+// deployed.
 export const MARBLE = `${IMG_BASE}/f_auto,q_auto,w_1200/texture-marble`;

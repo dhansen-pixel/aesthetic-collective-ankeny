@@ -2,6 +2,7 @@
 // Uses the custom loader (next.config.ts) so every render is f_auto + q_auto.
 
 import Image, { type ImageProps } from "next/image";
+import { FACE_CROP_PREFIX } from "@/lib/face-crop";
 
 type CldImageProps = Omit<ImageProps, "src"> & {
   /** Cloudinary public_id (e.g. "west-des-moines-moxi-laser-treatment"). */
@@ -41,6 +42,33 @@ export function CldCover({
       priority={priority}
       quality={quality}
       style={{ objectFit: "cover", ...style }}
+    />
+  );
+}
+
+/**
+ * Face-cropped portrait. 1x is the existing 480×570 file and 2x is the
+ * existing 640×760 file (the loader refuses anything wider). Lazy, since
+ * these sit below the hero. Width and height keep that same crop ratio;
+ * the card's CSS sets the box.
+ */
+export function FacePortrait({
+  publicId,
+  alt,
+  style,
+}: {
+  publicId: string;
+  alt: string;
+  style?: React.CSSProperties;
+}) {
+  return (
+    <Image
+      src={`${FACE_CROP_PREFIX}${publicId}`}
+      alt={alt}
+      width={480}
+      height={570}
+      fetchPriority="low"
+      style={style}
     />
   );
 }
