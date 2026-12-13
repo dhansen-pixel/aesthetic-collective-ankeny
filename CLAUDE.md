@@ -16,7 +16,7 @@ were deliberately NOT carried over.
  `/about` stay public. Unknown URLs return 404 (`src/app/not-found.tsx`).
  `/faq`, `/team`, `/contact`, and `/opening-list` permanently redirect (308)
  to the homepage and its anchors. Sitemap lists `/`, `/about`, `/services`,
- those service pages, `/services/medical-weight-loss`, and `/llms.txt`.
+ those service pages, `/services/medical-weight-loss`, and the neuromodulator guide.
  Indexable (no noindex).
 - open: full site (home, /about, /services tree minus Laser, /team, /contact).
 - Launch-only values live in `LAUNCH` in the same file (phone, hours, booking URL,
