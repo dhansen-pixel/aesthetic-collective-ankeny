@@ -120,7 +120,7 @@ export default async function TeamMemberPage({ params }: { params: Promise<Param
 
         {/* Bio */}
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-          <nav aria-label="Breadcrumb" style={{ font: "var(--ac-meta)", color: "var(--ac-muted)", textTransform: "uppercase", letterSpacing: "2px" }}>
+          <nav aria-label="Breadcrumb" style={{ font: "var(--ac-meta)", color: "var(--ac-muted)", textTransform: "uppercase", letterSpacing: "0.12em" }}>
             <Link href="/" style={{ color: "inherit", textDecoration: "none" }}>Home</Link>
             {" / "}
             <Link href="/team" style={{ color: "inherit", textDecoration: "none" }}>Team</Link>
@@ -129,7 +129,7 @@ export default async function TeamMemberPage({ params }: { params: Promise<Param
           </nav>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            <h1 style={{ font: "var(--ac-h1, 300 clamp(34px,4vw,52px)/1.1 var(--ac-font))", color: "var(--ac-ink)", margin: 0 }}>
+            <h1 style={{ font: "var(--ac-h1, 400 clamp(34px,4vw,52px)/1.1 var(--ac-font))", color: "var(--ac-ink)", margin: 0 }}>
               {m.name}
               {m.credentials && (
                 <span style={{ font: "600 0.42em/1 var(--ac-font)", color: "var(--ac-gold)", letterSpacing: "1px" }}>
@@ -138,11 +138,11 @@ export default async function TeamMemberPage({ params }: { params: Promise<Param
                 </span>
               )}
             </h1>
-            <div style={{ font: "700 13px/1.4 var(--ac-font)", letterSpacing: "2px", textTransform: "uppercase", color: "var(--ac-muted)" }}>
+            <div style={{ font: "600 12px/1.4 var(--ac-font)", letterSpacing: "0.3em", textTransform: "uppercase", color: "var(--ac-muted)" }}>
               {m.role} · Aesthetic Collective, Ankeny
             </div>
             {m.note && (
-              <div style={{ font: "italic 300 14px/1.4 var(--ac-font)", color: "var(--ac-muted)" }}>{m.note}</div>
+              <div style={{ font: "italic 400 14px/1.4 var(--ac-font)", color: "var(--ac-muted)" }}>{m.note}</div>
             )}
           </div>
 
@@ -152,7 +152,7 @@ export default async function TeamMemberPage({ params }: { params: Promise<Param
 
           {m.tags.length > 0 && (
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <div style={{ font: "600 13px/1 var(--ac-font)", letterSpacing: "2px", textTransform: "uppercase", color: "var(--ac-muted)" }}>
+              <div style={{ font: "600 12px/1 var(--ac-font)", letterSpacing: "0.3em", textTransform: "uppercase", color: "var(--ac-muted)" }}>
                 Specialties
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>

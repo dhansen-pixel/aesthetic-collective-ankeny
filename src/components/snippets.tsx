@@ -37,13 +37,13 @@ export function ServiceCard({ s, blurb }: { s: Service; blurb?: string }) {
         <CldCover publicId={s.img} alt={s.name} sizes="(max-width: 700px) 100vw, 340px" />
       </div>
       <div style={{ padding: 26, display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
-        <h3 style={{ font: "300 22px/1.2 var(--ac-font)", color: "var(--ac-ink)", margin: 0 }}>{s.name}</h3>
+        <h3 style={{ font: "var(--ac-h4)", color: "var(--ac-ink)", margin: 0 }}>{s.name}</h3>
         <p style={{ font: "var(--ac-small)", color: "var(--ac-body)", margin: 0, flex: 1 }}>{blurb ?? s.tagline}</p>
         <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", marginTop: 4 }}>
           <span
             style={{
-              font: "700 12px/1 var(--ac-font)",
-              letterSpacing: "2px",
+              font: "600 12px/1 var(--ac-font)",
+              letterSpacing: "0.3em",
               textTransform: "uppercase",
               color: "var(--ac-navy)",
             }}

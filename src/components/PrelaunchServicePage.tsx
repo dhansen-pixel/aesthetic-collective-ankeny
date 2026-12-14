@@ -8,7 +8,7 @@ import Link from "next/link";
 import { Phone } from "lucide-react";
 import { OpeningListForm } from "./OpeningListForm";
 import { JsonLd } from "./snippets";
-import { Btn, Eyebrow, Rule } from "./ui";
+import { Btn, Eyebrow, Rule, TwoLine } from "./ui";
 import { openingListWebhookUrl } from "@/lib/opening-list";
 import { INJECTABLES_GUIDE_LINK } from "@/lib/neuromodulator-guide";
 import {
@@ -70,9 +70,12 @@ function FaqAnswer({ text }: { text: string }) {
 }
 
 const navLink: CSSProperties = {
-  color: "var(--ac-blush)",
-  font: "var(--ac-small)",
-  letterSpacing: "1px",
+  color: "var(--ac-porcelain)",
+  fontFamily: "var(--ac-font)",
+  fontWeight: 500,
+  fontSize: 13,
+  lineHeight: "20px",
+  letterSpacing: "0.12em",
   textTransform: "uppercase",
   textDecoration: "none",
   minHeight: 44,
@@ -83,7 +86,7 @@ const navLink: CSSProperties = {
 export function PrelaunchFrame({ children }: { children: ReactNode }) {
   return (
     <>
-      <header style={{ background: "var(--ac-ink)", color: "#fff" }}>
+      <header className="ac-on-dark" style={{ background: "var(--ac-ink)", color: "var(--ac-porcelain)" }}>
         <div
           style={{
             maxWidth: 1100,
@@ -121,13 +124,14 @@ export function PrelaunchFrame({ children }: { children: ReactNode }) {
               Opening list
             </Link>
           </nav>
-          <p style={{ font: "var(--ac-small)", letterSpacing: "1px", textTransform: "uppercase", color: "var(--ac-blush)", margin: 0 }}>
+          <p style={{ fontFamily: "var(--ac-font)", fontWeight: 600, fontSize: 12, lineHeight: "20px", letterSpacing: "0.3em", textTransform: "uppercase", color: "var(--ac-rose-taupe)", margin: 0 }}>
             Opening {OPENING}
           </p>
         </div>
       </header>
       {children}
       <footer
+        className="ac-on-dark"
         style={{
           background: "var(--ac-ink)",
           color: "var(--ac-on-ink)",
@@ -212,7 +216,9 @@ function OpeningListSection() {
         <div className="ac-split" style={{ ...sectionPad, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <Eyebrow>Opening list</Eyebrow>
-            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Join the opening list</h2>
+            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+              <TwoLine text="Join the opening list" />
+            </h2>
             <Rule />
             <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
               Leave your name and email to hear about the Ankeny opening. Phone is optional.
@@ -223,7 +229,9 @@ function OpeningListSection() {
       ) : (
         <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 18, maxWidth: 760 }}>
           <Eyebrow>Opening list</Eyebrow>
-          <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Join the opening list</h2>
+          <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+            <TwoLine text="Join the opening list" />
+          </h2>
           <Rule />
           <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
             The Ankeny opening list is almost ready. You can still book at West Des Moines in the meantime.
@@ -242,11 +250,11 @@ const contentLink: CSSProperties = {
 
 function WestDesMoinesSection({ service }: { service?: PrelaunchPage }) {
   return (
-    <section style={{ background: "#fff" }}>
+    <section style={{ background: "var(--ac-porcelain)" }}>
       <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 18, maxWidth: 760 }}>
         <Eyebrow>In the meantime</Eyebrow>
         <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
-          Can&apos;t wait? Book now at our West Des Moines location
+          <TwoLine text="Can't wait? Book now at our West Des Moines location" />
         </h2>
         <Rule />
         <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
@@ -305,7 +313,7 @@ export function PrelaunchServiceCards({
                 textDecorationColor: "var(--ac-gold)",
               }}
             >
-              {service.name}
+              <TwoLine text={service.name} />
             </Link>
           </Heading>
           <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: "0 0 14px" }}>{service.description}</p>
@@ -343,12 +351,12 @@ export function PrelaunchServicesIndex() {
         )}
       />
       <main>
-        <section style={{ background: "#fff" }}>
+        <section style={{ background: "var(--ac-porcelain)" }}>
           <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 18 }}>
             <Crumbs />
             <Eyebrow>Opening {OPENING}</Eyebrow>
             <h1 style={{ font: "var(--ac-h1)", color: "var(--ac-ink)", margin: 0, maxWidth: "18em" }}>
-              Services in Ankeny, Iowa (Opening {OPENING})
+              <TwoLine text={`Services in Ankeny, Iowa (Opening ${OPENING})`} />
             </h1>
             <Rule />
             <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0, maxWidth: 720 }}>
@@ -381,13 +389,13 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
         )}
       />
       <main>
-        <article style={{ background: "#fff" }}>
+        <article style={{ background: "var(--ac-porcelain)" }}>
           <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 28 }}>
             <Crumbs current={page.name} />
             <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               <Eyebrow>Opening {OPENING}</Eyebrow>
               <h1 style={{ font: "var(--ac-h1)", color: "var(--ac-ink)", margin: 0, maxWidth: "16em" }}>
-                {page.name} in Ankeny, Iowa (Opening {OPENING})
+                <TwoLine text={`${page.name} in Ankeny, Iowa (Opening ${OPENING})`} />
               </h1>
               <Rule />
               {page.lead ? (
@@ -400,21 +408,21 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
 
             <section style={prose} aria-labelledby="what-it-is">
               <h2 id="what-it-is" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
-                What it is
+                <TwoLine text="What it is" />
               </h2>
               <Paras items={page.about} />
             </section>
 
             <section style={prose} aria-labelledby="who-its-for">
               <h2 id="who-its-for" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
-                Who it&apos;s for
+                <TwoLine text="Who it's for" />
               </h2>
               <Paras items={page.who} />
             </section>
 
             <section style={prose} aria-labelledby="what-to-expect">
               <h2 id="what-to-expect" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
-                What to expect
+                <TwoLine text="What to expect" />
               </h2>
               <Paras items={page.expect} />
             </section>
@@ -422,7 +430,7 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
             {page.options.length > 0 ? (
               <section style={prose} aria-labelledby="planned-options">
                 <h2 id="planned-options" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
-                  Planned options
+                  <TwoLine text="Planned options" />
                 </h2>
                 {page.options.map((option) => (
                   <div key={option.name} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
@@ -451,7 +459,9 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
 
             {page.related.length > 0 ? (
               <nav aria-label="Related services" style={prose}>
-                <h2 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: 0 }}>Related services</h2>
+                <h2 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: 0 }}>
+                  <TwoLine text="Related services" />
+                </h2>
                 <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 8 }}>
                   {page.related.map((item) => (
                     <li key={item.slug} style={{ font: "var(--ac-body-f)", color: "var(--ac-body)" }}>
@@ -469,7 +479,7 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
 
             <section className="ac-prelaunch-section" style={{ ...prose, maxWidth: 760 }} aria-labelledby="service-faq">
               <h2 id="service-faq" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
-                Questions
+                <TwoLine text="Questions" />
               </h2>
               <div>
                 {page.faqs.map((faq, i) => (

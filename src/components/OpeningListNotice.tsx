@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Btn } from "./ui";
+import { Btn, TwoLine } from "./ui";
 import { WDM } from "@/lib/site-config";
 
 export function OpeningListNotice({
@@ -13,7 +13,7 @@ export function OpeningListNotice({
 }) {
   return (
     <main>
-      <section style={{ background: "var(--ac-ink)", color: "#fff", minHeight: "100vh" }}>
+      <section className="ac-on-dark" style={{ background: "var(--ac-ink)", color: "var(--ac-porcelain)", minHeight: "100vh" }}>
         <div
           style={{
             maxWidth: 720,
@@ -34,10 +34,12 @@ export function OpeningListNotice({
             priority
             unoptimized
           />
-          <h1 style={{ font: "var(--ac-h2)", color: "#fff", margin: 0 }}>{title}</h1>
-          <p style={{ font: "var(--ac-body-f)", color: "rgba(255,255,255,.85)", margin: 0 }}>{body}</p>
+          <h1 style={{ font: "var(--ac-h2)", color: "var(--ac-porcelain)", margin: 0 }}>
+            <TwoLine text={title} />
+          </h1>
+          <p style={{ font: "var(--ac-body-f)", color: "rgba(250,246,245,.85)", margin: 0 }}>{body}</p>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 8 }}>
-            <Btn variant="secondary" href="/#opening-list">
+            <Btn variant="primary" href="/#opening-list">
               {again ? "Back to the form" : "Back to Ankeny"}
             </Btn>
             <Btn variant="outline-light" href={WDM.bookUrl} external>

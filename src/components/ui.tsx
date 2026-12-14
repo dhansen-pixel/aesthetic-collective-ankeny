@@ -40,6 +40,20 @@ export function Btn({
   );
 }
 
+/** Roman line, then italic line. Splits at the first sentence boundary.
+ *  A single sentence is returned unchanged — no new copy, no inserted periods. */
+export function TwoLine({ text }: { text: string }) {
+  const match = text.match(/^(.+?[.?!])\s+(.+)$/);
+  if (!match) return text;
+  return (
+    <>
+      {match[1]}
+      <br />
+      <em>{match[2]}</em>
+    </>
+  );
+}
+
 export function Eyebrow({
   children,
   color = "var(--ac-tan-text)",
@@ -130,7 +144,7 @@ export function SectionTitle({
   kickerColor,
   titleColor = "var(--ac-ink)",
   align = "left",
-  caps,
+  caps: _caps,
   max,
 }: {
   kicker?: string;
@@ -159,11 +173,11 @@ export function SectionTitle({
           font: "var(--ac-h2)",
           color: titleColor,
           margin: 0,
-          textTransform: caps ? "uppercase" : "none",
-          letterSpacing: caps ? "1px" : "-0.5px",
+          textTransform: "none",
+          letterSpacing: 0,
         }}
       >
-        {title}
+        <TwoLine text={title} />
       </h2>
       <Rule style={align === "center" ? { marginLeft: "auto", marginRight: "auto" } : undefined} />
     </div>

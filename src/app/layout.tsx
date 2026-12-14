@@ -8,16 +8,26 @@ import { NAP, SITE_URL } from "@/lib/site";
 import { IS_OPEN } from "@/lib/site-config";
 import { OG_IMAGE_ALT, OG_IMAGE_URL } from "@/lib/cloudinary";
 
-// Latin variable Figtree (weights 300–700), vendored in src/fonts.
+// Latin Montserrat + Cormorant Garamond, vendored in src/fonts.
 // next/font/google fetches the files from Google during `next build`, which
 // failed a Vercel build on 2026-12-07. Local files keep that fetch out of the build.
-const figtree = localFont({
-  src: "../fonts/Figtree-Variable.woff2",
-  weight: "300 700",
+const montserrat = localFont({
+  src: "../fonts/Montserrat-Variable.woff2",
+  weight: "400 600",
   style: "normal",
+  variable: "--font-montserrat",
   display: "swap",
-  variable: "--font-figtree",
   adjustFontFallback: "Arial",
+  preload: true,
+});
+const cormorant = localFont({
+  src: [
+    { path: "../fonts/CormorantGaramond-Medium.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/CormorantGaramond-MediumItalic.woff2", weight: "500", style: "italic" },
+  ],
+  variable: "--font-cormorant",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
   preload: true,
 });
 
@@ -69,7 +79,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={figtree.variable}>
+    <html lang="en" className={`${cormorant.variable} ${montserrat.variable}`}>
       <head>
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />

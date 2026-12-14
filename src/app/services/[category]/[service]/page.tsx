@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/snippets";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { CldCover } from "@/components/CldImage";
 import { BookButton } from "@/components/BookButton";
+import { TwoLine } from "@/components/ui";
 import {
   NAP,
   telHref,
@@ -72,7 +73,9 @@ export async function generateMetadata({
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      <h2 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: 0 }}>{title}</h2>
+      <h2 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: 0 }}>
+        <TwoLine text={title} />
+      </h2>
       {children}
     </div>
   );
@@ -220,7 +223,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
                     borderBottom: i < s.expect.length - 1 ? "1px solid var(--ac-border)" : 0,
                   }}
                 >
-                  <span style={{ font: "300 28px/1 var(--ac-font)", color: "var(--ac-gold)", minWidth: 36 }}>
+                  <span style={{ font: "400 28px/1 var(--ac-font)", color: "var(--ac-gold)", minWidth: 36 }}>
                     {i + 1}
                   </span>
                   <span style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", alignSelf: "center" }}>{e}</span>
@@ -248,7 +251,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
           {related.length > 0 && (
             <div>
               <h2 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: "0 0 24px" }}>
-                Related treatments
+                <TwoLine text="Related treatments" />
               </h2>
               <div className="ac-grid-3" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 20 }}>
                 {related.map((r) => (
@@ -282,7 +285,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
                 font: "var(--ac-meta)",
                 color: "var(--ac-muted)",
                 textTransform: "uppercase",
-                letterSpacing: "2px",
+                letterSpacing: "0.3em",
               }}
             >
               {s.name}

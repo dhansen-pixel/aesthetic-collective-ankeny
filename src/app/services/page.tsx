@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHero, BookCTA } from "@/components/sections";
 import { PrelaunchServicesIndex } from "@/components/PrelaunchServicePage";
 import { JsonLd, ServiceCard } from "@/components/snippets";
-import { Btn, Eyebrow } from "@/components/ui";
+import { Btn, Eyebrow, TwoLine } from "@/components/ui";
 import { PRELAUNCH_SERVICES_INDEX } from "@/lib/prelaunch-pages";
 import { CATEGORIES, servicesInCat } from "@/lib/site";
 import { PROVIDER } from "@/lib/cloudinary";
@@ -62,7 +62,7 @@ export default function ServicesHubPage() {
       />
 
       {CATEGORIES.map((c, i) => (
-        <section key={c.slug} style={{ background: i % 2 ? "var(--ac-surface-2)" : "#fff" }}>
+        <section key={c.slug} style={{ background: i % 2 ? "var(--ac-surface-2)" : "var(--ac-porcelain)" }}>
           <div style={{ maxWidth: 1400, margin: "0 auto", padding: "var(--ac-space-6) var(--ac-gutter)" }}>
             <div
               style={{
@@ -78,7 +78,7 @@ export default function ServicesHubPage() {
                 <Eyebrow>{["01", "02", "03", "04"][i]}</Eyebrow>
                 <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
                   <Link href={`/services/${c.slug}`} style={{ textDecoration: "none", color: "inherit" }}>
-                    {c.name}
+                    <TwoLine text={c.name} />
                   </Link>
                 </h2>
                 <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>

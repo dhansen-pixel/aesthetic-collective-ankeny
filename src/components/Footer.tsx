@@ -9,13 +9,13 @@ import { LAUNCH } from "@/lib/site-config";
 
 const linkStyle: React.CSSProperties = {
   font: "var(--ac-small)",
-  color: "rgba(255,255,255,0.7)",
+  color: "rgba(250,246,245,0.7)",
   textDecoration: "none",
 };
 
 const colTitle: React.CSSProperties = {
-  font: "600 13px/1 var(--ac-font)",
-  letterSpacing: "2px",
+  font: "600 12px/1 var(--ac-font)",
+  letterSpacing: "0.3em",
   textTransform: "uppercase",
   color: "var(--ac-gold)",
   marginBottom: 20,
@@ -30,7 +30,7 @@ const EXPLORE: [string, string][] = [
 
 export function Footer() {
   return (
-    <footer style={{ background: "var(--ac-ink)", color: "#fff" }}>
+    <footer className="ac-on-dark" style={{ background: "var(--ac-ink)", color: "var(--ac-porcelain)" }}>
       <div
         className="ac-footer-grid"
         style={{
@@ -54,7 +54,7 @@ export function Footer() {
           <p
             style={{
               font: "var(--ac-small)",
-              color: "rgba(255,255,255,0.6)",
+              color: "rgba(250,246,245,0.6)",
               maxWidth: 300,
               margin: "0 0 20px",
             }}
@@ -117,7 +117,7 @@ export function Footer() {
             href={NAP.mapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ font: "var(--ac-small)", color: "rgba(255,255,255,0.7)", display: "block", margin: "0 0 14px", lineHeight: 1.7, textDecoration: "none" }}
+            style={{ font: "var(--ac-small)", color: "rgba(250,246,245,0.7)", display: "block", margin: "0 0 14px", lineHeight: 1.7, textDecoration: "none" }}
           >
             {NAP.street}
             <br />
@@ -126,7 +126,7 @@ export function Footer() {
           <a href={telHref()} style={{ ...linkStyle, color: "var(--ac-blush)", display: "block", marginBottom: 16 }}>
             {NAP.phone}
           </a>
-          <div style={{ font: "var(--ac-small)", color: "rgba(255,255,255,0.6)", lineHeight: 1.8 }}>
+          <div style={{ font: "var(--ac-small)", color: "rgba(250,246,245,0.6)", lineHeight: 1.8 }}>
             {NAP.hours.map((h) => (
               <div key={h}>{h}</div>
             ))}
@@ -156,19 +156,19 @@ export function Footer() {
           maxWidth: 1400,
           margin: "0 auto",
           padding: "26px var(--ac-gutter)",
-          borderTop: "1px solid rgba(255,255,255,0.12)",
+          borderTop: "1px solid rgba(250,246,245,0.12)",
           display: "flex",
           justifyContent: "space-between",
           flexWrap: "wrap",
           gap: 12,
           font: "var(--ac-small)",
-          color: "rgba(255,255,255,0.45)",
+          color: "rgba(250,246,245,0.45)",
         }}
       >
         <span>© 2026 Aesthetic Collective · Ankeny, IA</span>
         <span style={{ display: "flex", gap: 18 }}>
           {/* TODO: Ankeny privacy policy page (the WDM policy names the WDM practice). */}
-          <Link href="/contact" style={{ ...linkStyle, color: "rgba(255,255,255,0.45)" }}>Contact</Link>
+          <Link href="/contact" style={{ ...linkStyle, color: "rgba(250,246,245,0.45)" }}>Contact</Link>
         </span>
       </div>
     </footer>

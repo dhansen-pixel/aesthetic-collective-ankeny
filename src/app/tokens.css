@@ -1,70 +1,70 @@
 /* ============================================================
    AESTHETIC COLLECTIVE — Design Tokens
    Colors + Typography for the brand's web surfaces.
-   Source of truth: the Claude Design handoff (applied design) + brand logos.
-   Typeface: Figtree, vendored and loaded with next/font/local (var: --font-figtree).
+   Source of truth: the Aesthetic Collective brand kit.
+   Typeface: Cormorant Garamond (display, 500 + italic) and Montserrat
+   (text), vendored and loaded with next/font/local.
    ============================================================ */
 
 :root {
-  /* ---------- BRAND PALETTE ---------- */
-  /* Warm darks — structure, headings, dark surfaces */
-  --ac-ink:        #33342F;   /* warm charcoal — primary dark: headings, dark sections, borders */
-  --ac-charcoal:   #33342F;   /* alias of --ac-ink */
-  --ac-navy:       #33342F;   /* deprecated alias (was navy) → warm charcoal */
-  --ac-navy-deep:  #292A26;   /* deepest charcoal (utility bar) */
+  /* ---- Brand kit tokens (source of truth) ---- */
+  --ac-charcoal:   #33342F;  /* text on light, dark sections, primary button */
+  --ac-espresso:   #292522;  /* utility bar, footer base, photo-gradient base, button hover */
+  --ac-blush:      #E8C9BB;  /* logo, display headlines on dark */
+  --ac-rose-taupe: #BA9886;  /* spaced-caps labels, ONLY on charcoal/espresso */
+  --ac-rose-deep:  #7C5D4C;  /* small labels / accents on porcelain or linen */
+  --ac-porcelain:  #FAF6F5;  /* page background, text + button pill on dark */
+  --ac-linen:      #F1E8E1;  /* alternating sections, cards */
+  --ac-stone:      #6B655F;  /* body / fine print / muted text on light */
+  --ac-hairline:   #DCCFC5;  /* rules, borders, input frames on light */
 
-  /* Warm tan — the signature accent family (from the logo) */
-  --ac-gold:       #BA9A87;   /* muted tan — primary accent: filled CTA, badges, rules */
-  --ac-tan:        #BA9A87;   /* canonical name for the accent */
-  --ac-gold-deep:  #CDB3A3;   /* lighter tan — hover / highlight */
-  --ac-tan-deep:   #A8826D;   /* deeper tan — pressed / emphasis */
-  --ac-blush:      #F3D6BE;   /* soft blush — accent text on dark, soft badges */
-  --ac-tan-logo:   #BB9A88;   /* logo tile mauve-tan */
-  --ac-tan-text:   #7D624F;   /* tan used as text; AA on white and cream */
+  /* ---- Legacy aliases: keep so existing var(--ac-*) call sites keep working ---- */
+  --ac-ink:       var(--ac-charcoal);
+  --ac-navy:      var(--ac-charcoal);
+  --ac-navy-deep: var(--ac-espresso);
+  --ac-white:     var(--ac-porcelain);   /* no pure white */
+  --ac-cream-2:   var(--ac-porcelain);
+  --ac-cream:     var(--ac-linen);
+  --ac-surface-2: var(--ac-linen);
+  --ac-body:      var(--ac-stone);
+  --ac-muted:     var(--ac-stone);       /* was #6C686A */
+  --ac-border:    var(--ac-hairline);
+  --ac-gold:      var(--ac-rose-deep);   /* DEFAULT = light-background value; see .ac-on-dark below */
+  --ac-tan:       var(--ac-rose-deep);
+  --ac-tan-text:  var(--ac-rose-deep);
+  --ac-tan-deep:  var(--ac-rose-deep);
+  --ac-gold-deep: var(--ac-espresso);    /* was a hover tint; button hover is now espresso */
+  --ac-tan-logo:  var(--ac-rose-taupe);
+  --ac-on-ink:    var(--ac-porcelain);
 
-  /* Neutrals — surfaces, text, lines */
-  --ac-white:      #FFFFFF;
-  --ac-cream:      #F6F2E9;   /* warm canvas */
-  --ac-cream-2:    #FAF6F5;   /* logo cream / off-white */
-  --ac-body:       #6B6668;   /* body copy */
-  --ac-muted:      #6C686A;   /* secondary text; AA on white and cream */
-  --ac-on-ink:     #C4BFB6;   /* quiet text on --ac-ink; AA */
-  --ac-border:     #EAE6E7;   /* hairline borders, dividers */
-  --ac-surface-2:  #F4F4F1;   /* alt light surface */
+  /* ---- Typography ---- */
+  --ac-font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;   /* 500 only (+ italic) */
+  --ac-font:         var(--font-montserrat), "Montserrat", -apple-system, "Segoe UI", sans-serif;
+  --ac-w-light: 400;  /* no 300 anywhere: Montserrat light is too thin; kit = Regular for sentences */
+  --ac-w-reg: 400; --ac-w-med: 500; --ac-w-semi: 600; --ac-w-bold: 600; /* kit: labels/buttons are 600, nothing heavier */
 
-  /* ---------- TYPOGRAPHY ---------- */
-  --ac-font: var(--font-figtree), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Display scale: Cormorant 500, roman line then italic line. Cormorant runs small, so sizes go up ~8-10%. */
+  --ac-display: 500 76px/80px var(--ac-font-display);
+  --ac-h1:      500 60px/64px var(--ac-font-display);
+  --ac-h2:      500 46px/52px var(--ac-font-display);
+  --ac-h3:      500 32px/38px var(--ac-font-display);
+  --ac-h4:      500 24px/30px var(--ac-font-display);
+  /* Text scale: Montserrat is wider than Figtree, so body drops 1px */
+  --ac-lead:    400 19px/30px var(--ac-font);
+  --ac-body-f:  400 16px/28px var(--ac-font);
+  --ac-small:   400 14px/24px var(--ac-font);
+  --ac-meta:    500 13px/20px var(--ac-font);
 
-  /* Weights */
-  --ac-w-light: 300;   /* display & large headings — the luxury voice */
-  --ac-w-reg:   400;   /* body */
-  --ac-w-med:   500;   /* nav, meta */
-  --ac-w-semi:  600;   /* small headings, emphasis */
-  --ac-w-bold:  700;   /* eyebrow + button labels */
+  /* Spaced-caps label / button label (kit: 0.3em, 600) */
+  --ac-label-size: 12px;
+  --ac-label-tracking: 0.3em;
 
-  /* Type scale — 1.250 Major Third. Display weight is Light. */
-  --ac-display: var(--ac-w-light) 72px/80px var(--ac-font);  /* hero */
-  --ac-h1:      var(--ac-w-light) 56px/64px var(--ac-font);
-  --ac-h2:      var(--ac-w-light) 42px/50px var(--ac-font);
-  --ac-h3:      var(--ac-w-light) 28px/36px var(--ac-font);
-  --ac-h4:      var(--ac-w-semi)  21px/28px var(--ac-font);
-  --ac-lead:    var(--ac-w-reg)   21px/30px var(--ac-font);  /* intros / subheads */
-  --ac-body-f:  var(--ac-w-reg)   17px/28px var(--ac-font);  /* default copy */
-  --ac-small:   var(--ac-w-reg)   15px/24px var(--ac-font);
-  --ac-meta:    var(--ac-w-med)   14px/20px var(--ac-font);
-
-  /* Eyebrow / button label — uppercase, tracked */
-  --ac-label-size: 13px;
-  --ac-label-tracking: 2px;
-
-  /* ---------- SHAPE & DEPTH ---------- */
-  /* The brand is SHARP — buttons, cards, badges have square corners. */
-  --ac-radius: 0px;
-  --ac-radius-pill: 999px;     /* only avatars / circular nav dots */
-
-  --ac-shadow-card: 0 10px 30px rgba(0,0,0,0.10);
-  --ac-shadow-float: 0 20px 50px rgba(0,0,0,0.15);
-  --ac-shadow-soft: 0 8px 24px rgba(0,0,0,0.06);
+  /* ---- Shape ---- */
+  --ac-radius: 0px;              /* cards, inputs, badges stay square */
+  --ac-radius-pill: 999px;       /* BUTTONS now use this */
+  --ac-shadow-card:  0 10px 30px rgba(41,37,34,0.10);
+  --ac-shadow-float: 0 20px 50px rgba(41,37,34,0.15);
+  --ac-shadow-soft:  0 8px 24px rgba(41,37,34,0.06);
 
   /* ---------- SPACING ---------- */
   /* 10px base rhythm; section padding is generous. */
@@ -83,44 +83,68 @@
   --ac-dur: 0.4s;
 }
 
+/* Dark surfaces: rose-deep becomes rose-taupe. Add this class to every dark wrapper. */
+.ac-on-dark {
+  --ac-gold: var(--ac-rose-taupe);
+  --ac-tan: var(--ac-rose-taupe);
+  --ac-tan-text: var(--ac-rose-taupe);
+  color: var(--ac-porcelain);
+}
+
+/* Light surfaces nested inside a dark wrapper (mega menu) keep rose-deep. */
+.ac-on-light {
+  --ac-gold: var(--ac-rose-deep);
+  --ac-tan: var(--ac-rose-deep);
+  --ac-tan-text: var(--ac-rose-deep);
+  color: var(--ac-charcoal);
+}
+
 /* ============================================================
    SEMANTIC TYPE CLASSES — apply directly in markup
    ============================================================ */
-.ac-display { font: var(--ac-display); color: var(--ac-ink); letter-spacing: -0.5px; }
-.ac-h1 { font: var(--ac-h1); color: var(--ac-ink); }
-.ac-h2 { font: var(--ac-h2); color: var(--ac-ink); }
-.ac-h3 { font: var(--ac-h3); color: var(--ac-ink); }
-.ac-h4 { font: var(--ac-h4); color: var(--ac-ink); }
+.ac-display { font: var(--ac-display); color: var(--ac-ink); letter-spacing: 0; }
+.ac-h1 { font: var(--ac-h1); color: var(--ac-ink); letter-spacing: 0; }
+.ac-h2 { font: var(--ac-h2); color: var(--ac-ink); letter-spacing: 0; }
+.ac-h3 { font: var(--ac-h3); color: var(--ac-ink); letter-spacing: 0; }
+.ac-h4 { font: var(--ac-h4); color: var(--ac-ink); letter-spacing: 0; }
 .ac-lead { font: var(--ac-lead); color: var(--ac-body); }
 .ac-body { font: var(--ac-body-f); color: var(--ac-body); }
 .ac-small { font: var(--ac-small); color: var(--ac-body); }
 .ac-meta { font: var(--ac-meta); color: var(--ac-muted); }
 
-/* Eyebrow label — the recurring tracked, uppercase kicker */
+/* Eyebrow label — tracked spaced caps, never a serif */
 .ac-eyebrow {
   font-family: var(--ac-font);
-  font-weight: var(--ac-w-bold);
+  font-weight: 600;
   font-size: var(--ac-label-size);
   letter-spacing: var(--ac-label-tracking);
   text-transform: uppercase;
-  color: var(--ac-tan-text);
+  color: var(--ac-rose-deep);
   line-height: 20px;
 }
+.ac-on-dark .ac-eyebrow { color: var(--ac-rose-taupe); }
 
-/* Display headings are often set UPPERCASE for section openers */
+h1 em, h2 em, h3 em,
+.ac-display em, .ac-h1 em, .ac-h2 em, .ac-h3 em {
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Kit: no all-caps serif */
 .ac-display--caps,
 .ac-h1--caps,
-.ac-h2--caps { text-transform: uppercase; letter-spacing: 1px; }
+.ac-h2--caps { text-transform: none; letter-spacing: 0; }
 
 /* ============================================================
    RESPONSIVE TYPE — scale display sizes down on smaller screens
    ============================================================ */
 @media (max-width: 900px) {
   :root {
-    --ac-display: var(--ac-w-light) 44px/50px var(--ac-font);
-    --ac-h1:      var(--ac-w-light) 38px/44px var(--ac-font);
-    --ac-h2:      var(--ac-w-light) 32px/40px var(--ac-font);
-    --ac-h3:      var(--ac-w-light) 24px/32px var(--ac-font);
+    --ac-display: 500 48px/52px var(--ac-font-display);
+    --ac-h1:      500 42px/46px var(--ac-font-display);
+    --ac-h2:      500 36px/42px var(--ac-font-display);
+    --ac-h3:      500 28px/34px var(--ac-font-display);
+    --ac-h4:      500 22px/28px var(--ac-font-display);
     --ac-gutter:  22px;
     --ac-space-7: 72px;
     --ac-space-6: 56px;
