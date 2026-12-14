@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, BookCTA } from "@/components/sections";
+import { TwoLine } from "@/components/ui";
 import { JsonLd } from "@/components/snippets";
 import { NAP, TEAM, type TeamMember } from "@/lib/site";
 import { cld, PROVIDER } from "@/lib/cloudinary";
@@ -46,7 +47,7 @@ function MemberCard({ m }: { m: TeamMember }) {
         />
       </div>
       <div style={{ padding: "18px 20px 22px", display: "flex", flexDirection: "column", gap: 6 }}>
-        <h3 style={{ font: "300 21px/1.2 var(--ac-font)", color: "var(--ac-ink)", margin: 0 }}>
+        <h3 style={{ font: "var(--ac-h4)", color: "var(--ac-ink)", margin: 0 }}>
           {m.name}
           {m.credentials && (
             <span style={{ font: "600 13px/1 var(--ac-font)", color: "var(--ac-gold)", letterSpacing: ".5px" }}>
@@ -55,7 +56,7 @@ function MemberCard({ m }: { m: TeamMember }) {
             </span>
           )}
         </h3>
-        <div style={{ font: "700 11px/1.4 var(--ac-font)", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--ac-muted)" }}>
+        <div style={{ font: "600 11px/1.4 var(--ac-font)", letterSpacing: "0.3em", textTransform: "uppercase", color: "var(--ac-muted)" }}>
           {m.role}
         </div>
         <span style={{ font: "600 13px/1 var(--ac-font)", color: "var(--ac-gold)", marginTop: 6 }}>
@@ -92,7 +93,9 @@ export default function TeamPage() {
           if (members.length === 0) return null;
           return (
             <div key={g}>
-              <h2 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: "0 0 24px" }}>{g}</h2>
+              <h2 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: "0 0 24px" }}>
+                <TwoLine text={g} />
+              </h2>
               <div className="ac-grid-4" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20 }}>
                 {members.map((m) => (
                   <MemberCard key={m.slug} m={m} />

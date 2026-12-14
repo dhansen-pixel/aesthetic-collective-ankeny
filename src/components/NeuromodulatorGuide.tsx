@@ -7,7 +7,7 @@ import Link from "next/link";
 import { PrelaunchFrame } from "./PrelaunchServicePage";
 import { OpeningListForm } from "./OpeningListForm";
 import { JsonLd } from "./snippets";
-import { Btn, Eyebrow, Rule } from "./ui";
+import { Btn, Eyebrow, Rule, TwoLine } from "./ui";
 import { openingListWebhookUrl } from "@/lib/opening-list";
 import {
   GUIDE_BOOK_LABEL,
@@ -109,7 +109,9 @@ function OpeningListSection() {
         <div className="ac-split" style={{ ...sectionPad, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <Eyebrow>Opening list</Eyebrow>
-            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Join the opening list</h2>
+            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+              <TwoLine text="Join the opening list" />
+            </h2>
             <Rule />
             <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
               Leave your name and email to hear about the Ankeny opening. Phone is optional.
@@ -120,7 +122,9 @@ function OpeningListSection() {
       ) : (
         <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 18, maxWidth: 760 }}>
           <Eyebrow>Opening list</Eyebrow>
-          <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Join the opening list</h2>
+          <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+            <TwoLine text="Join the opening list" />
+          </h2>
           <Rule />
           <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
             The Ankeny opening list is almost ready. You can still book at West Des Moines in the meantime.
@@ -133,11 +137,11 @@ function OpeningListSection() {
 
 function BookSection() {
   return (
-    <section style={{ background: "#fff" }}>
+    <section style={{ background: "var(--ac-porcelain)" }}>
       <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 18, maxWidth: 760 }}>
         <Eyebrow>In the meantime</Eyebrow>
         <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
-          Can&apos;t wait? Book now at our West Des Moines location
+          <TwoLine text="Can't wait? Book now at our West Des Moines location" />
         </h2>
         <Rule />
         <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
@@ -161,12 +165,14 @@ function BookSection() {
 
 function GuideArticle() {
   return (
-    <article style={{ background: "#fff" }}>
+    <article style={{ background: "var(--ac-porcelain)" }}>
       <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 28 }}>
         <Crumbs />
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <Eyebrow>Opening {OPENING}</Eyebrow>
-          <h1 style={{ font: "var(--ac-h1)", color: "var(--ac-ink)", margin: 0, maxWidth: "18em" }}>{GUIDE_H1}</h1>
+          <h1 style={{ font: "var(--ac-h1)", color: "var(--ac-ink)", margin: 0, maxWidth: "18em" }}>
+            <TwoLine text={GUIDE_H1} />
+          </h1>
           <Rule />
           <p style={{ font: "var(--ac-small)", color: "var(--ac-muted)", margin: 0 }}>
             <time dateTime={GUIDE_PUBLISHED_ISO}>{GUIDE_PUBLISHED_LABEL}</time>
@@ -199,7 +205,9 @@ function GuideArticle() {
         </div>
 
         <nav aria-label="On this page" style={prose}>
-          <h2 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: 0 }}>On this page</h2>
+          <h2 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: 0 }}>
+            <TwoLine text="On this page" />
+          </h2>
           <ol style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 8 }}>
             {GUIDE_SECTIONS.map((section) => (
               <li key={section.id} style={{ font: "var(--ac-body-f)", color: "var(--ac-body)" }}>
@@ -214,7 +222,7 @@ function GuideArticle() {
         {GUIDE_SECTIONS.map((section) => (
           <section key={section.id} id={section.id} className="ac-prelaunch-section" style={prose} aria-labelledby={section.id + "-title"}>
             <h2 id={`${section.id}-title`} style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
-              {section.question}
+              <TwoLine text={section.question} />
             </h2>
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph} style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>

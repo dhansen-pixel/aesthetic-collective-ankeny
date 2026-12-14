@@ -7,7 +7,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "./snippets";
-import { Btn, Eyebrow, Rule } from "./ui";
+import { Btn, Eyebrow, Rule, TwoLine } from "./ui";
 import {
   ABOUT_CRUMB,
   ABOUT_EYEBROW,
@@ -53,9 +53,12 @@ const contentLink: CSSProperties = {
 };
 
 const navLink: CSSProperties = {
-  color: "var(--ac-blush)",
-  font: "var(--ac-small)",
-  letterSpacing: "1px",
+  color: "var(--ac-porcelain)",
+  fontFamily: "var(--ac-font)",
+  fontWeight: 500,
+  fontSize: 13,
+  lineHeight: "20px",
+  letterSpacing: "0.12em",
   textTransform: "uppercase",
   textDecoration: "none",
   minHeight: 44,
@@ -115,7 +118,7 @@ function LocationCard({
   return (
     <article
       style={{
-        background: "#fff",
+        background: "var(--ac-porcelain)",
         padding: "28px 24px",
         display: "flex",
         flexDirection: "column",
@@ -155,12 +158,14 @@ function AboutArticle() {
   const services = plannedServiceLines();
   return (
     <>
-      <article style={{ background: "#fff" }}>
+      <article style={{ background: "var(--ac-porcelain)" }}>
         <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 22 }}>
           <Crumbs />
           <div style={{ ...prose, gap: 18 }}>
             <Eyebrow>{ABOUT_EYEBROW}</Eyebrow>
-            <h1 style={{ font: "var(--ac-h1)", color: "var(--ac-ink)", margin: 0 }}>{ABOUT_H1}</h1>
+            <h1 style={{ font: "var(--ac-h1)", color: "var(--ac-ink)", margin: 0 }}>
+              <TwoLine text={ABOUT_H1} />
+            </h1>
             <Rule />
             <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>{ABOUT_META_DESCRIPTION}</p>
             <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>{FOUNDER_SENTENCE}</p>
@@ -173,7 +178,7 @@ function AboutArticle() {
         <div style={sectionPad}>
           <div style={{ ...prose, marginBottom: 28 }}>
             <h2 id="where-heading" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
-              {WHERE_HEADING}
+              <TwoLine text={WHERE_HEADING} />
             </h2>
             <Rule />
           </div>
@@ -183,10 +188,10 @@ function AboutArticle() {
         </div>
       </section>
 
-      <section aria-labelledby="ankeny-heading" style={{ background: "#fff" }}>
+      <section aria-labelledby="ankeny-heading" style={{ background: "var(--ac-porcelain)" }}>
         <div style={{ ...sectionPad, ...prose }}>
           <h2 id="ankeny-heading" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
-            {ANKENY_HEADING}
+            <TwoLine text={ANKENY_HEADING} />
           </h2>
           <Rule />
           <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>{ANKENY_INTRO}</p>
@@ -223,7 +228,7 @@ function AboutArticle() {
       <section aria-labelledby="book-heading" style={{ background: "var(--ac-cream)" }}>
         <div style={{ ...sectionPad, ...prose }}>
           <h2 id="book-heading" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
-            {BOOK_LABEL}
+            <TwoLine text={BOOK_LABEL} />
           </h2>
           <Rule />
           <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
@@ -246,7 +251,7 @@ function AboutArticle() {
 function AboutFrame({ children }: { children: ReactNode }) {
   return (
     <>
-      <header style={{ background: "var(--ac-ink)", color: "#fff" }}>
+      <header className="ac-on-dark" style={{ background: "var(--ac-ink)", color: "var(--ac-porcelain)" }}>
         <div
           style={{
             maxWidth: 1100,
@@ -286,10 +291,13 @@ function AboutFrame({ children }: { children: ReactNode }) {
           </nav>
           <p
             style={{
-              font: "var(--ac-small)",
-              letterSpacing: "1px",
+              fontFamily: "var(--ac-font)",
+              fontWeight: 600,
+              fontSize: 12,
+              lineHeight: "20px",
+              letterSpacing: "0.3em",
               textTransform: "uppercase",
-              color: "var(--ac-blush)",
+              color: "var(--ac-rose-taupe)",
               margin: 0,
             }}
           >
@@ -299,6 +307,7 @@ function AboutFrame({ children }: { children: ReactNode }) {
       </header>
       {children}
       <footer
+        className="ac-on-dark"
         style={{
           background: "var(--ac-ink)",
           color: "var(--ac-on-ink)",

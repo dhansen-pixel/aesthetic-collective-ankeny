@@ -5,6 +5,7 @@ import { PageHero, BookCTA } from "@/components/sections";
 import { PrelaunchServicePage } from "@/components/PrelaunchServicePage";
 import { JsonLd, ServiceCard } from "@/components/snippets";
 import { FAQAccordion } from "@/components/FAQAccordion";
+import { TwoLine } from "@/components/ui";
 import { INJECTABLES_GUIDE_LINK } from "@/lib/neuromodulator-guide";
 import { NEUROMODULATOR_GUIDE_PATH } from "@/lib/prelaunch";
 import { openRedirectForSlug, prelaunchPageBySlug, prelaunchPages } from "@/lib/prelaunch-pages";
@@ -116,7 +117,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
       {c.intro && c.intro.length > 0 && (
         <section style={{ maxWidth: 980, margin: "0 auto", padding: "var(--ac-space-7) var(--ac-gutter) 0" }}>
           <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: "0 0 20px" }}>
-            {c.introTitle ?? `${c.name} at ${NAP.name}`}
+            <TwoLine text={c.introTitle ?? `${c.name} at ${NAP.name}`} />
           </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             {c.intro.map((p, i) => (
@@ -147,7 +148,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
       {c.whyChoose && c.whyChoose.length > 0 && (
         <section style={{ maxWidth: 980, margin: "0 auto", padding: "0 var(--ac-gutter) var(--ac-space-6)" }}>
           <h2 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: "0 0 16px" }}>
-            {c.whyChooseTitle ?? `Why choose ${NAP.name}`}
+            <TwoLine text={c.whyChooseTitle ?? `Why choose ${NAP.name}`} />
           </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             {c.whyChoose.map((p, i) => (
@@ -161,7 +162,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
         <div style={{ maxWidth: 980, margin: "0 auto", padding: "var(--ac-space-6) var(--ac-gutter)" }}>
           <div style={{ textAlign: "center", marginBottom: 36 }}>
             <h2 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: 0 }}>
-              Questions about {c.name.toLowerCase()}?
+              <TwoLine text={`Questions about ${c.name.toLowerCase()}?`} />
             </h2>
           </div>
           <FAQAccordion faqs={catFaqs} />

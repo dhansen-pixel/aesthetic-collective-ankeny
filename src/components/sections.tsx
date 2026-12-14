@@ -6,7 +6,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { CATEGORIES, NAP, SERVICE_BY_SLUG, telHref } from "@/lib/site";
 import { INTERIOR, PROVIDER, cld } from "@/lib/cloudinary";
-import { Btn, Eyebrow, Rule } from "./ui";
+import { Btn, Eyebrow, Rule, TwoLine } from "./ui";
 import { BookButton } from "./BookButton";
 import { CldCover } from "./CldImage";
 import { MapEmbed } from "./MapEmbed";
@@ -22,7 +22,7 @@ export function Breadcrumbs({ trail, light }: { trail: Crumb[]; light?: boolean 
         gap: 8,
         flexWrap: "wrap",
         font: "var(--ac-meta)",
-        color: light ? "rgba(255,255,255,.7)" : "var(--ac-muted)",
+        color: light ? "rgba(250,246,245,.7)" : "var(--ac-muted)",
       }}
     >
       {trail.map((t, i) => (
@@ -39,7 +39,7 @@ export function Breadcrumbs({ trail, light }: { trail: Crumb[]; light?: boolean 
               {t.label}
             </Link>
           ) : (
-            <span style={{ color: light ? "#fff" : "var(--ac-ink)" }}>{t.label}</span>
+            <span style={{ color: light ? "var(--ac-porcelain)" : "var(--ac-ink)" }}>{t.label}</span>
           )}
         </span>
       ))}
@@ -72,7 +72,7 @@ export function Hero() {
           position: "absolute",
           inset: 0,
           background:
-            "linear-gradient(90deg, rgba(51,52,47,.82) 0%, rgba(51,52,47,.5) 55%, rgba(51,52,47,.22) 100%)",
+            "linear-gradient(180deg, rgba(51,52,47,0.20) 0%, rgba(51,52,47,0.35) 55%, rgba(41,37,34,0.90) 100%)",
         }}
       />
       <div
@@ -85,30 +85,30 @@ export function Hero() {
         }}
       >
         <div
-          className="reveal"
+          className="reveal ac-on-dark"
           style={{
             maxWidth: 720,
             display: "flex",
             flexDirection: "column",
             gap: 22,
-            color: "#fff",
+            color: "var(--ac-porcelain)",
           }}
         >
           {/* Prominent H1 + subhead per the SEO brief. */}
           <h1
             style={{
               font: "var(--ac-h1)",
-              color: "#fff",
+              color: "var(--ac-porcelain)",
               margin: 0,
-              textShadow: "0 2px 18px rgba(0,0,0,.35)",
+              textShadow: "0 2px 18px rgba(41,37,34,.35)",
             }}
           >
-            Botox &amp; Med Spa Treatments in Ankeny, IA
+            <TwoLine text="Botox & Med Spa Treatments in Ankeny, IA" />
           </h1>
           <p
             style={{
               font: "var(--ac-lead)",
-              color: "rgba(255,255,255,.92)",
+              color: "rgba(250,246,245,.92)",
               margin: 0,
               maxWidth: 600,
             }}
@@ -160,7 +160,7 @@ export function CategoryGrid() {
       >
         <Eyebrow>What We Offer</Eyebrow>
         <h2 style={{ font: "var(--ac-h1)", color: "var(--ac-ink)", margin: 0 }}>
-          Services Our Medical Spa Offers
+          <TwoLine text="Services Our Medical Spa Offers" />
         </h2>
         <h3 style={{ font: "var(--ac-lead)", color: "var(--ac-ink)", margin: 0, fontWeight: 400 }}>
           Treatments &amp; wellness, all in one place
@@ -186,14 +186,14 @@ export function CategoryGrid() {
           >
             <PhotoSlot publicId={c.img} alt={`${c.name} at Aesthetic Collective`} />
             <div style={{ padding: 26, display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
-              <h3 style={{ font: "300 22px/1.2 var(--ac-font)", color: "var(--ac-ink)", margin: 0 }}>
+              <h3 style={{ font: "var(--ac-h4)", color: "var(--ac-ink)", margin: 0 }}>
                 {c.name}
               </h3>
               <p style={{ font: "var(--ac-small)", color: "var(--ac-body)", margin: 0, flex: 1 }}>{c.blurb}</p>
               <span
                 style={{
-                  font: "700 12px/1 var(--ac-font)",
-                  letterSpacing: "2px",
+                  font: "600 12px/1 var(--ac-font)",
+                  letterSpacing: "0.3em",
                   textTransform: "uppercase",
                   color: "var(--ac-navy)",
                 }}
@@ -227,7 +227,9 @@ export function FeaturedTreatments() {
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <Eyebrow>Patient Favorites</Eyebrow>
-            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Most-requested treatments</h2>
+            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+              <TwoLine text="Most-requested treatments" />
+            </h2>
             <Rule />
           </div>
           <Btn variant="outline" href="/services">View All Treatments</Btn>
@@ -239,7 +241,7 @@ export function FeaturedTreatments() {
                 <PhotoSlot publicId={s.img} alt={s.name} height={220} />
               </Link>
               <div style={{ padding: 30, display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
-                <h3 style={{ font: "300 24px/1.2 var(--ac-font)", color: "var(--ac-ink)", margin: 0 }}>{s.name}</h3>
+                <h3 style={{ font: "var(--ac-h4)", color: "var(--ac-ink)", margin: 0 }}>{s.name}</h3>
                 <p style={{ font: "var(--ac-small)", color: "var(--ac-body)", margin: 0, flex: 1 }}>{s.tagline}</p>
                 <div style={{ display: "flex", gap: 10, marginTop: 6, alignItems: "center" }}>
                   <BookButton variant="primary" style={{ padding: "11px 22px", fontSize: 12 }}>Book</BookButton>
@@ -257,7 +259,7 @@ export function FeaturedTreatments() {
 /** Ankeny location block: address, phone, hours (TODOs until set) + map. */
 export function LocationSection({ heading = "Visit us in Ankeny" }: { heading?: string }) {
   return (
-    <section style={{ background: "var(--ac-ink)", color: "#fff" }}>
+    <section className="ac-on-dark" style={{ background: "var(--ac-ink)", color: "var(--ac-porcelain)" }}>
       <div
         className="ac-split"
         style={{
@@ -271,14 +273,16 @@ export function LocationSection({ heading = "Visit us in Ankeny" }: { heading?: 
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <Eyebrow color="var(--ac-blush)">Our Location</Eyebrow>
-          <h2 style={{ font: "var(--ac-h2)", color: "#fff", margin: 0 }}>{heading}</h2>
+          <Eyebrow color="var(--ac-rose-taupe)">Our Location</Eyebrow>
+          <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-porcelain)", margin: 0 }}>
+            <TwoLine text={heading} />
+          </h2>
           <Rule />
           <a
             href={NAP.mapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ font: "var(--ac-body-f)", color: "rgba(255,255,255,.85)", textDecoration: "none" }}
+            style={{ font: "var(--ac-body-f)", color: "rgba(250,246,245,.85)", textDecoration: "none" }}
           >
             {NAP.street}
             <br />
@@ -287,7 +291,7 @@ export function LocationSection({ heading = "Visit us in Ankeny" }: { heading?: 
           <a href={telHref()} style={{ font: "var(--ac-body-f)", color: "var(--ac-blush)", textDecoration: "none" }}>
             {NAP.phone}
           </a>
-          <div style={{ font: "var(--ac-small)", color: "rgba(255,255,255,.65)", lineHeight: 1.8 }}>
+          <div style={{ font: "var(--ac-small)", color: "rgba(250,246,245,.65)", lineHeight: 1.8 }}>
             {NAP.hours.map((h) => (
               <div key={h}>{h}</div>
             ))}
@@ -328,20 +332,22 @@ export function BookCTA({
           position: "absolute",
           inset: 0,
           background:
-            "linear-gradient(90deg, rgba(186,154,135,.96) 0%, rgba(186,154,135,.8) 45%, rgba(186,154,135,0) 82%)",
+            "linear-gradient(180deg, rgba(51,52,47,0.45) 0%, rgba(51,52,47,0.62) 55%, rgba(41,37,34,0.90) 100%)",
         }}
       />
       <div style={{ position: "relative", maxWidth: 1400, margin: "0 auto", padding: "0 var(--ac-gutter)", width: "100%" }}>
-        <div style={{ maxWidth: 560, display: "flex", flexDirection: "column", gap: 22, color: "#fff" }}>
-          <Eyebrow color="#fff">{NAP.locationName}</Eyebrow>
-          <h2 style={{ font: "var(--ac-h2)", color: "#fff", margin: 0 }}>{heading}</h2>
-          <p style={{ font: "var(--ac-body-f)", color: "rgba(255,255,255,.95)", margin: 0 }}>
+        <div className="ac-on-dark" style={{ maxWidth: 560, display: "flex", flexDirection: "column", gap: 22, color: "var(--ac-porcelain)" }}>
+          <Eyebrow color="var(--ac-rose-taupe)">{NAP.locationName}</Eyebrow>
+          <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-porcelain)", margin: 0 }}>
+            <TwoLine text={heading} />
+          </h2>
+          <p style={{ font: "var(--ac-body-f)", color: "rgba(250,246,245,.95)", margin: 0 }}>
             {sub ||
               "Book your visit at Aesthetic Collective Ankeny."}
           </p>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-            <BookButton variant="secondary">Book Your Visit</BookButton>
-            <a href={telHref()} className="ac-btn ac-btn--outline-light" style={{ borderColor: "#fff", color: "#fff" }}>
+            <BookButton variant="primary">Book Your Visit</BookButton>
+            <a href={telHref()} className="ac-btn ac-btn--outline-light" style={{ borderColor: "var(--ac-porcelain)", color: "var(--ac-porcelain)" }}>
               Call {NAP.phone}
             </a>
           </div>
@@ -387,32 +393,34 @@ export function PageHero({
         style={{
           position: "absolute",
           inset: 0,
-          background: "linear-gradient(rgba(51,52,47,.35), rgba(51,52,47,.72))",
+          background: "linear-gradient(180deg, rgba(51,52,47,0.28) 0%, rgba(51,52,47,0.55) 55%, rgba(41,37,34,0.88) 100%)",
         }}
       />
       <div
-        className="reveal"
+        className="reveal ac-on-dark"
         style={{
           position: "relative",
           maxWidth: 1400,
           margin: "0 auto",
           width: "100%",
           padding: "0 var(--ac-gutter) 56px",
-          color: "#fff",
+          color: "var(--ac-porcelain)",
         }}
       >
         {trail && <div style={{ marginBottom: 20 }}><Breadcrumbs trail={trail} light /></div>}
-        <Eyebrow color="var(--ac-blush)">{eyebrow}</Eyebrow>
-        <h1 style={{ font: "var(--ac-h1)", color: "#fff", margin: "16px 0 0", maxWidth: 820 }}>{title}</h1>
+        <Eyebrow color="var(--ac-rose-taupe)">{eyebrow}</Eyebrow>
+        <h1 style={{ font: "var(--ac-h1)", color: "var(--ac-porcelain)", margin: "16px 0 0", maxWidth: 820 }}>
+          <TwoLine text={title} />
+        </h1>
         {sub && (
-          <p style={{ font: "var(--ac-lead)", color: "rgba(255,255,255,.9)", margin: "18px 0 0", maxWidth: 640 }}>
+          <p style={{ font: "var(--ac-lead)", color: "rgba(250,246,245,.9)", margin: "18px 0 0", maxWidth: 640 }}>
             {sub}
           </p>
         )}
         {showBookCta && (
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
             <BookButton variant="primary">Book a Consultation</BookButton>
-            <a href={telHref()} className="ac-btn ac-btn--outline-light" style={{ borderColor: "#fff", color: "#fff" }}>
+            <a href={telHref()} className="ac-btn ac-btn--outline-light" style={{ borderColor: "var(--ac-porcelain)", color: "var(--ac-porcelain)" }}>
               Call {NAP.phone}
             </a>
           </div>

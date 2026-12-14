@@ -8,7 +8,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
-import { Btn, Eyebrow, Rule } from "./ui";
+import { Btn, Eyebrow, Rule, TwoLine } from "./ui";
 import { MapEmbed } from "./MapEmbed";
 import { OpeningListForm } from "./OpeningListForm";
 import { FacePortrait } from "./CldImage";
@@ -84,7 +84,7 @@ export function ComingSoon() {
 
   return (
     <main>
-      <section style={{ background: "var(--ac-ink)", color: "#fff" }}>
+      <section className="ac-on-dark" style={{ background: "var(--ac-ink)", color: "var(--ac-porcelain)" }}>
         <div
           style={{
             maxWidth: 900,
@@ -106,10 +106,12 @@ export function ComingSoon() {
             priority
             unoptimized
           />
-          <Eyebrow color="var(--ac-blush)">Opening {OPENING}</Eyebrow>
-          <h1 style={{ font: "var(--ac-h1)", color: "#fff", margin: 0 }}>Coming Soon to Ankeny</h1>
+          <Eyebrow color="var(--ac-rose-taupe)">Opening {OPENING}</Eyebrow>
+          <h1 style={{ font: "var(--ac-h1)", color: "var(--ac-porcelain)", margin: 0 }}>
+            <TwoLine text="Coming Soon to Ankeny" />
+          </h1>
           <Rule style={{ margin: "0 auto" }} />
-          <p style={{ font: "var(--ac-lead)", color: "rgba(255,255,255,.85)", margin: 0, maxWidth: 640 }}>
+          <p style={{ font: "var(--ac-lead)", color: "rgba(250,246,245,.85)", margin: 0, maxWidth: 640 }}>
             Aesthetic Collective is opening its third location in Ankeny, Iowa — {OPENING}. Join the opening list,
             or book at West Des Moines until then.
           </p>
@@ -148,7 +150,9 @@ export function ComingSoon() {
           <div className="ac-split" style={{ ...sectionPad, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               <Eyebrow>Opening list</Eyebrow>
-              <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Hear about the Ankeny opening</h2>
+              <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+                <TwoLine text="Hear about the Ankeny opening" />
+              </h2>
               <Rule />
               <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
                 Leave your name and email to join the Ankeny opening list. Phone is optional. Choose the services you
@@ -160,7 +164,9 @@ export function ComingSoon() {
         ) : (
           <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 18, maxWidth: 760 }}>
             <Eyebrow>Opening list</Eyebrow>
-            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Hear about the Ankeny opening</h2>
+            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+              <TwoLine text="Hear about the Ankeny opening" />
+            </h2>
             <Rule />
             <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
               Our Ankeny opening list is almost ready. In the meantime, you can book at West Des Moines,{" "}
@@ -177,11 +183,13 @@ export function ComingSoon() {
         )}
       </section>
 
-      <section id="services" className="ac-prelaunch-section" style={{ background: "#fff" }}>
+      <section id="services" className="ac-prelaunch-section" style={{ background: "var(--ac-porcelain)" }}>
         <div style={sectionPad}>
           <div style={{ display: "flex", flexDirection: "column", gap: 18, marginBottom: 36 }}>
             <Eyebrow>Services</Eyebrow>
-            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>What Ankeny plans to offer</h2>
+            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+              <TwoLine text="What Ankeny plans to offer" />
+            </h2>
             <Rule />
             <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0, maxWidth: 640 }}>
               Each service has its own page.
@@ -195,7 +203,9 @@ export function ComingSoon() {
         <div style={sectionPad}>
           <div style={{ display: "flex", flexDirection: "column", gap: 18, marginBottom: 36, maxWidth: 720 }}>
             <Eyebrow>Team</Eyebrow>
-            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Meet the team</h2>
+            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+              <TwoLine text="Meet the team" />
+            </h2>
             <Rule />
             <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
               Allie, Diana, Jaclyn, and Mia are joining from Aesthetic Collective West Des Moines.
@@ -212,7 +222,7 @@ export function ComingSoon() {
                   />
                 ) : null}
                 <div style={{ padding: "20px 22px 24px", display: "flex", flexDirection: "column", gap: 8 }}>
-                  <h3 style={{ font: "300 24px/1.2 var(--ac-font)", color: "var(--ac-ink)", margin: 0 }}>
+                  <h3 style={{ font: "var(--ac-h4)", color: "var(--ac-ink)", margin: 0 }}>
                     {person.firstName}
                     {person.credentials ? (
                       <span style={{ font: "600 13px/1 var(--ac-font)", color: "var(--ac-tan-text)", letterSpacing: ".5px" }}>
@@ -224,8 +234,8 @@ export function ComingSoon() {
                   {person.role ? (
                     <p
                       style={{
-                        font: "700 11px/1.4 var(--ac-font)",
-                        letterSpacing: "1.5px",
+                        font: "600 11px/1.4 var(--ac-font)",
+                        letterSpacing: "0.3em",
                         textTransform: "uppercase",
                         color: "var(--ac-muted)",
                         margin: 0,
@@ -244,11 +254,13 @@ export function ComingSoon() {
         </div>
       </section>
 
-      <section id="faq" className="ac-prelaunch-section" style={{ background: "#fff" }}>
+      <section id="faq" className="ac-prelaunch-section" style={{ background: "var(--ac-porcelain)" }}>
         <div style={{ ...sectionPad, maxWidth: 860 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 18, marginBottom: 12 }}>
             <Eyebrow>FAQ</Eyebrow>
-            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>Questions</h2>
+            <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+              <TwoLine text="Questions" />
+            </h2>
             <Rule />
           </div>
           <div>
@@ -280,14 +292,14 @@ export function ComingSoon() {
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <Eyebrow>In the meantime</Eyebrow>
             <h2 style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
-              Book at our West Des Moines location
+              <TwoLine text="Book at our West Des Moines location" />
             </h2>
             <Rule />
             <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
               Until Ankeny opens, you can book with Aesthetic Collective in West Des Moines.
             </p>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 6 }}>
-              <Btn variant="primary" href={WDM.bookUrl} external>
+              <Btn variant="secondary" href={WDM.bookUrl} external>
                 Book in West Des Moines
               </Btn>
               <a href={`tel:${WDM.phoneRaw}`} className="ac-btn ac-btn--outline">
@@ -311,6 +323,7 @@ export function ComingSoon() {
       </section>
 
       <footer
+        className="ac-on-dark"
         style={{
           background: "var(--ac-ink)",
           color: "var(--ac-on-ink)",

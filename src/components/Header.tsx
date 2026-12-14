@@ -30,9 +30,10 @@ const NAV_LINKS: { label: string; href: string; menu?: "services" | "locations" 
 function UtilityBar() {
   return (
     <div
+      className="ac-on-dark"
       style={{
         background: "var(--ac-navy-deep)",
-        color: "rgba(255,255,255,.8)",
+        color: "rgba(250,246,245,.8)",
         fontSize: 13,
         fontFamily: "var(--ac-font)",
       }}
@@ -67,7 +68,7 @@ function UtilityBar() {
           </a>
           <span className="ac-utility-dot" style={{ opacity: 0.5 }}>·</span>
           <span className="ac-utility-location" style={{ display: "flex", gap: 7, alignItems: "center", whiteSpace: "nowrap" }}>
-            <MapPin size={14} color="rgba(255,255,255,.6)" strokeWidth={1.8} />
+            <MapPin size={14} color="rgba(250,246,245,.6)" strokeWidth={1.8} />
             Ankeny, IA
           </span>
         </div>
@@ -78,9 +79,9 @@ function UtilityBar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
-            style={{ color: "rgba(255,255,255,.7)", display: "inline-flex" }}
+            style={{ color: "rgba(250,246,245,.7)", display: "inline-flex" }}
           >
-            <AtSign size={15} color="rgba(255,255,255,.7)" strokeWidth={1.8} />
+            <AtSign size={15} color="rgba(250,246,245,.7)" strokeWidth={1.8} />
           </a>
           )}
         </div>
@@ -92,13 +93,14 @@ function UtilityBar() {
 function MegaMenu({ onClose }: { onClose: () => void }) {
   return (
     <div
+      className="ac-on-light"
       onMouseLeave={onClose}
       style={{
         position: "absolute",
         left: 0,
         right: 0,
         top: "100%",
-        background: "#fff",
+        background: "var(--ac-porcelain)",
         borderTop: "2px solid var(--ac-gold)",
         boxShadow: "var(--ac-shadow-float)",
         zIndex: 60,
@@ -120,8 +122,8 @@ function MegaMenu({ onClose }: { onClose: () => void }) {
               href={`/services/${c.slug}`}
               onClick={onClose}
               style={{
-                font: "600 13px/1 var(--ac-font)",
-                letterSpacing: "2px",
+                font: "600 12px/1 var(--ac-font)",
+                letterSpacing: "0.3em",
                 textTransform: "uppercase",
                 color: "var(--ac-gold)",
                 marginBottom: 16,
@@ -204,11 +206,12 @@ export function Header() {
         style={{
           position: "relative",
           background: "var(--ac-ink)",
-          borderBottom: "1px solid rgba(255,255,255,0.10)",
+          borderBottom: "1px solid rgba(250,246,245,0.10)",
         }}
         onMouseLeave={() => setMenu(null)}
       >
         <div
+          className="ac-on-dark"
           style={{
             maxWidth: 1600,
             margin: "0 auto",
@@ -228,20 +231,20 @@ export function Header() {
             <Image
               src="/brand/logo-ac-blush.svg"
               alt="Aesthetic Collective"
-              width={44}
-              height={38}
-              style={{ height: 44, width: "auto" }}
+              width={56}
+              height={48}
+              style={{ height: 48, width: "auto" }}
               loading="eager"
               unoptimized
             />
             <span
               style={{
                 fontFamily: "var(--ac-font)",
-                fontWeight: 300,
-                fontSize: 19,
-                letterSpacing: "3px",
+                fontWeight: 500,
+                fontSize: 15,
+                letterSpacing: "0.3em",
                 textTransform: "uppercase",
-                color: "var(--ac-cream-2)",
+                color: "var(--ac-porcelain)",
                 lineHeight: 1.05,
               }}
             >
@@ -274,7 +277,7 @@ export function Header() {
                       fontSize: 14,
                       letterSpacing: "1.5px",
                       textTransform: "uppercase",
-                      color: "rgba(255,255,255,0.85)",
+                      color: "rgba(250,246,245,0.85)",
                       textDecoration: "none",
                       whiteSpace: "nowrap",
                       display: "inline-flex",
@@ -338,7 +341,7 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
   const [open, setOpen] = useState<string | null>("services");
   const sectionTitle = {
     font: "600 12px/1 var(--ac-font)",
-    letterSpacing: "2px",
+    letterSpacing: "0.3em",
     textTransform: "uppercase" as const,
     color: "var(--ac-gold)",
     padding: "8px 0",
@@ -352,7 +355,7 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
   };
   return (
     <div
-      className="ac-mobile-drawer"
+      className="ac-mobile-drawer ac-on-dark"
       style={{
         position: "fixed",
         inset: "124px 0 0 0",
@@ -380,7 +383,7 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
               <div key={c.slug} style={{ marginBottom: 10 }}>
                 <Link href={`/services/${c.slug}`} onClick={onClose} style={sectionTitle as React.CSSProperties}>{c.name}</Link>
                 {servicesInCat(c.slug).map((s) => (
-                  <Link key={s.slug} href={`/services/${c.slug}/${s.slug}`} onClick={onClose} style={{ ...linkStyle, padding: "7px 0", fontSize: 15, color: "rgba(255,255,255,.8)" }}>
+                  <Link key={s.slug} href={`/services/${c.slug}/${s.slug}`} onClick={onClose} style={{ ...linkStyle, padding: "7px 0", fontSize: 15, color: "rgba(250,246,245,.8)" }}>
                     {s.name}
                   </Link>
                 ))}

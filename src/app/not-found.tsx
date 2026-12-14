@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { Btn, Eyebrow, Rule } from "@/components/ui";
+import { Btn, Eyebrow, Rule, TwoLine } from "@/components/ui";
 import { GUIDE_NAV_LABEL, NEUROMODULATOR_GUIDE_PATH } from "@/lib/neuromodulator-guide";
 import { PRELAUNCH_SERVICES, STANDALONE_PRELAUNCH_PAGES } from "@/lib/prelaunch";
 import { NAP } from "@/lib/site";
@@ -48,7 +48,7 @@ function ComingSoonNotFound() {
 
   return (
     <main style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      <section style={{ background: "var(--ac-ink)", color: "#fff" }}>
+      <section className="ac-on-dark" style={{ background: "var(--ac-ink)", color: "var(--ac-porcelain)" }}>
         <div
           style={{
             maxWidth: 720,
@@ -70,10 +70,12 @@ function ComingSoonNotFound() {
             priority
             unoptimized
           />
-          <Eyebrow color="var(--ac-blush)">404</Eyebrow>
-          <h1 style={{ font: "var(--ac-h1)", color: "#fff", margin: 0 }}>Page not found</h1>
+          <Eyebrow color="var(--ac-rose-taupe)">404</Eyebrow>
+          <h1 style={{ font: "var(--ac-h1)", color: "var(--ac-porcelain)", margin: 0 }}>
+            <TwoLine text="Page not found" />
+          </h1>
           <Rule style={{ margin: "0 auto" }} />
-          <p style={{ font: "var(--ac-lead)", color: "rgba(255,255,255,.85)", margin: 0, maxWidth: 560 }}>
+          <p style={{ font: "var(--ac-lead)", color: "rgba(250,246,245,.85)", margin: 0, maxWidth: 560 }}>
             This page isn&apos;t part of the Ankeny site. Aesthetic Collective is opening here in {OPENING}.
           </p>
           <p style={{ font: "var(--ac-body-f)", color: "var(--ac-cream-2)", margin: 0 }}>{ADDRESS}</p>
@@ -131,6 +133,7 @@ function ComingSoonNotFound() {
       </section>
 
       <footer
+        className="ac-on-dark"
         style={{
           background: "var(--ac-ink)",
           color: "var(--ac-on-ink)",
@@ -161,7 +164,9 @@ function OpenNotFound() {
       }}
     >
       <Eyebrow>404</Eyebrow>
-      <h1 style={{ font: "var(--ac-h1)", color: "var(--ac-ink)", margin: 0 }}>Page not found</h1>
+      <h1 style={{ font: "var(--ac-h1)", color: "var(--ac-ink)", margin: 0 }}>
+        <TwoLine text="Page not found" />
+      </h1>
       <p style={{ font: "var(--ac-lead)", color: "var(--ac-body)", margin: 0, maxWidth: 520 }}>
         The page you&apos;re looking for has moved or no longer exists. Let&apos;s get you back to caring for
         your skin.
