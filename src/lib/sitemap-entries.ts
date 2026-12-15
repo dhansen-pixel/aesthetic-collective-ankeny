@@ -2,6 +2,7 @@
 // new public page is dated from git instead of being stamped with build time.
 
 import {
+  BOTOX_DURATION_GUIDE_PATH,
   NEUROMODULATOR_GUIDE_PATH,
   PRELAUNCH_SERVICES,
   STANDALONE_PRELAUNCH_PAGES,
@@ -15,14 +16,16 @@ export type SitemapEntry = {
 };
 
 // Coming Soon: home, /about, the pre-opening service pages, medical weight
-// loss, and the neuromodulator guide. Open: the full site, including /about
-// and the guide. /llms.txt is a text file, not a page, so it is not listed.
+// loss, and the guides. Open: the full site, including /about and the
+// guides. /llms.txt is a text file, not a page, so it is not listed.
 export function sitemapEntries(isOpen: boolean): SitemapEntry[] {
-  const guide: SitemapEntry = {
-    path: NEUROMODULATOR_GUIDE_PATH,
-    changefreq: "monthly",
-    priority: 0.6,
-  };
+  const guides: SitemapEntry[] = [NEUROMODULATOR_GUIDE_PATH, BOTOX_DURATION_GUIDE_PATH].map(
+    (path) => ({
+      path,
+      changefreq: "monthly",
+      priority: 0.6,
+    })
+  );
   if (!isOpen) {
     return [
       { path: "/", changefreq: "weekly", priority: 1.0 },
@@ -42,7 +45,7 @@ export function sitemapEntries(isOpen: boolean): SitemapEntry[] {
           priority: 0.7,
         })
       ),
-      guide,
+      ...guides,
     ];
   }
 
@@ -70,5 +73,5 @@ export function sitemapEntries(isOpen: boolean): SitemapEntry[] {
       priority: 0.5,
     })),
   ];
-  return [...core, ...categories, ...services, ...team, guide];
+  return [...core, ...categories, ...services, ...team, ...guides];
 }

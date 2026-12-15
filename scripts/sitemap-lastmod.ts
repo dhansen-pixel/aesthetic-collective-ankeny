@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import { sitemapEntries } from "../src/lib/sitemap-entries";
 import { IS_OPEN } from "../src/lib/site-config";
 import {
+  BOTOX_DURATION_GUIDE_PATH,
   NEUROMODULATOR_GUIDE_PATH,
   PRELAUNCH_SERVICES,
   STANDALONE_PRELAUNCH_PAGES,
@@ -188,11 +189,12 @@ function dateFor(path: string): string | null {
     return latest([fileDate("src/app/about/page.tsx"), fileDate("src/lib/about-page.ts")]);
   }
 
-  if (path === NEUROMODULATOR_GUIDE_PATH) {
-    return latest([
-      fileDate(`src/app${path}/page.tsx`),
-      fileDate("src/lib/neuromodulator-guide.ts"),
-    ]);
+  const guideCopy: Record<string, string> = {
+    [NEUROMODULATOR_GUIDE_PATH]: "src/lib/neuromodulator-guide.ts",
+    [BOTOX_DURATION_GUIDE_PATH]: "src/lib/botox-duration-guide.ts",
+  };
+  if (guideCopy[path]) {
+    return latest([fileDate(`src/app${path}/page.tsx`), fileDate(guideCopy[path])]);
   }
 
   const page = pageModule(path);

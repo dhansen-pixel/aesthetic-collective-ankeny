@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Btn, Eyebrow, Rule, TwoLine } from "@/components/ui";
+import { GUIDE_NAV_LABEL as DURATION_GUIDE_NAV_LABEL } from "@/lib/botox-duration-guide";
 import { GUIDE_NAV_LABEL, NEUROMODULATOR_GUIDE_PATH } from "@/lib/neuromodulator-guide";
-import { PRELAUNCH_SERVICES, STANDALONE_PRELAUNCH_PAGES } from "@/lib/prelaunch";
+import { BOTOX_DURATION_GUIDE_PATH, PRELAUNCH_SERVICES, STANDALONE_PRELAUNCH_PAGES } from "@/lib/prelaunch";
 import { NAP } from "@/lib/site";
 import { IS_OPEN, OPENING, WDM } from "@/lib/site-config";
 
@@ -43,6 +44,7 @@ function ComingSoonNotFound() {
       label: page.name,
     })),
     { href: NEUROMODULATOR_GUIDE_PATH, label: GUIDE_NAV_LABEL },
+    { href: BOTOX_DURATION_GUIDE_PATH, label: DURATION_GUIDE_NAV_LABEL },
     { href: "/#opening-list", label: "Opening list" },
   ];
 
