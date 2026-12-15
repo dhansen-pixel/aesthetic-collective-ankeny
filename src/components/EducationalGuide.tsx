@@ -48,7 +48,7 @@ export type EducationalGuideProps = {
   comingNote: string;
   intro: readonly string[];
   sections: readonly EducationalGuideSection[];
-  faqs: readonly FAQ[];
+  faqs: FAQ[];
   bookLabel: string;
   injectablesLabel: string;
   linkUrls: readonly string[];
