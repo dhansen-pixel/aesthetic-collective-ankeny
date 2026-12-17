@@ -10,6 +10,7 @@ import { OpeningListForm } from "./OpeningListForm";
 import { JsonLd } from "./snippets";
 import { Btn, Eyebrow, Rule, TwoLine } from "./ui";
 import { openingListWebhookUrl } from "@/lib/opening-list";
+import { INJECTABLES_DURATION_LINK } from "@/lib/botox-duration-guide";
 import { INJECTABLES_GUIDE_LINK } from "@/lib/neuromodulator-guide";
 import {
   WDM_SERVICE_LINK_LEAD,
@@ -18,7 +19,7 @@ import {
   type PrelaunchPage,
   type StandaloneIndexCard,
 } from "@/lib/prelaunch-pages";
-import { NEUROMODULATOR_GUIDE_PATH, PRELAUNCH_SERVICES } from "@/lib/prelaunch";
+import { BOTOX_DURATION_GUIDE_PATH, NEUROMODULATOR_GUIDE_PATH, PRELAUNCH_SERVICES } from "@/lib/prelaunch";
 import { breadcrumbSchema, faqSchema, jsonLd, prelaunchServiceNode } from "@/lib/schema";
 import { NAP } from "@/lib/site";
 import { OPENING, WDM } from "@/lib/site-config";
@@ -450,11 +451,14 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
             ) : null}
 
             {page.slug === "injectables" ? (
-              <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0, maxWidth: 720 }}>
+              <nav aria-label="Guides" style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 720 }}>
                 <Link href={NEUROMODULATOR_GUIDE_PATH} style={contentLink}>
                   {INJECTABLES_GUIDE_LINK}
                 </Link>
-              </p>
+                <Link href={BOTOX_DURATION_GUIDE_PATH} style={contentLink}>
+                  {INJECTABLES_DURATION_LINK}
+                </Link>
+              </nav>
             ) : null}
 
             {page.related.length > 0 ? (

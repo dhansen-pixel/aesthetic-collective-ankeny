@@ -4,7 +4,7 @@
 // No prices, no Ankeny phone, no hours, no exact opening date.
 
 import "server-only";
-import { NEUROMODULATOR_GUIDE_PATH } from "./prelaunch";
+import { BOTOX_DURATION_GUIDE_PATH, NEUROMODULATOR_GUIDE_PATH } from "./prelaunch";
 import { PRELAUNCH_SERVICES_INDEX, prelaunchPages } from "./prelaunch-pages";
 import type { FAQ } from "./site";
 import { SITE_URL } from "./site";
@@ -30,6 +30,9 @@ export const GUIDE_BOOK_LABEL = "Book in West Des Moines";
 export const GUIDE_INJECTABLES_LABEL = "Injectables in Ankeny";
 
 export const INJECTABLES_URL = `${SITE_URL}/services/injectables`;
+export const DURATION_GUIDE_URL = `${SITE_URL}${BOTOX_DURATION_GUIDE_PATH}`;
+
+export const GUIDE_LINK_URLS = [INJECTABLES_URL, DURATION_GUIDE_URL, WDM.bookUrl] as const;
 
 export const GUIDE_INTRO: readonly string[] = [
   GUIDE_META_DESCRIPTION,
@@ -121,6 +124,13 @@ export const GUIDE_SECTIONS: readonly GuideSection[] = [
       `Yes. Until Ankeny opens, book at the West Des Moines studio: ${WDM.bookUrl}`,
     ],
   },
+  {
+    id: "how-long",
+    question: "Where can I read how long treatment typically lasts?",
+    paragraphs: [
+      `A separate guide covers how long Botox, Xeomin, and Jeuveau typically last, what can affect that, and when many people rebook: ${DURATION_GUIDE_URL}. A provider will tailor the plan at a consultation.`,
+    ],
+  },
 ];
 
 export function guideFaqs(): FAQ[] {
@@ -158,6 +168,8 @@ const BANNED: readonly RegExp[] = [
   /before and after/i,
   /\b6 months\b/i,
   /\bnine months\b/i,
+  /\bplano\b/i,
+  /\btexas\b/i,
 ];
 
 function assertGuideCopy() {
@@ -199,6 +211,18 @@ function assertGuideCopy() {
     ...GUIDE_INTRO,
     ...GUIDE_SECTIONS.flatMap((section) => [section.question, ...section.paragraphs]),
   ].join("\n");
+
+  if (!blob.includes(DURATION_GUIDE_URL)) {
+    throw new Error("Comparison guide must link to the duration guide");
+  }
+
+  const urls = blob.match(/https:\/\/[^\s)]+/g) ?? [];
+  for (const found of urls) {
+    const url = found.replace(/[.,]+$/, "");
+    if (!(GUIDE_LINK_URLS as readonly string[]).includes(url)) {
+      throw new Error(`Guide copy URL is not linked: ${url}`);
+    }
+  }
 
   if (blob.includes(WDM.phone) || blob.includes(WDM.phoneRaw) || blob.includes("515")) {
     throw new Error("Guide copy must not include a phone number");
