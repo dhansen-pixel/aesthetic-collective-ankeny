@@ -2,7 +2,7 @@
 //
 // Brand mark, opening window, address, opening-list signup, service preview,
 // team, FAQ, and a link to book at West Des Moines. No Ankeny phone, hours,
-// prices, or exact opening date.
+// or exact opening date. The only price in the FAQ is virtual medical weight loss.
 
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
@@ -14,6 +14,10 @@ import { OpeningListForm } from "./OpeningListForm";
 import { FacePortrait } from "./CldImage";
 import { PrelaunchServiceCards } from "./PrelaunchServicePage";
 import {
+  PRELAUNCH_COMPARISON_GUIDE_URL,
+  PRELAUNCH_DURATION_GUIDE_URL,
+  PRELAUNCH_INJECTABLES_URL,
+  PRELAUNCH_LIP_FILLER_URL,
   PRELAUNCH_MWL_URL,
   PRELAUNCH_OPENING_LIST_URL,
   PRELAUNCH_TEAM,
@@ -46,7 +50,11 @@ const FAQ_LINKS: readonly { text: string; href: string; external?: boolean }[] =
   { text: WDM.bookUrl, href: WDM.bookUrl, external: true },
   { text: WDM.url, href: WDM.url, external: true },
   { text: WDM.phone, href: `tel:${WDM.phoneRaw}` },
+  { text: PRELAUNCH_DURATION_GUIDE_URL, href: "/guides/how-long-does-botox-last" },
+  { text: PRELAUNCH_COMPARISON_GUIDE_URL, href: "/guides/botox-vs-xeomin-vs-jeuveau-vs-daxxify" },
   { text: PRELAUNCH_MWL_URL, href: "/services/medical-weight-loss" },
+  { text: PRELAUNCH_LIP_FILLER_URL, href: "/services/lip-filler" },
+  { text: PRELAUNCH_INJECTABLES_URL, href: "/services/injectables" },
   { text: PRELAUNCH_OPENING_LIST_URL, href: "#opening-list" },
   { text: "opening list", href: "#opening-list" },
 ].sort((a, b) => b.text.length - a.text.length);

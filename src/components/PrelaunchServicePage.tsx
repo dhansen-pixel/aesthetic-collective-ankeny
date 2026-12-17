@@ -19,9 +19,16 @@ import {
   type PrelaunchPage,
   type StandaloneIndexCard,
 } from "@/lib/prelaunch-pages";
-import { BOTOX_DURATION_GUIDE_PATH, NEUROMODULATOR_GUIDE_PATH, PRELAUNCH_SERVICES } from "@/lib/prelaunch";
+import {
+  BOTOX_DURATION_GUIDE_PATH,
+  NEUROMODULATOR_GUIDE_PATH,
+  PRELAUNCH_DURATION_GUIDE_URL,
+  PRELAUNCH_LIP_FILLER_URL,
+  PRELAUNCH_MWL_URL,
+  PRELAUNCH_SERVICES,
+} from "@/lib/prelaunch";
 import { breadcrumbSchema, faqSchema, jsonLd, prelaunchServiceNode } from "@/lib/schema";
-import { NAP } from "@/lib/site";
+import { NAP, SITE_URL } from "@/lib/site";
 import { OPENING, WDM } from "@/lib/site-config";
 
 const sectionPad: CSSProperties = {
@@ -49,25 +56,42 @@ function Paras({ items }: { items: readonly string[] }) {
   );
 }
 
+const FAQ_LINKS: readonly { text: string; href: string; external?: boolean }[] = [
+  { text: WDM.bookUrl, href: WDM.bookUrl, external: true },
+  { text: WDM.url, href: WDM.url, external: true },
+  { text: WDM.phone, href: `tel:${WDM.phoneRaw}` },
+  { text: PRELAUNCH_DURATION_GUIDE_URL, href: BOTOX_DURATION_GUIDE_PATH },
+  { text: `${SITE_URL}${NEUROMODULATOR_GUIDE_PATH}`, href: NEUROMODULATOR_GUIDE_PATH },
+  { text: PRELAUNCH_MWL_URL, href: "/services/medical-weight-loss" },
+  { text: PRELAUNCH_LIP_FILLER_URL, href: "/services/lip-filler" },
+].sort((a, b) => b.text.length - a.text.length);
+
 function FaqAnswer({ text }: { text: string }) {
-  if (!text.includes(WDM.bookUrl) || !text.includes(WDM.phone)) {
-    return <p style={{ margin: 0 }}>{text}</p>;
+  const nodes: ReactNode[] = [];
+  let i = 0;
+  let key = 0;
+  while (i < text.length) {
+    const link = FAQ_LINKS.find((item) => text.startsWith(item.text, i));
+    if (link) {
+      nodes.push(
+        <a
+          key={key++}
+          href={link.href}
+          style={{ color: "var(--ac-navy)" }}
+          {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {link.text}
+        </a>
+      );
+      i += link.text.length;
+      continue;
+    }
+    let j = i + 1;
+    while (j < text.length && !FAQ_LINKS.some((item) => text.startsWith(item.text, j))) j++;
+    nodes.push(text.slice(i, j));
+    i = j;
   }
-  const [beforeUrl, afterUrl] = text.split(WDM.bookUrl);
-  const [between, afterPhone] = afterUrl.split(WDM.phone);
-  return (
-    <p style={{ margin: 0 }}>
-      {beforeUrl}
-      <a href={WDM.bookUrl} style={{ color: "var(--ac-navy)" }}>
-        {WDM.bookUrl}
-      </a>
-      {between}
-      <a href={`tel:${WDM.phoneRaw}`} style={{ color: "var(--ac-navy)" }}>
-        {WDM.phone}
-      </a>
-      {afterPhone}
-    </p>
-  );
+  return <p style={{ margin: 0 }}>{nodes}</p>;
 }
 
 const navLink: CSSProperties = {
