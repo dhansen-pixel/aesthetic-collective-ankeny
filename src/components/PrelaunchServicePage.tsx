@@ -24,6 +24,7 @@ import {
   BOTOX_DURATION_GUIDE_PATH,
   NEUROMODULATOR_GUIDE_PATH,
   PRELAUNCH_DURATION_GUIDE_URL,
+  PRELAUNCH_INJECTABLES_URL,
   PRELAUNCH_LIP_FILLER_URL,
   PRELAUNCH_MWL_URL,
   PRELAUNCH_OPENING_LIST_URL,
@@ -68,6 +69,8 @@ const FAQ_LINKS: readonly { text: string; href: string; external?: boolean }[] =
   { text: PRELAUNCH_LIP_FILLER_URL, href: "/services/lip-filler" },
   { text: PRELAUNCH_OPENING_LIST_URL, href: "#opening-list" },
   { text: "opening list", href: "#opening-list" },
+  { text: PRELAUNCH_INJECTABLES_URL, href: "/services/injectables" },
+  { text: `${SITE_URL}/services/fillers`, href: "/services/fillers" },
 ].sort((a, b) => b.text.length - a.text.length);
 
 function FaqAnswer({ text }: { text: string }) {
