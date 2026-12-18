@@ -127,9 +127,12 @@ function copyRanges(slug: string): Range[] {
   }
 
   if (slug === "medical-weight-loss") {
-    for (const marker of ["MEDICAL_WEIGHT_LOSS_PRICE =", "MEDICAL_WEIGHT_LOSS_COST_QUESTION ="]) {
-      const at = lines.findIndex((line) => line.includes(marker));
-      if (at !== -1) ranges.push({ file: COPY_FILE, start: at + 1, end: at + 1 });
+    for (const file of [COPY_FILE, "src/lib/prelaunch.ts"]) {
+      const source = readLines(file);
+      for (const marker of ["MEDICAL_WEIGHT_LOSS_PRICE =", "MEDICAL_WEIGHT_LOSS_COST_QUESTION ="]) {
+        const at = source.findIndex((line) => line.includes(marker));
+        if (at !== -1) ranges.push({ file, start: at + 1, end: at + 1 });
+      }
     }
   }
 
@@ -180,8 +183,8 @@ function dateFor(path: string): string | null {
 
   if (path === "/") {
     const files = ["src/app/page.tsx"];
-    // Coming-soon home body. The open home does not render this component.
-    if (!IS_OPEN) files.push("src/components/ComingSoon.tsx");
+    // Coming-soon home body and FAQ copy. The open home does not render them.
+    if (!IS_OPEN) files.push("src/components/ComingSoon.tsx", "src/lib/prelaunch.ts");
     return latest(files.map(fileDate));
   }
 

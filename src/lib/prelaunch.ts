@@ -3,8 +3,9 @@
 // STANDALONE_PRELAUNCH_PAGES are extra public pages that are not home cards
 // (see ./prelaunch-pages.ts).
 //
-// Service names are the Ankeny list for this phase: no laser category, no
-// Dysport, and no prices. Team credentials, titles, bios, and photo ids are
+// Service names are the Ankeny list for this phase: no laser category. Dysport
+// appears only in the sentence "we don't carry Dysport". The only price is
+// medical weight loss. Team credentials, titles, bios, and photo ids are
 // copied from the West Des Moines repo (michaelforreal/aesthetic-collective):
 //   - src/lib/site.ts — TEAM entries allie-arthur, diana-cavan, jaclyn-campioni
 //   - src/lib/cloudinary.ts — TEAM_PHOTO.allie, TEAM_PHOTO.diana, TEAM_PHOTO.jaclyn
@@ -19,6 +20,17 @@ import type { FAQ } from "./site";
 /** Absolute URLs cited in the home FAQ. The page links them in place. */
 export const PRELAUNCH_MWL_URL = `${SITE_URL}/services/medical-weight-loss`;
 export const PRELAUNCH_OPENING_LIST_URL = `${SITE_URL}/#opening-list`;
+export const PRELAUNCH_INJECTABLES_URL = `${SITE_URL}/services/injectables`;
+export const PRELAUNCH_LIP_FILLER_URL = `${SITE_URL}/services/lip-filler`;
+
+/** The only price the coming-soon site may publish, and only for medical weight loss. */
+export const MEDICAL_WEIGHT_LOSS_PRICE = "Starts at $399 every 4–6 weeks";
+
+/** Shared wording so the home FAQ and the injectables FAQ stay identical. */
+export const DYSPORT_SENTENCE = "we don't carry Dysport";
+export const COMPLIMENTARY_CONSULT_QUESTION = "What should I expect at a complimentary consultation?";
+export const COMPLIMENTARY_CONSULT_SENTENCE =
+  "The West Des Moines booking page calls that visit a complimentary consultation.";
 
 export const PRELAUNCH_META_DESCRIPTION =
   "Opening Spring 2027 at 1345 SW Park Square Dr, Suite 102, Ankeny. Join the list for injectables, fillers, facials, and wellness, or book West Des Moines.";
@@ -125,6 +137,9 @@ export const NEUROMODULATOR_GUIDE_PATH =
 
 export const BOTOX_DURATION_GUIDE_PATH = "/guides/how-long-does-botox-last";
 
+export const PRELAUNCH_DURATION_GUIDE_URL = `${SITE_URL}${BOTOX_DURATION_GUIDE_PATH}`;
+export const PRELAUNCH_COMPARISON_GUIDE_URL = `${SITE_URL}${NEUROMODULATOR_GUIDE_PATH}`;
+
 const PUBLIC_GUIDE_PATHS: readonly string[] = [NEUROMODULATOR_GUIDE_PATH, BOTOX_DURATION_GUIDE_PATH];
 
 /** Paths that stay public while SITE_STATUS is "coming-soon". */
@@ -176,11 +191,44 @@ export function prelaunchFaqs(): FAQ[] {
       q: "How do I hear about opening specials?",
       a: "Join the opening list on this page.",
     },
+    {
+      q: "Which neuromodulators are planned for Ankeny?",
+      a: `Botox, Xeomin, Daxxify, and Jeuveau. The Ankeny list is those four, and ${DYSPORT_SENTENCE}. The injectables page is ${PRELAUNCH_INJECTABLES_URL}.`,
+    },
+    {
+      q: "Is lip filler planned for Ankeny?",
+      a: `Yes. Lip filler is planned as its own treatment: ${PRELAUNCH_LIP_FILLER_URL}. A specific product has not been named. Lip filler is separate from Botox, Xeomin, and Jeuveau.`,
+    },
+    {
+      q: COMPLIMENTARY_CONSULT_QUESTION,
+      a: `Ankeny does not take appointments yet. Book at West Des Moines: ${WDM.bookUrl} or ${WDM.phone}. That phone number is West Des Moines, not Ankeny. ${COMPLIMENTARY_CONSULT_SENTENCE} You can ask about Botox, Xeomin, Jeuveau, or lip filler. A provider decides whether treatment is appropriate. This is general information, not medical advice.`,
+    },
+    {
+      q: "How do appointments work while Ankeny is coming soon?",
+      a: `Coming ${OPENING}. There is no exact opening date and no Ankeny booking link. Book at West Des Moines: ${WDM.bookUrl} or ${WDM.phone}. That phone number is West Des Moines, not Ankeny.`,
+    },
+    {
+      q: "How far ahead of an event should I book Botox or lip filler?",
+      a: `This page does not set a number of days. Book at West Des Moines and tell the provider the date: ${WDM.bookUrl} or ${WDM.phone}. That phone number is West Des Moines, not Ankeny. For many people, Botox typically lasts about 3 to 4 months. The Botox Cosmetic prescribing information says the duration of effect for frown lines is approximately 3 to 4 months. That figure is how long the effect is described as lasting. It is not a deadline for booking before an event. How any one person responds is individual. Temporary swelling is common after lip filler.`,
+    },
+    {
+      q: "How long does Botox last?",
+      a: `For many people, Botox typically lasts about 3 to 4 months. The Botox Cosmetic prescribing information says the duration of effect for frown lines between the eyebrows (glabellar lines) is approximately 3 to 4 months. How any one person responds is individual. This page does not say how long a Daxxify effect lasts. The guide is ${PRELAUNCH_DURATION_GUIDE_URL}.`,
+    },
+    {
+      q: "How long do Xeomin and Jeuveau last?",
+      a: `For many people, Xeomin and Jeuveau typically last about 3 to 4 months. The Xeomin prescribing information says the typical duration of effect of each treatment is up to 12 to 16 weeks, and that this may vary by person. Jeuveau's prescribing information does not state a duration, so this page does not treat about 3 to 4 months as a Jeuveau label claim. How any one person responds is individual. The guide is ${PRELAUNCH_DURATION_GUIDE_URL}.`,
+    },
+    {
+      q: "How much does virtual medical weight loss cost?",
+      a: `${MEDICAL_WEIGHT_LOSS_PRICE}. It is available now through virtual appointments: ${PRELAUNCH_MWL_URL}. The Ankeny office opens ${OPENING}.`,
+    },
   ];
 }
 
 const FAQ_BANNED: readonly RegExp[] = [
   /plano/i,
+  /\btexas\b/i,
   /\blaser\b/i,
   /dysport/i,
   /\$/,
@@ -189,6 +237,12 @@ const FAQ_BANNED: readonly RegExp[] = [
   /medically reviewed/i,
 ];
 
+function requireFaq(faqs: FAQ[], question: string): FAQ {
+  const faq = faqs.find((item) => item.q === question);
+  if (!faq) throw new Error(`Coming-soon home FAQ is missing: ${question}`);
+  return faq;
+}
+
 function assertPrelaunchFaqs() {
   const faqs = prelaunchFaqs();
   const questions = faqs.map((faq) => faq.q);
@@ -196,23 +250,23 @@ function assertPrelaunchFaqs() {
     throw new Error("Coming-soon home FAQ has a duplicate question");
   }
 
-  const opening = faqs.find((faq) => faq.q === "When does the Ankeny location open?");
-  if (opening?.a !== `${OPENING}.`) {
+  const opening = requireFaq(faqs, "When does the Ankeny location open?");
+  if (opening.a !== `${OPENING}.`) {
     throw new Error("Opening FAQ must answer with the season only");
   }
 
-  const where = faqs.find((faq) => faq.q === "Where is it?");
+  const where = requireFaq(faqs, "Where is it?");
   const address = `${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}.`;
-  if (where?.a !== address) throw new Error("Location FAQ must use the published address");
+  if (where.a !== address) throw new Error("Location FAQ must use the published address");
 
-  const connected = faqs.find((faq) => faq.q === "Is it connected to Aesthetic Collective in West Des Moines?");
-  if (!connected?.a.startsWith("Yes.") || !connected.a.includes(WDM.url)) {
+  const connected = requireFaq(faqs, "Is it connected to Aesthetic Collective in West Des Moines?");
+  if (!connected.a.startsWith("Yes.") || !connected.a.includes(WDM.url)) {
     throw new Error("Connection FAQ must say yes and cite the West Des Moines site");
   }
 
-  const care = faqs.find((faq) => faq.q === "Can I get care before it opens?");
+  const care = requireFaq(faqs, "Can I get care before it opens?");
   if (
-    !care?.a.includes("available now") ||
+    !care.a.includes("available now") ||
     !care.a.includes("virtual appointments") ||
     !care.a.includes(PRELAUNCH_MWL_URL) ||
     !care.a.includes("Injectables are available now at West Des Moines")
@@ -220,14 +274,90 @@ function assertPrelaunchFaqs() {
     throw new Error("Care FAQ must cite virtual medical weight loss and West Des Moines injectables");
   }
 
-  const hear = faqs.find((faq) => faq.q === "How do I hear when it opens?");
-  if (!hear?.a.includes(PRELAUNCH_OPENING_LIST_URL)) {
+  const hear = requireFaq(faqs, "How do I hear when it opens?");
+  if (!hear.a.includes(PRELAUNCH_OPENING_LIST_URL)) {
     throw new Error("Opening-list FAQ must cite the signup");
   }
 
+  const neuromodulators = requireFaq(faqs, "Which neuromodulators are planned for Ankeny?");
+  for (const name of ["Botox", "Xeomin", "Jeuveau", "Daxxify"]) {
+    if (!neuromodulators.a.includes(name)) throw new Error(`Neuromodulator FAQ must name ${name}`);
+  }
+  if (!neuromodulators.a.includes(DYSPORT_SENTENCE) || !neuromodulators.a.includes(PRELAUNCH_INJECTABLES_URL)) {
+    throw new Error("Neuromodulator FAQ must cite the injectables page and the Dysport sentence");
+  }
+
+  const lips = requireFaq(faqs, "Is lip filler planned for Ankeny?");
+  if (!lips.a.startsWith("Yes.") || !lips.a.includes(PRELAUNCH_LIP_FILLER_URL)) {
+    throw new Error("Lip filler FAQ must say yes and cite its page");
+  }
+
+  const consult = requireFaq(faqs, COMPLIMENTARY_CONSULT_QUESTION);
+  if (
+    !consult.a.includes("Ankeny does not take appointments yet") ||
+    !consult.a.includes(COMPLIMENTARY_CONSULT_SENTENCE) ||
+    !consult.a.includes(WDM.bookUrl) ||
+    !consult.a.includes("not Ankeny")
+  ) {
+    throw new Error("Consultation FAQ must attribute the complimentary visit to West Des Moines");
+  }
+
+  const appointments = requireFaq(faqs, "How do appointments work while Ankeny is coming soon?");
+  if (!appointments.a.includes(OPENING) || !appointments.a.includes(WDM.bookUrl) || !appointments.a.includes("not Ankeny")) {
+    throw new Error("Appointments FAQ must send people to West Des Moines until Spring 2027");
+  }
+
+  const event = requireFaq(faqs, "How far ahead of an event should I book Botox or lip filler?");
+  if (!event.a.includes("does not set a number of days") || !event.a.includes("3 to 4 months")) {
+    throw new Error("Event FAQ must refuse a day count and keep the Botox label range");
+  }
+  if (/\b\d+\s*(day|days)\b/i.test(event.a)) {
+    throw new Error("Event FAQ must not invent a number of days");
+  }
+
+  const botox = requireFaq(faqs, "How long does Botox last?");
+  if (!botox.a.includes("approximately 3 to 4 months") || !botox.a.includes(PRELAUNCH_DURATION_GUIDE_URL)) {
+    throw new Error("Botox duration FAQ must cite the label and the guide");
+  }
+  if (!botox.a.includes("does not say how long a Daxxify effect lasts")) {
+    throw new Error("Botox duration FAQ must leave Daxxify duration unstated");
+  }
+
+  const xeomin = requireFaq(faqs, "How long do Xeomin and Jeuveau last?");
+  if (!xeomin.a.includes("12 to 16 weeks") || !xeomin.a.includes("does not state a duration")) {
+    throw new Error("Xeomin and Jeuveau FAQ must keep the label limits");
+  }
+
+  const weight = requireFaq(faqs, "How much does virtual medical weight loss cost?");
+  if (!weight.a.startsWith(MEDICAL_WEIGHT_LOSS_PRICE) || !weight.a.includes(PRELAUNCH_MWL_URL)) {
+    throw new Error("Weight-loss FAQ must lead with the approved price and cite the page");
+  }
+
   const blob = faqs.flatMap((faq) => [faq.q, faq.a]).join("\n");
+  if (blob.split(MEDICAL_WEIGHT_LOSS_PRICE).length - 1 !== 1) {
+    throw new Error("Coming-soon home FAQ must mention the medical weight loss price once");
+  }
+  if (blob.split(DYSPORT_SENTENCE).length - 1 !== 1) {
+    throw new Error("Coming-soon home FAQ must use the Dysport sentence once");
+  }
+  if (blob.split(COMPLIMENTARY_CONSULT_SENTENCE).length - 1 !== 1) {
+    throw new Error("Coming-soon home FAQ must attribute the complimentary consultation once");
+  }
+
+  const scanned = blob
+    .split(MEDICAL_WEIGHT_LOSS_PRICE)
+    .join("")
+    .split(DYSPORT_SENTENCE)
+    .join("")
+    .split(COMPLIMENTARY_CONSULT_QUESTION)
+    .join("")
+    .split(COMPLIMENTARY_CONSULT_SENTENCE)
+    .join("");
+  if (/complimentary/i.test(scanned)) {
+    throw new Error("Coming-soon home FAQ has complimentary outside the West Des Moines consultation lines");
+  }
   for (const pattern of FAQ_BANNED) {
-    if (pattern.test(blob)) throw new Error(`Coming-soon home FAQ matches ${pattern}`);
+    if (pattern.test(scanned)) throw new Error(`Coming-soon home FAQ matches ${pattern}`);
   }
 }
 

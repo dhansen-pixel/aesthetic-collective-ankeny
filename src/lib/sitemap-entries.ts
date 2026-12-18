@@ -75,3 +75,30 @@ export function sitemapEntries(isOpen: boolean): SitemapEntry[] {
   ];
   return [...core, ...categories, ...services, ...team, ...guides];
 }
+
+/** Coming-soon URLs that must be listed. Kept next to the generator so a new public page is not forgotten. */
+export const COMING_SOON_SITEMAP_PATHS: readonly string[] = [
+  "/",
+  "/about",
+  "/services",
+  ...PRELAUNCH_SERVICES.map((service) => `/services/${service.id}`),
+  ...STANDALONE_PRELAUNCH_PAGES.map((page) => `/services/${page.id}`),
+  NEUROMODULATOR_GUIDE_PATH,
+  BOTOX_DURATION_GUIDE_PATH,
+];
+
+function assertComingSoonSitemap() {
+  const listed = sitemapEntries(false).map((entry) => entry.path);
+  for (const path of COMING_SOON_SITEMAP_PATHS) {
+    if (!listed.includes(path)) throw new Error(`Coming-soon sitemap is missing ${path}`);
+  }
+  if (listed.length !== COMING_SOON_SITEMAP_PATHS.length) {
+    throw new Error("Coming-soon sitemap has a URL that is not a live Ankeny page");
+  }
+  const open = new Set(sitemapEntries(true).map((entry) => entry.path));
+  for (const path of [NEUROMODULATOR_GUIDE_PATH, BOTOX_DURATION_GUIDE_PATH]) {
+    if (!open.has(path)) throw new Error(`Open sitemap is missing ${path}`);
+  }
+}
+
+assertComingSoonSitemap();

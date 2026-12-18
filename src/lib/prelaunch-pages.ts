@@ -9,7 +9,17 @@
 // West Des Moines.
 
 import "server-only";
-import { PRELAUNCH_SERVICES, STANDALONE_PRELAUNCH_PAGES } from "./prelaunch";
+import {
+  COMPLIMENTARY_CONSULT_QUESTION,
+  COMPLIMENTARY_CONSULT_SENTENCE,
+  DYSPORT_SENTENCE,
+  MEDICAL_WEIGHT_LOSS_PRICE,
+  PRELAUNCH_DURATION_GUIDE_URL,
+  PRELAUNCH_LIP_FILLER_URL,
+  PRELAUNCH_MWL_URL,
+  PRELAUNCH_SERVICES,
+  STANDALONE_PRELAUNCH_PAGES,
+} from "./prelaunch";
 import { OPENING, WDM } from "./site-config";
 import type { FAQ } from "./site";
 
@@ -66,9 +76,6 @@ type PageCopy = {
   priceLine?: string;
 };
 
-/** The only price coming-soon copy may publish, and only on medical weight loss. */
-export const MEDICAL_WEIGHT_LOSS_PRICE = "Starts at $399 every 4–6 weeks";
-
 const MEDICAL_WEIGHT_LOSS_COST_QUESTION = "How much does medical weight loss cost?";
 
 const COPY: Record<string, PageCopy> = {
@@ -104,6 +111,34 @@ const COPY: Record<string, PageCopy> = {
       },
     ],
     faqs: [
+      {
+        q: COMPLIMENTARY_CONSULT_QUESTION,
+        a: `Ankeny does not take appointments yet. Book at West Des Moines: ${WDM.bookUrl} or call ${WDM.phone}. That phone number is West Des Moines, not Ankeny. ${COMPLIMENTARY_CONSULT_SENTENCE} You talk about the lines you notice and whether Botox, Xeomin, or Jeuveau fits. Lip filler is a separate question a provider can answer at the same visit. A provider decides whether treatment is appropriate. This is general information, not medical advice.`,
+      },
+      {
+        q: "How do appointments work while Ankeny is coming soon?",
+        a: `Coming ${OPENING}. There is no exact opening date and no Ankeny booking link. Book at West Des Moines: ${WDM.bookUrl} or call ${WDM.phone}. That phone number is West Des Moines, not Ankeny.`,
+      },
+      {
+        q: "How far ahead of an event should I schedule Botox, Xeomin, or Jeuveau?",
+        a: `This page does not set a number of days. Until Ankeny opens, book at West Des Moines and tell the provider the date: ${WDM.bookUrl} or call ${WDM.phone}. That phone number is West Des Moines, not Ankeny. For many people, Botox typically lasts about 3 to 4 months. That figure is how long the effect is described as lasting. It is not a deadline for booking before an event. How any one person responds is individual. Temporary swelling is common after lip filler.`,
+      },
+      {
+        q: "How long does Botox last?",
+        a: `For many people, Botox typically lasts about 3 to 4 months. The Botox Cosmetic prescribing information says the duration of effect for frown lines between the eyebrows (glabellar lines) is approximately 3 to 4 months. How any one person responds is individual. This page does not say how long a Daxxify effect lasts. A longer explanation is at ${PRELAUNCH_DURATION_GUIDE_URL}.`,
+      },
+      {
+        q: "How long do Xeomin and Jeuveau last?",
+        a: "For many people, Xeomin and Jeuveau typically last about 3 to 4 months. The Xeomin prescribing information says the typical duration of effect of each treatment is up to 12 to 16 weeks, and that this may vary by person. Jeuveau's prescribing information does not state a duration, so this page does not treat about 3 to 4 months as a Jeuveau label claim. How any one person responds is individual.",
+      },
+      {
+        q: "Is lip filler the same as Botox?",
+        a: `No. Botox does not add volume. Lip filler is planned as its own treatment: ${PRELAUNCH_LIP_FILLER_URL}. A specific lip filler product has not been named for Ankeny. Botox, Xeomin, and Jeuveau are neuromodulators, not fillers.`,
+      },
+      {
+        q: "What if I ask about a neuromodulator that is not Botox, Xeomin, Daxxify, or Jeuveau?",
+        a: `The Ankeny list is those four, and ${DYSPORT_SENTENCE}.`,
+      },
       when("injectables"),
       {
         q: "Which injectables are planned?",
@@ -112,6 +147,10 @@ const COPY: Record<string, PageCopy> = {
       {
         q: "Is Botox FDA-approved?",
         a: "Botox is FDA-approved to temporarily improve the look of frown lines.",
+      },
+      {
+        q: "Can I start medical weight loss before the Ankeny office opens?",
+        a: `Yes. Medical weight loss is available now through virtual appointments: ${PRELAUNCH_MWL_URL}. ${MEDICAL_WEIGHT_LOSS_PRICE}. The Ankeny office opens ${OPENING}.`,
       },
       bookNow(),
     ],
@@ -395,6 +434,38 @@ function assertClean(label: string, text: string) {
     if (/\bper\s+(month|visit|week|year)\b/i.test(scanned) || /\bmonthly\b/i.test(scanned)) {
       throw new Error("medical-weight-loss price must not include a billing period");
     }
+  }
+  if (label === "injectables") {
+    if (text.split(MEDICAL_WEIGHT_LOSS_PRICE).length - 1 !== 1) {
+      throw new Error("injectables must mention the medical weight loss price once");
+    }
+    if (text.split(DYSPORT_SENTENCE).length - 1 !== 1) {
+      throw new Error("injectables must say we don't carry Dysport once");
+    }
+    if (!text.includes(COMPLIMENTARY_CONSULT_QUESTION) || text.split(COMPLIMENTARY_CONSULT_SENTENCE).length - 1 !== 1) {
+      throw new Error("injectables must attribute the complimentary consultation to West Des Moines");
+    }
+    if (!text.includes("does not set a number of days") || /\b\d+\s*(day|days)\b/i.test(text)) {
+      throw new Error("injectables must not invent a number of days before an event");
+    }
+    if (!text.includes(PRELAUNCH_DURATION_GUIDE_URL) || !text.includes(PRELAUNCH_LIP_FILLER_URL)) {
+      throw new Error("injectables FAQ must link the duration guide and lip filler");
+    }
+    if (!text.includes("12 to 16 weeks") || !text.includes("does not state a duration")) {
+      throw new Error("injectables must keep the Xeomin and Jeuveau label limits");
+    }
+    if (!text.includes("does not say how long a Daxxify effect lasts")) {
+      throw new Error("injectables must leave Daxxify duration unstated");
+    }
+    scanned = scanned
+      .split(MEDICAL_WEIGHT_LOSS_PRICE)
+      .join("")
+      .split(DYSPORT_SENTENCE)
+      .join("")
+      .split(COMPLIMENTARY_CONSULT_QUESTION)
+      .join("")
+      .split(COMPLIMENTARY_CONSULT_SENTENCE)
+      .join("");
   }
   for (const pattern of BANNED) {
     if (pattern.test(scanned)) {
