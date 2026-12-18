@@ -17,6 +17,7 @@ import {
   DYSPORT_SENTENCE,
   MEDICAL_WEIGHT_LOSS_PRICE,
   PRELAUNCH_DURATION_GUIDE_URL,
+  PRELAUNCH_INJECTABLES_URL,
   PRELAUNCH_LIP_FILLER_URL,
   PRELAUNCH_MWL_URL,
   PRELAUNCH_OPENING_LIST_URL,
@@ -263,6 +264,7 @@ const COPY: Record<string, PageCopy> = {
   "lip-filler": {
     title: "Lip Filler in Ankeny, IA | Aesthetic Collective",
     metaDescription: `Lip filler is planned as its own treatment at Aesthetic Collective Ankeny. Opening ${OPENING}. Join the opening list or book West Des Moines.`,
+    quickAnswer: `Lip filler is planned as its own treatment at Aesthetic Collective Ankeny. The West Des Moines lip filler page describes lip filler as a non-surgical treatment that uses hyaluronic acid fillers to add volume, improve symmetry, define the lip border, and create a smoother, more hydrated look. A specific lip filler product has not been named for Ankeny. Coming ${OPENING} at ${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}. There is no exact opening date.`,
     about: [
       "Lip filler is planned as its own treatment in Ankeny. It is a way to add volume to the lips. A specific product name has not been set for this location. A provider decides whether lip filler is appropriate.",
     ],
@@ -272,15 +274,76 @@ const COPY: Record<string, PageCopy> = {
     expect: [
       "The visit starts with a conversation about the change you want. If you and the provider decide to go ahead, filler is placed in the lips. Temporary swelling is common. How any one person responds is individual.",
     ],
+    comparison: {
+      heading: "Common lip filler goals",
+      intro: [
+        "The West Des Moines lip filler page describes these lip filler treatments. A specific lip filler product has not been named for Ankeny, and a provider decides which goal, if any, fits.",
+      ],
+      columns: ["Goal", "What the West Des Moines page says"],
+      rows: [
+        {
+          cells: [
+            "Lip Hydration",
+            "Restore moisture and improve lip texture with subtle filler placement that enhances softness and smoothness.",
+          ],
+        },
+        {
+          cells: [
+            "Lip Definition",
+            "Refine the lip border and cupid's bow for improved shape and structure.",
+          ],
+        },
+        {
+          cells: [
+            "Lip Volume Enhancement",
+            "Add natural-looking fullness while maintaining balance and proportion.",
+          ],
+        },
+        {
+          cells: [
+            "Lip Balancing & Symmetry",
+            "Address asymmetry and create harmony between the upper and lower lips.",
+          ],
+        },
+      ],
+    },
     faqs: [
       when("lip filler"),
       {
         q: "Which lip filler product will Ankeny use?",
         a: "A specific lip filler product has not been named for Ankeny.",
       },
+      {
+        q: "What is lip filler?",
+        a: "The West Des Moines lip filler page describes lip filler as a non-surgical cosmetic treatment that uses hyaluronic acid fillers to enhance lip volume, improve symmetry, define the lip border, and create a smoother, more hydrated appearance. A specific lip filler product has not been named for Ankeny.",
+      },
+      {
+        q: "Is lip filler the same as Botox?",
+        a: `No. Botox does not add volume. Lip filler is planned as its own treatment. Botox, Xeomin, and Jeuveau are neuromodulators, not fillers. The injectables page is ${PRELAUNCH_INJECTABLES_URL}.`,
+      },
+      {
+        q: "Is lip filler separate from dermal fillers?",
+        a: `Yes. Lip filler is planned as its own treatment, separate from the dermal fillers and biostimulators page: ${SITE_URL}/services/fillers.`,
+      },
+      {
+        q: "Will lip filler look natural?",
+        a: "The West Des Moines lip filler page says the goal is to enhance, not overwhelm, with subtle improvements that complement facial features while maintaining natural proportions and movement. How any one person responds is individual.",
+      },
+      {
+        q: "What can happen after lip filler?",
+        a: "Temporary swelling is common after lip filler. The West Des Moines lip filler page says mild swelling, tenderness, and bruising are common during the first few days. How any one person responds is individual. This page is general information, not medical advice.",
+      },
+      {
+        q: "Where will Ankeny lip filler visits be?",
+        a: `${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}. Coming ${OPENING}. There is no exact opening date.`,
+      },
+      {
+        q: "How do I join the opening list?",
+        a: `Join the opening list: ${PRELAUNCH_OPENING_LIST_URL}. Coming ${OPENING}. There is no exact opening date and no Ankeny booking link.`,
+      },
       bookNow(),
     ],
-    related: ["fillers"],
+    related: ["fillers", "injectables"],
   },
   facials: {
     title: "Facials in Ankeny, IA | Aesthetic Collective",
@@ -582,6 +645,52 @@ function assertClean(label: string, text: string) {
       if (!llms.includes(required)) throw new Error(`llms.txt is missing fillers fact: ${required}`);
     }
   }
+  if (label === "lip-filler") {
+    const address = `${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}`;
+    if (!text.includes(address) || !text.includes(`Coming ${OPENING}`) || !text.includes("no exact opening date")) {
+      throw new Error('lip-filler must keep the Spring 2027 opening, the Ankeny address, and "no exact opening date"');
+    }
+    if (!text.includes("A specific lip filler product has not been named for Ankeny")) {
+      throw new Error("lip-filler must keep that a specific lip filler product has not been named for Ankeny");
+    }
+    for (const name of ["Belotero", "RHA", "Radiesse"]) {
+      if (text.includes(name)) throw new Error(`lip-filler must not name ${name}`);
+    }
+    if (!text.includes("West Des Moines lip filler page")) {
+      throw new Error("lip-filler must attribute general facts to the West Des Moines lip filler page");
+    }
+    if (!text.includes(PRELAUNCH_INJECTABLES_URL)) {
+      throw new Error("lip-filler FAQ must link the injectables page");
+    }
+    if (!text.includes(`${SITE_URL}/services/fillers`)) {
+      throw new Error("lip-filler FAQ must link the fillers page");
+    }
+    if (!text.includes(PRELAUNCH_OPENING_LIST_URL)) {
+      throw new Error("lip-filler FAQ must link the opening list");
+    }
+    if (!text.includes(WDM.bookUrl) || !text.includes(WDM.phone) || !text.includes("West Des Moines, not Ankeny")) {
+      throw new Error("lip-filler FAQ must send booking to West Des Moines");
+    }
+    if (
+      /\b(healing|downtime|recovery)\b/i.test(text) ||
+      /\b(lasts|lasting)\b/i.test(text) ||
+      /\blong-lasting\b/i.test(text) ||
+      /\b\d+\s*(hour|hours|day|days|week|weeks|month|months|year|years)\b/i.test(text)
+    ) {
+      throw new Error("lip-filler must not state a duration or a healing timeline");
+    }
+    const llms = readFileSync(join(process.cwd(), "public/llms.txt"), "utf8");
+    const lipLine = llms.split("\n").find((line) => line.startsWith(`- ${SITE_URL}/services/lip-filler`));
+    if (!lipLine) throw new Error("llms.txt is missing the lip filler line");
+    for (const required of [
+      "hyaluronic acid fillers",
+      `${SITE_URL}/services/fillers`,
+      `${SITE_URL}/services/injectables`,
+      PRELAUNCH_OPENING_LIST_URL,
+    ]) {
+      if (!lipLine.includes(required)) throw new Error(`llms.txt lip filler line is missing: ${required}`);
+    }
+  }
   for (const pattern of BANNED) {
     if (pattern.test(scanned)) {
       throw new Error(`Prelaunch copy for ${label} matches ${pattern}`);
@@ -650,6 +759,20 @@ function buildOne(
     if (rows[2].cells[1] !== "Biostimulator") {
       throw new Error("Radiesse must stay in the biostimulator category");
     }
+  } else if (id === "lip-filler") {
+    if (!copy.quickAnswer || !copy.comparison) {
+      throw new Error("lip-filler needs a quick answer and a goals table");
+    }
+    const { columns, rows } = copy.comparison;
+    if (columns.length !== 2 || columns.join("|") !== "Goal|What the West Des Moines page says") {
+      throw new Error("lip-filler comparison columns must be Goal and What the West Des Moines page says");
+    }
+    const goals = ["Lip Hydration", "Lip Definition", "Lip Volume Enhancement", "Lip Balancing & Symmetry"];
+    if (rows.length !== goals.length) throw new Error("lip-filler comparison must list the four goals in order");
+    rows.forEach((row, i) => {
+      if (row.cells.length !== columns.length) throw new Error(`lip-filler comparison row ${i} has the wrong number of cells`);
+      if (row.cells[0] !== goals[i]) throw new Error(`lip-filler comparison row ${i} must be ${goals[i]}`);
+    });
   } else if (copy.quickAnswer || copy.comparison) {
     throw new Error(`${id} cannot set a quick answer or comparison`);
   }
