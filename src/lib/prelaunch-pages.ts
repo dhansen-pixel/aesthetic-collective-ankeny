@@ -9,6 +9,8 @@
 // West Des Moines.
 
 import "server-only";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   COMPLIMENTARY_CONSULT_QUESTION,
   COMPLIMENTARY_CONSULT_SENTENCE,
@@ -17,11 +19,19 @@ import {
   PRELAUNCH_DURATION_GUIDE_URL,
   PRELAUNCH_LIP_FILLER_URL,
   PRELAUNCH_MWL_URL,
+  PRELAUNCH_OPENING_LIST_URL,
   PRELAUNCH_SERVICES,
   STANDALONE_PRELAUNCH_PAGES,
 } from "./prelaunch";
 import { OPENING, WDM } from "./site-config";
-import type { FAQ } from "./site";
+import { NAP, SITE_URL, type FAQ } from "./site";
+
+export type PrelaunchComparison = {
+  heading: string;
+  intro: readonly string[];
+  columns: readonly string[];
+  rows: readonly { cells: readonly string[] }[];
+};
 
 export type PrelaunchPage = {
   slug: string;
@@ -35,6 +45,10 @@ export type PrelaunchPage = {
   options: readonly { name: string; text: string; href?: string }[];
   faqs: readonly FAQ[];
   related: readonly { slug: string; name: string }[];
+  /** Short answer under the page title. Same facts as the rest of the page. */
+  quickAnswer?: string;
+  /** Category-and-role table. Cells are visible text, with no extra schema. */
+  comparison?: PrelaunchComparison;
   /** Short line for the /services index. Home preview cards do not use this. */
   indexDescription?: string;
   /** Replaces the shared "not available yet" note. Other pages leave this unset. */
@@ -68,6 +82,8 @@ type PageCopy = {
   faqs: readonly FAQ[];
   /** Other prelaunch slugs to link, including standalone pages. */
   related?: readonly string[];
+  quickAnswer?: string;
+  comparison?: PrelaunchComparison;
   /** Shown on /services for standalone pages only. */
   indexDescription?: string;
   /** Replaces the shared "not available yet" note. */
@@ -159,6 +175,7 @@ const COPY: Record<string, PageCopy> = {
   fillers: {
     title: "Dermal Fillers in Ankeny, IA | Aesthetic Collective",
     metaDescription: `Belotero, RHA, and Radiesse are planned at Aesthetic Collective Ankeny. Opening ${OPENING}. Join the opening list or book West Des Moines.`,
+    quickAnswer: `Dermal fillers and biostimulators planned for Ankeny are Belotero, RHA, and Radiesse. Belotero and RHA are FDA-approved hyaluronic acid fillers. Radiesse is an FDA-approved filler and the biostimulator planned for Ankeny. Coming ${OPENING} at ${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}. There is no exact opening date.`,
     about: [
       "Dermal fillers and biostimulators planned for Ankeny are Belotero, RHA, and Radiesse. Fillers are gels or other materials placed under the skin to change volume or soften folds. A provider decides whether filler is appropriate.",
     ],
@@ -176,15 +193,68 @@ const COPY: Record<string, PageCopy> = {
         text: "Radiesse is an FDA-approved filler. It is the biostimulator planned for Ankeny.",
       },
     ],
+    comparison: {
+      heading: "How they compare",
+      intro: [
+        "Belotero and RHA are hyaluronic acid fillers. Radiesse is the biostimulator planned for Ankeny.",
+      ],
+      columns: ["Product", "Category", "Role"],
+      rows: [
+        {
+          cells: [
+            "Belotero",
+            "Hyaluronic acid filler",
+            "An FDA-approved hyaluronic acid filler, placed under the skin as a gel to change volume or soften folds.",
+          ],
+        },
+        {
+          cells: [
+            "RHA",
+            "Hyaluronic acid filler",
+            "An FDA-approved hyaluronic acid filler, placed under the skin as a gel to change volume or soften folds.",
+          ],
+        },
+        {
+          cells: [
+            "Radiesse",
+            "Biostimulator",
+            "An FDA-approved filler and the biostimulator planned for Ankeny. The West Des Moines dermal filler page says Radiesse supports natural collagen production.",
+          ],
+        },
+      ],
+    },
     faqs: [
-      when("dermal fillers"),
+      {
+        q: "When will dermal fillers be available in Ankeny?",
+        a: `Coming ${OPENING}. There is no exact opening date. Join the opening list: ${PRELAUNCH_OPENING_LIST_URL}.`,
+      },
       {
         q: "Which fillers are planned?",
-        a: "Belotero, RHA, and Radiesse.",
+        a: "Belotero, RHA, and Radiesse. Belotero and RHA are FDA-approved hyaluronic acid fillers. Radiesse is an FDA-approved filler and the biostimulator planned for Ankeny.",
+      },
+      {
+        q: "What is the difference between Belotero, RHA, and Radiesse?",
+        a: "Belotero and RHA are both FDA-approved hyaluronic acid fillers, placed under the skin as a gel to change volume or soften folds. Radiesse is an FDA-approved filler and the biostimulator planned for Ankeny. The West Des Moines dermal filler page says Radiesse supports natural collagen production. A provider decides which, if any, is appropriate.",
+      },
+      {
+        q: "Is Radiesse a hyaluronic acid filler?",
+        a: "No. Radiesse is an FDA-approved filler and the biostimulator planned for Ankeny. Belotero and RHA are the hyaluronic acid fillers planned for Ankeny.",
       },
       {
         q: "Is lip filler included here?",
-        a: "Lip filler is planned as its own treatment and has its own page.",
+        a: `Lip filler is planned as its own treatment: ${PRELAUNCH_LIP_FILLER_URL}. A specific lip filler product has not been named for Ankeny.`,
+      },
+      {
+        q: "Where will Ankeny filler visits be?",
+        a: `${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}. Coming ${OPENING}. There is no exact opening date.`,
+      },
+      {
+        q: "How do I join the opening list?",
+        a: `Join the opening list: ${PRELAUNCH_OPENING_LIST_URL}. Coming ${OPENING}. There is no exact opening date and no Ankeny booking link.`,
+      },
+      {
+        q: "What can happen after filler is placed?",
+        a: "Temporary swelling or bruising can happen. How any one person responds is individual. A provider decides whether filler is appropriate. This page is general information, not medical advice.",
       },
       bookNow(),
     ],
@@ -418,6 +488,9 @@ const BANNED: readonly RegExp[] = [
   /\breviews\b/i,
   /\bstars\b/i,
   /\bhours\b/i,
+  /plano/i,
+  /\btexas\b/i,
+  /medically reviewed/i,
 ];
 
 function assertClean(label: string, text: string) {
@@ -467,6 +540,48 @@ function assertClean(label: string, text: string) {
       .split(COMPLIMENTARY_CONSULT_SENTENCE)
       .join("");
   }
+  if (label === "fillers") {
+    const address = `${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}`;
+    if (!text.includes(address) || !text.includes(`Coming ${OPENING}`) || !text.includes("no exact opening date")) {
+      throw new Error("fillers must keep the Spring 2027 opening and the Ankeny address");
+    }
+    for (const name of ["Belotero", "RHA", "Radiesse"]) {
+      if (!text.includes(name)) throw new Error(`fillers copy must name ${name}`);
+    }
+    if (!text.includes("hyaluronic acid filler") || !text.includes("biostimulator")) {
+      throw new Error("fillers must distinguish hyaluronic acid filler from biostimulator");
+    }
+    if (!text.includes("supports natural collagen production")) {
+      throw new Error("fillers must keep the West Des Moines collagen wording for Radiesse");
+    }
+    if (!text.includes(PRELAUNCH_LIP_FILLER_URL)) {
+      throw new Error("fillers FAQ must link the lip filler page");
+    }
+    if (!text.includes(PRELAUNCH_OPENING_LIST_URL)) {
+      throw new Error("fillers FAQ must link the opening list");
+    }
+    if (!text.includes(WDM.bookUrl) || !text.includes(WDM.phone) || !text.includes("West Des Moines, not Ankeny")) {
+      throw new Error("fillers FAQ must send booking to West Des Moines");
+    }
+    if (/\bresults?\b/i.test(text) || /\blong-lasting\b/i.test(text) || /\b\d+\s*(month|months|week|weeks|year|years)\b/i.test(text)) {
+      throw new Error("fillers must not state a duration or a result");
+    }
+    const llms = readFileSync(join(process.cwd(), "public/llms.txt"), "utf8");
+    for (const required of [
+      `${SITE_URL}/services/fillers`,
+      "Belotero",
+      "RHA",
+      "Radiesse",
+      "hyaluronic acid",
+      "biostimulator",
+      PRELAUNCH_LIP_FILLER_URL,
+      PRELAUNCH_OPENING_LIST_URL,
+      WDM.bookUrl,
+      WDM.phone,
+    ]) {
+      if (!llms.includes(required)) throw new Error(`llms.txt is missing fillers fact: ${required}`);
+    }
+  }
   for (const pattern of BANNED) {
     if (pattern.test(scanned)) {
       throw new Error(`Prelaunch copy for ${label} matches ${pattern}`);
@@ -515,6 +630,29 @@ function buildOne(
   } else if (copy.priceLine || copy.lead) {
     throw new Error(`${id} cannot set a price or a custom lead`);
   }
+  if (id === "fillers") {
+    if (!copy.quickAnswer || !copy.comparison) {
+      throw new Error("fillers needs a quick answer and a comparison table");
+    }
+    const { columns, rows } = copy.comparison;
+    if (columns.length !== 3 || columns.join("|") !== "Product|Category|Role") {
+      throw new Error("fillers comparison columns must be Product, Category, and Role");
+    }
+    const products = ["Belotero", "RHA", "Radiesse"];
+    if (rows.length !== products.length) throw new Error("fillers comparison must have one row per planned option");
+    rows.forEach((row, i) => {
+      if (row.cells.length !== columns.length) throw new Error(`fillers comparison row ${i} has the wrong number of cells`);
+      if (row.cells[0] !== products[i]) throw new Error(`fillers comparison row ${i} must be ${products[i]}`);
+    });
+    if (rows[0].cells[1] !== "Hyaluronic acid filler" || rows[1].cells[1] !== "Hyaluronic acid filler") {
+      throw new Error("Belotero and RHA must stay in the hyaluronic acid filler category");
+    }
+    if (rows[2].cells[1] !== "Biostimulator") {
+      throw new Error("Radiesse must stay in the biostimulator category");
+    }
+  } else if (copy.quickAnswer || copy.comparison) {
+    throw new Error(`${id} cannot set a quick answer or comparison`);
+  }
   if (copy.about.length === 0) throw new Error(`${id} needs a description`);
   if (copy.title.length > 60) {
     throw new Error(`${id} title is ${copy.title.length} characters: ${copy.title}`);
@@ -541,6 +679,8 @@ function buildOne(
     options,
     faqs: copy.faqs,
     related,
+    ...(copy.quickAnswer ? { quickAnswer: copy.quickAnswer } : {}),
+    ...(copy.comparison ? { comparison: copy.comparison } : {}),
     wdmHref,
     ...(copy.indexDescription ? { indexDescription: copy.indexDescription } : {}),
     ...(copy.lead ? { lead: copy.lead } : {}),
@@ -558,6 +698,11 @@ function buildOne(
     ...page.about,
     ...page.who,
     ...page.expect,
+    page.quickAnswer ?? "",
+    page.comparison?.heading ?? "",
+    ...(page.comparison?.intro ?? []),
+    ...(page.comparison?.columns ?? []),
+    ...(page.comparison?.rows.flatMap((row) => row.cells) ?? []),
     ...page.options.flatMap((o) => [o.name, o.text, o.href ?? ""]),
     ...page.faqs.flatMap((f) => [f.q, f.a]),
     ...page.related.map((r) => r.name),

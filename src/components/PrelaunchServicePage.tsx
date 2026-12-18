@@ -16,6 +16,7 @@ import {
   WDM_SERVICE_LINK_LEAD,
   standaloneIndexCards,
   wdmServiceSeeLabel,
+  type PrelaunchComparison,
   type PrelaunchPage,
   type StandaloneIndexCard,
 } from "@/lib/prelaunch-pages";
@@ -25,6 +26,7 @@ import {
   PRELAUNCH_DURATION_GUIDE_URL,
   PRELAUNCH_LIP_FILLER_URL,
   PRELAUNCH_MWL_URL,
+  PRELAUNCH_OPENING_LIST_URL,
   PRELAUNCH_SERVICES,
 } from "@/lib/prelaunch";
 import { breadcrumbSchema, faqSchema, jsonLd, prelaunchServiceNode } from "@/lib/schema";
@@ -64,6 +66,8 @@ const FAQ_LINKS: readonly { text: string; href: string; external?: boolean }[] =
   { text: `${SITE_URL}${NEUROMODULATOR_GUIDE_PATH}`, href: NEUROMODULATOR_GUIDE_PATH },
   { text: PRELAUNCH_MWL_URL, href: "/services/medical-weight-loss" },
   { text: PRELAUNCH_LIP_FILLER_URL, href: "/services/lip-filler" },
+  { text: PRELAUNCH_OPENING_LIST_URL, href: "#opening-list" },
+  { text: "opening list", href: "#opening-list" },
 ].sort((a, b) => b.text.length - a.text.length);
 
 function FaqAnswer({ text }: { text: string }) {
@@ -231,6 +235,66 @@ function AddressLine() {
         {NAP.street}, {NAP.city}, {NAP.state} {NAP.zip}
       </a>
     </p>
+  );
+}
+
+function QuickAnswer({ text }: { text: string }) {
+  return (
+    <section
+      aria-label="Quick answer"
+      style={{
+        background: "var(--ac-cream)",
+        borderLeft: "4px solid var(--ac-gold)",
+        padding: "18px 20px",
+        display: "flex",
+        flexDirection: "column",
+        gap: 8,
+        maxWidth: 720,
+      }}
+    >
+      <Eyebrow>Quick answer</Eyebrow>
+      <p style={{ font: "var(--ac-body-f)", color: "var(--ac-ink)", margin: 0 }}>{text}</p>
+    </section>
+  );
+}
+
+function ComparisonTable({ comparison }: { comparison: PrelaunchComparison }) {
+  return (
+    <section aria-labelledby="how-they-compare" style={{ ...prose, maxWidth: "100%", minWidth: 0 }}>
+      <h2 id="how-they-compare" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+        <TwoLine text={comparison.heading} />
+      </h2>
+      <Paras items={comparison.intro} />
+      <div className="ac-compare-scroll">
+        <table className="ac-compare">
+          <caption className="ac-sr-only">{comparison.heading}</caption>
+          <thead>
+            <tr>
+              {comparison.columns.map((column) => (
+                <th key={column} scope="col">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {comparison.rows.map((row) => (
+              <tr key={row.cells[0]}>
+                {row.cells.map((cell, index) =>
+                  index === 0 ? (
+                    <th key={cell} scope="row">
+                      {cell}
+                    </th>
+                  ) : (
+                    <td key={cell}>{cell}</td>
+                  )
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
 
@@ -429,6 +493,7 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
                 <ComingNote subject="This service is not available" />
               )}
               <AddressLine />
+              {page.quickAnswer ? <QuickAnswer text={page.quickAnswer} /> : null}
             </div>
 
             <section style={prose} aria-labelledby="what-it-is">
@@ -473,6 +538,8 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
                 ))}
               </section>
             ) : null}
+
+            {page.comparison ? <ComparisonTable comparison={page.comparison} /> : null}
 
             {page.slug === "injectables" ? (
               <nav aria-label="Guides" style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 720 }}>
