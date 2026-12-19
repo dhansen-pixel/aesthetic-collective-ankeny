@@ -64,9 +64,9 @@ export const PRELAUNCH_SERVICES: readonly PrelaunchService[] = [
   {
     id: "facials",
     name: "Facials",
-    products: ["Custom Facials", "Diamond Glow", "Medical Microneedling", "Dermaplaning"],
+    products: ["Custom Facials", "Medical Microneedling", "Dermaplaning"],
     description:
-      "Facials and skin treatments planned for Ankeny: Custom Facials, Diamond Glow, Medical Microneedling, and Dermaplaning.",
+      "Facials and skin treatments planned for Ankeny: Custom Facials, Medical Microneedling, and Dermaplaning.",
   },
   {
     id: "wellness",

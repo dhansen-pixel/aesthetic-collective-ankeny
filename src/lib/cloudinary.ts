@@ -167,7 +167,7 @@ export const TREATMENT = {
   laserGenesis: "west-des-moines-laser-skin-treatment",
   microneedling: "west-des-moines-microneedling-treatment",
   dermaplaning: "west-des-moines-eyebrow-skincare-treatment",
-  facial: "west-des-moines-cryotherapy-facial-treatment", // custom facials (and Diamond Glow placeholder)
+  facial: "west-des-moines-cryotherapy-facial-treatment", // custom facials
   laserHairRemoval: "west-des-moines-laser-skin-treatment-7", // handheld laser on face (client pick 2026-08)
 } as const;
 

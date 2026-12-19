@@ -349,10 +349,10 @@ const COPY: Record<string, PageCopy> = {
   },
   facials: {
     title: "Facials in Ankeny, IA | Aesthetic Collective",
-    metaDescription: `Custom facials, Diamond Glow, medical microneedling, and dermaplaning are planned in Ankeny. Opening ${OPENING}. Join the list or book West Des Moines.`,
-    quickAnswer: `Facials and skin treatments planned for Ankeny are custom facials, Diamond Glow, medical microneedling, and dermaplaning. The West Des Moines skincare pages describe custom facials as personalized treatments, Diamond Glow as exfoliation, extraction, and serum infusion in one visit, medical microneedling as controlled microchannels with VAMP and PDRN, and dermaplaning as removal of dead skin cells and fine facial hair. Coming ${OPENING} at ${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}. There is no exact opening date.`,
+    metaDescription: `Custom facials, medical microneedling, and dermaplaning are planned in Ankeny. Opening ${OPENING}. Join the list or book West Des Moines.`,
+    quickAnswer: `Facials and skin treatments planned for Ankeny are custom facials, medical microneedling, and dermaplaning. The West Des Moines skincare pages describe custom facials as personalized treatments, medical microneedling as controlled microchannels with VAMP and PDRN, and dermaplaning as removal of dead skin cells and fine facial hair. Coming ${OPENING} at ${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}. There is no exact opening date.`,
     about: [
-      "Facials and skin treatments planned for Ankeny are custom facials, Diamond Glow, medical microneedling, and dermaplaning. A provider decides which, if any, is appropriate.",
+      "Facials and skin treatments planned for Ankeny are custom facials, medical microneedling, and dermaplaning. A provider decides which, if any, is appropriate.",
       "The West Des Moines skincare pages describe these as professional facial treatments and advanced skincare services tailored to skin type, concerns, and goals. This Ankeny page uses those descriptions. It does not add a treatment that is not on the Ankeny list.",
     ],
     who: [
@@ -367,10 +367,6 @@ const COPY: Record<string, PageCopy> = {
         text: "The West Des Moines custom facials page describes custom facials as personalized skincare treatments tailored to skin type, concerns, and goals, using professional techniques and medical-grade products.",
       },
       {
-        name: "Diamond Glow",
-        text: "The West Des Moines Diamond Glow page describes DiamondGlow as a non-invasive treatment that combines exfoliation, extraction, and serum infusion in a single procedure, using a diamond-tipped wand.",
-      },
-      {
         name: "Medical Microneedling",
         text: "The West Des Moines medical microneedling page describes Medical Microneedling as traditional microneedling combined with regenerative ingredients, including VAMP and PDRN. Controlled microchannels are created in the skin. A provider decides if it is a fit.",
       },
@@ -382,7 +378,7 @@ const COPY: Record<string, PageCopy> = {
     comparison: {
       heading: "How they compare",
       intro: [
-        "These four treatments are planned for Ankeny. The lines below follow the matching West Des Moines skincare pages. A provider decides which, if any, is appropriate.",
+        "These three treatments are planned for Ankeny. The lines below follow the matching West Des Moines skincare pages. A provider decides which, if any, is appropriate.",
       ],
       columns: ["Treatment", "What the West Des Moines page says"],
       rows: [
@@ -390,12 +386,6 @@ const COPY: Record<string, PageCopy> = {
           cells: [
             "Custom Facials",
             "Personalized skincare treatments tailored to skin type, concerns, and goals, using professional techniques and medical-grade products.",
-          ],
-        },
-        {
-          cells: [
-            "Diamond Glow",
-            "A non-invasive treatment that combines exfoliation, extraction, and serum infusion in a single procedure, using a diamond-tipped wand.",
           ],
         },
         {
@@ -419,15 +409,11 @@ const COPY: Record<string, PageCopy> = {
       },
       {
         q: "Which facials are planned?",
-        a: "Custom Facials, Diamond Glow, Medical Microneedling, and Dermaplaning.",
+        a: "Custom Facials, Medical Microneedling, and Dermaplaning.",
       },
       {
         q: "What is a custom facial?",
         a: "The West Des Moines custom facials page describes custom facials as personalized skincare treatments tailored to skin type, concerns, and goals. Unlike one-size-fits-all treatments, every facial is customized using professional techniques and medical-grade products. A provider decides whether a custom facial is appropriate.",
-      },
-      {
-        q: "What is Diamond Glow?",
-        a: "The West Des Moines Diamond Glow page describes DiamondGlow as a non-invasive treatment that combines exfoliation, extraction, and serum infusion in a single procedure. Using a diamond-tipped wand, the treatment removes dead skin cells, clears pores, and delivers targeted skincare solutions into the skin.",
       },
       {
         q: "What is medical microneedling?",
@@ -768,7 +754,7 @@ function assertClean(label: string, text: string) {
     if (!text.includes(address) || !text.includes(`Coming ${OPENING}`) || !text.includes("no exact opening date")) {
       throw new Error("facials must keep the Spring 2027 opening, the Ankeny address, and \"no exact opening date\"");
     }
-    for (const name of ["Custom Facials", "Diamond Glow", "Medical Microneedling", "Dermaplaning"]) {
+    for (const name of ["Custom Facials", "Medical Microneedling", "Dermaplaning"]) {
       if (!text.includes(name)) throw new Error(`facials copy must name ${name}`);
     }
     if (!text.includes("VAMP") || !text.includes("PDRN")) {
@@ -801,7 +787,6 @@ function assertClean(label: string, text: string) {
     if (!facialsLine) throw new Error("llms.txt is missing the facials line");
     for (const required of [
       "Custom Facials",
-      "Diamond Glow",
       "Medical Microneedling",
       "Dermaplaning",
       "VAMP",
@@ -903,13 +888,13 @@ function buildOne(
     if (columns.length !== 2 || columns.join("|") !== "Treatment|What the West Des Moines page says") {
       throw new Error("facials comparison columns must be Treatment and What the West Des Moines page says");
     }
-    const treatments = ["Custom Facials", "Diamond Glow", "Medical Microneedling", "Dermaplaning"];
-    if (rows.length !== treatments.length) throw new Error("facials comparison must list the four planned treatments in order");
+    const treatments = ["Custom Facials", "Medical Microneedling", "Dermaplaning"];
+    if (rows.length !== treatments.length) throw new Error("facials comparison must list the three planned treatments in order");
     rows.forEach((row, i) => {
       if (row.cells.length !== columns.length) throw new Error(`facials comparison row ${i} has the wrong number of cells`);
       if (row.cells[0] !== treatments[i]) throw new Error(`facials comparison row ${i} must be ${treatments[i]}`);
     });
-    if (!rows[2].cells[1].includes("VAMP") || !rows[2].cells[1].includes("PDRN")) {
+    if (!rows[1].cells[1].includes("VAMP") || !rows[1].cells[1].includes("PDRN")) {
       throw new Error("facials comparison must keep VAMP and PDRN on the medical microneedling row");
     }
   } else if (copy.quickAnswer || copy.comparison) {

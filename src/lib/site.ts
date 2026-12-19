@@ -147,10 +147,6 @@ export const CATEGORIES: Category[] = [
         a: "Most patients benefit from a facial every 4 to 6 weeks, which aligns with the skin's natural renewal cycle and helps maintain healthy skin.",
       },
       {
-        q: "Is there downtime after a DiamondGlow Facial?",
-        a: "DiamondGlow typically requires little to no downtime, making it a popular treatment for patients seeking immediate skin refreshment.",
-      },
-      {
         q: "Microneedling vs. BBL: What's the difference?",
         a: "Microneedling primarily improves texture and stimulates collagen production, while BBL focuses on pigmentation, redness, and overall skin tone.",
       },
@@ -790,90 +786,6 @@ export const SERVICES: Service[] = [
     ctaHeading: "Book Your Custom Facial Appointment in Ankeny",
     ctaSub:
       "Ready to refresh your skin and achieve a healthy glow? Schedule your complimentary consultation today and discover the benefits of a customized facial treatment.",
-  },
-  {
-    slug: "diamond-glow-facial",
-    cat: "skincare",
-    name: "Diamond Glow Facial",
-    kw: "diamond glow facial des moines",
-    img: TREATMENT.facial,
-    tagline: "Exfoliate, extract and infuse — for an instant, lit-from-within glow.",
-    overview:
-      "The Diamond Glow Facial is a 3-in-1 resurfacing treatment that exfoliates, deeply cleanses and extracts impurities while simultaneously infusing nourishing serums into the skin. It's a relaxing, no-downtime facial that leaves your complexion brighter, smoother and instantly radiant.",
-    benefits: [
-      "Exfoliates dead skin cells",
-      "Deeply cleanses and extracts pores",
-      "Infuses professional-grade serums",
-      "Improves hydration and radiance",
-      "Smooths skin texture",
-      "Supports healthier-looking skin",
-      "Suitable for many skin types",
-      "Little to no downtime",
-    ],
-    expect: [
-      "Your Consultation: we'll assess your skin concerns and select the most appropriate treatment approach and serum options based on your goals.",
-      "The Treatment: during treatment, the DiamondGlow device exfoliates the skin, removes debris from pores, and delivers customized serums designed to target your specific concerns.",
-      "Results & Aftercare: many patients notice brighter, smoother, and more hydrated skin immediately following treatment. Regular treatments can help support ongoing skin health and maintenance.",
-    ],
-    faqs: [
-      {
-        q: "What is DiamondGlow used for?",
-        a: "DiamondGlow is commonly used to improve skin texture, hydration, congestion, dullness, and overall skin radiance.",
-      },
-      {
-        q: "Is there any downtime after a DiamondGlow Facial?",
-        a: "Most patients experience little to no downtime and can typically return to normal activities immediately following treatment.",
-      },
-      {
-        q: "How often should I get a DiamondGlow Facial?",
-        a: "Many patients schedule treatments every 4 to 6 weeks to maintain healthy, glowing skin.",
-      },
-      {
-        q: "Is DiamondGlow suitable for sensitive skin?",
-        a: "DiamondGlow can often be customized for different skin types and concerns. We'll evaluate your skin during your consultation.",
-      },
-      {
-        q: "How much does a DiamondGlow Facial cost in Ankeny?",
-        a: "Pricing varies depending on your treatment plan. You'll receive a personalized quote during your consultation.",
-      },
-      {
-        q: "Who performs DiamondGlow treatments at Aesthetic Collective?",
-        a: "DiamondGlow treatments are performed by experienced skincare professionals who tailor every treatment to your skin's needs.",
-      },
-    ],
-    related: ["custom-facials", "dermaplaning", "medical-microneedling"],
-    metaTitle: "DiamondGlow Facial in Ankeny, IA | Aesthetic Collective",
-    metaDescription:
-      "Reveal brighter, smoother skin with a DiamondGlow Facial in Ankeny. Exfoliate, extract, and infuse in one treatment. Book today.",
-    subhead:
-      "Refresh your skin with DiamondGlow, an advanced facial treatment that exfoliates, extracts, and infuses professional-grade serums for healthier, more radiant-looking skin.",
-    whatIsTitle: "What Is a DiamondGlow Facial?",
-    whatIs: [
-      "DiamondGlow is a non-invasive skin resurfacing treatment that combines exfoliation, extraction, and serum infusion in a single procedure. Using a diamond-tipped wand, the treatment removes dead skin cells, clears pores, and delivers targeted skincare solutions directly into the skin.",
-      "Unlike traditional facials, DiamondGlow is designed to improve skin health while providing immediate visible results with little to no downtime.",
-    ],
-    subTreatmentsTitle: "Skin Concerns DiamondGlow Can Address",
-    subTreatments: [
-      { name: "Dull Skin & Uneven Tone", desc: "Reveal brighter, more radiant skin by removing surface buildup and improving overall skin clarity." },
-      { name: "Dry & Dehydrated Skin", desc: "Infuse the skin with professional-grade serums that support hydration and skin barrier health." },
-      { name: "Congested Pores", desc: "Help remove impurities and buildup that contribute to clogged pores and rough texture." },
-      { name: "Fine Lines & Texture", desc: "Improve skin smoothness and overall texture while supporting a healthier-looking complexion." },
-    ],
-    benefitsTitle: "Benefits of DiamondGlow Facial",
-    whyChooseTitle: "Why Choose Aesthetic Collective for DiamondGlow Facial in Ankeny?",
-    whyChoose: [
-      "Our providers customize every DiamondGlow treatment based on your skin type, concerns, and skincare goals. We focus on creating personalized treatment plans that help patients achieve healthier, more radiant skin with natural-looking results.",
-    ],
-    pricing: [
-      "DiamondGlow pricing varies depending on your treatment plan and skincare goals. During your complimentary consultation, we'll provide personalized recommendations and transparent pricing.",
-    ],
-    hubBlurb:
-      "Exfoliates, extracts, and infuses serum in a single treatment for an immediate, visible glow.",
-    catBlurb:
-      "DiamondGlow combines exfoliation, extraction, and serum infusion in a single treatment to improve skin clarity, hydration, and radiance. Many patients notice an immediate glow following treatment.",
-    ctaHeading: "Book Your DiamondGlow Facial Appointment in Ankeny",
-    ctaSub:
-      "Ready to achieve brighter, smoother, and healthier-looking skin? Schedule your complimentary consultation today and discover the benefits of DiamondGlow.",
   },
   {
     slug: "medical-microneedling",
