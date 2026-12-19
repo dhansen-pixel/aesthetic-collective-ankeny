@@ -59,7 +59,7 @@ export function websiteSchema() {
 }
 
 // Clinical treatments → MedicalProcedure; non-clinical (facials etc.) → Service.
-const NON_CLINICAL_SLUGS = new Set(["custom-facials", "diamond-glow-facial", "dermaplaning"]);
+const NON_CLINICAL_SLUGS = new Set(["custom-facials", "dermaplaning"]);
 
 export function isClinical(s: Service): boolean {
   return !NON_CLINICAL_SLUGS.has(s.slug);

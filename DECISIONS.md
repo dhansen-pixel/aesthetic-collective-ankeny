@@ -90,12 +90,12 @@ Each entry: **Date · Decision · Reasoning · Alternatives · Impact.**
 - **Impact:** Unified booking UX. **Caveat:** Boulevard gates the overlay by
   allowed domain — the live domain must be whitelisted in their dashboard.
 
-### 2026-06-05 · Rename PRF/PRP & PRP-Microneedling; remove IV; add Diamond Glow
+### 2026-06-05 · Rename PRF/PRP & PRP-Microneedling; remove IV
 - **Decision:** "PRF & PRP" → **Rejuvenation Therapies** and "PRP Microneedling"
   → **Medical Microneedling** (scrub PRF/PRP from visible copy); remove **IV
-  Therapy** entirely; add **Diamond Glow Facial**. 301-redirect old slugs.
+  Therapy** entirely. 301-redirect old slugs.
 - **Reasoning:** Client requirement — Google Ads (PPC) flags PRF/PRP terms,
-  risking account suspension; they don't offer IV. Diamond Glow is a real service.
+  risking account suspension; they don't offer IV.
 - **Alternatives:** Keep names and risk PPC; leave dead pages (SEO 404s).
 - **Impact:** Safer PPC, accurate menu. Redirects preserve SEO equity. Data-driven
   sitemap auto-updated.
