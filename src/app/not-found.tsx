@@ -34,6 +34,7 @@ function ComingSoonNotFound() {
   const pages = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
+    { href: "/faq", label: "FAQ" },
     { href: "/services", label: "Services" },
     ...PRELAUNCH_SERVICES.map((service) => ({
       href: `/services/${service.id}`,

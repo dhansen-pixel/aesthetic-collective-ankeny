@@ -3,8 +3,8 @@
 // ┌──────────────────────────────────────────────────────────────────────┐
 // │  SITE_STATUS = "coming-soon"  → Coming Soon home, plus /services,      │
 // │                                 one page per home-preview service,     │
-// │                                 and /about. Unknown URLs 404.          │
-// │                                 /contact 308 to /. /faq, /team, and    │
+// │                                 /about, and /faq. Unknown URLs 404.    │
+// │                                 /contact 308 to /. /team and           │
 // │                                 /opening-list 308 to homepage anchors. │
 // │  SITE_STATUS = "open"         → the full site (home, about, services,  │
 // │                                 providers, contact/location)           │

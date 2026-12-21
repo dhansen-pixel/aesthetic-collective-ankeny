@@ -1,9 +1,9 @@
 // proxy.ts — the Coming Soon gate (Next 16 "proxy", formerly middleware).
 //
 // While SITE_STATUS is "coming-soon" (src/lib/site-config.ts):
-// - /, /about, /services, the home-preview service pages,
+// - /, /about, /faq, /services, the home-preview service pages,
 //   /services/medical-weight-loss, and the public guides stay public
-// - /contact, /faq, /team, and /opening-list permanently redirect
+// - /contact, /team, and /opening-list permanently redirect
 //   (308) to the homepage or the matching section on it
 // - every other matched URL is rewritten to a missing path so Next returns
 //   not-found.tsx with a real 404 (the browser URL does not change)
@@ -20,7 +20,6 @@ import { IS_OPEN } from "@/lib/site-config";
 const COMING_SOON_REDIRECTS: Record<string, string> = {
   // The address is in the homepage hero; there is no #contact section.
   "/contact": "/",
-  "/faq": "/#faq",
   "/opening-list": "/#opening-list",
   "/team": "/#team",
 };
