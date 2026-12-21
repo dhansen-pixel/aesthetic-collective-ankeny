@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMeta({
   title: "Our Providers in Ankeny, IA | Aesthetic Collective",
   titleAbsolute: true,
   description:
-    "Meet the nurse injectors and licensed estheticians at Aesthetic Collective Ankeny — credentials, specialties, and bios.",
+    "Meet the medical director, nurse injectors, and licensed esthetician at Aesthetic Collective Ankeny — credentials, specialties, and bios.",
   canonical: "/team",
 });
 

@@ -191,6 +191,7 @@ export const TEAM_PHOTO = {
   sarah: "west-des-moines-med-spa-team-member-portrait",
   // Client-uploaded 2026-11-22; source is 427×640, so delivery upscales slightly.
   jaclyn: "Jaclyn_Campioni_jftakp",
+  cassidy: "cassidy-cox_hjntzn",
 } as const;
 
 // The About-page hero portrait of Dr. Darya Hansen (founder) — the original

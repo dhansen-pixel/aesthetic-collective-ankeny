@@ -2,7 +2,7 @@
 //
 // Facts are limited to what the Ankeny and West Des Moines sites already publish:
 //   - https://www.ac-ankeny.com/ (third location, Spring 2027, Ankeny address,
-//     planned services, first names joining from West Des Moines)
+//     planned services, opening team)
 //   - https://aestheticcollectives.com/about (founder, West Des Moines address
 //     and phone, Facebook)
 // No Ankeny phone, hours, prices, laser services, reviews, results, or a
@@ -10,7 +10,7 @@
 // about page's published name line, not an Ankeny provider listing.
 
 import "server-only";
-import { PRELAUNCH_SERVICES } from "./prelaunch";
+import { OPENING_TEAM_SENTENCE, PRELAUNCH_SERVICES } from "./prelaunch";
 import { breadcrumbSchema, medicalBusinessEntity, websiteSchema, MEDBIZ_ID } from "./schema";
 import { NAP, SITE_URL } from "./site";
 import { LAUNCH, OPENING, WDM } from "./site-config";
@@ -39,9 +39,8 @@ export const ANKENY_HEADING = "Planned for Ankeny";
 /** Same sentence the Ankeny homepage already shows. */
 export const ANKENY_INTRO = `Aesthetic Collective is opening its third location in Ankeny, Iowa — ${OPENING}. There is no exact opening date.`;
 
-/** First names only, matching the Ankeny homepage. No credentials or bios. */
-export const TEAM_SENTENCE =
-  "Allie, Diana, Jaclyn, and Mia are joining from Aesthetic Collective West Des Moines.";
+/** Same sentence the Ankeny homepage and /faq already show. */
+export const TEAM_SENTENCE = OPENING_TEAM_SENTENCE;
 
 export const SERVICES_LINK_LABEL = "Services planned for Ankeny";
 

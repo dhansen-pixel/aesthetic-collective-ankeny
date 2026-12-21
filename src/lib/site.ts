@@ -1147,13 +1147,26 @@ export type TeamMember = {
 };
 
 /**
- * Ankeny team. Roles confirmed by the client (Nov 2026): Allie Arthur and Diana
- * Cavan — injectors; Jaclyn Campioni — esthetician; Mia Mattingly — Client
- * Coordinator. Bios + photos are reused from the West Des Moines site. Allie's
- * and Jaclyn's bios omit laser and HydraFacial, which Ankeny will not offer.
+ * Ankeny team. Cassidy Cox, ARNP — Medical Director & Nurse Practitioner
+ * Injector (details provided for this site). Roles confirmed by the client
+ * (Nov 2026): Allie Arthur and Diana Cavan — injectors; Jaclyn Campioni —
+ * esthetician; Mia Mattingly — Client Coordinator. Allie, Diana, and Jaclyn
+ * bios + photos are reused from the West Des Moines site. Allie's and
+ * Jaclyn's bios omit laser and HydraFacial, which Ankeny will not offer.
  * TODO: Mia's headshot + bio.
  */
 export const TEAM: TeamMember[] = [
+  {
+    slug: "cassidy-cox",
+    name: "Cassidy Cox",
+    credentials: "ARNP",
+    role: "Medical Director & Nurse Practitioner Injector",
+    group: "Leadership",
+    photo: TEAM_PHOTO.cassidy,
+    instagram: "https://www.instagram.com/injector_cassidy/",
+    bio: "With six years of acute-care nursing, most recently in the operating room, Cassidy is a board-certified nurse practitioner who brings a fresh passion for aesthetics and functional medicine. She's dedicated to a personalized experience built on precision, detail and facial harmony.",
+    tags: ["Injectables", "Facial Balancing", "Functional Medicine"],
+  },
   {
     slug: "allie-arthur",
     name: "Allie Arthur",

@@ -42,6 +42,7 @@ const TAG_LINKS: Record<string, string> = {
   Skincare: "/services/skincare",
   Acne: "/services/skincare",
   "Weight Loss": "/services/functional-medicine",
+  "Functional Medicine": "/services/functional-medicine",
 };
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
