@@ -12,7 +12,7 @@
 
 import { cld } from "./cloudinary";
 import { PRELAUNCH_SERVICES, PRELAUNCH_TEAM, prelaunchDisplayName, prelaunchFaqs } from "./prelaunch";
-import { FAQ, NAP, Service, SITE_URL, TeamMember } from "./site";
+import { FAQ, NAP, Service, SITE_URL, TEAM, TeamMember } from "./site";
 import { LAUNCH } from "./site-config";
 
 export const MEDBIZ_ID = `${SITE_URL}/#medspa`;
@@ -149,6 +149,14 @@ export function faqSchema(faqs: FAQ[]) {
   };
 }
 
+const PORTRAIT = { w: 800, h: 1000, crop: "fill", gravity: "face" } as const;
+
+/** Absolute image URL. Files in /public are not Cloudinary public ids. */
+function schemaImage(publicId: string): string {
+  if (publicId.startsWith("/")) return `${SITE_URL}${publicId}`;
+  return cld(publicId, PORTRAIT);
+}
+
 /** Person node for a provider — only fields that are filled in (no TODO text). */
 export function personSchema(m: TeamMember) {
   const isTodo = (v: string) => v.startsWith("TODO");
@@ -160,6 +168,7 @@ export function personSchema(m: TeamMember) {
     ...(m.credentials ? { honorificSuffix: m.credentials } : {}),
     ...(!isTodo(m.role) ? { jobTitle: m.role } : {}),
     ...(!isTodo(m.bio) ? { description: m.bio } : {}),
+    ...(m.photo ? { image: schemaImage(m.photo) } : {}),
     worksFor: bizRef(),
     ...(m.instagram ? { sameAs: [m.instagram] } : {}),
   };
@@ -231,9 +240,7 @@ export function prelaunchJsonLd(): string {
     ...(m.credentials ? { honorificSuffix: m.credentials } : {}),
     ...(m.role ? { jobTitle: m.role } : {}),
     ...(m.bio ? { description: m.bio } : {}),
-    ...(m.photoId
-      ? { image: cld(m.photoId, { w: 800, h: 1000, crop: "fill", gravity: "face" }) }
-      : {}),
+    ...(m.photoId ? { image: schemaImage(m.photoId) } : {}),
     ...(m.instagram ? { sameAs: [m.instagram] } : {}),
     worksFor: bizRef(),
   }));
@@ -281,3 +288,31 @@ function assertPrelaunchFaqPage() {
 }
 
 assertPrelaunchFaqPage();
+
+/** Cassidy and Jaclyn use local studio files. Other portraits stay on Cloudinary. */
+function assertLocalHeadshots() {
+  const graph = JSON.parse(prelaunchJsonLd())["@graph"] as { image?: string }[];
+  const images = graph.flatMap((node) => (node.image ? [node.image] : []));
+  for (const file of ["/team/cassidy-cox.jpg", "/team/jaclyn-campioni.jpg"]) {
+    if (!images.includes(`${SITE_URL}${file}`)) {
+      throw new Error(`Coming-soon JSON-LD image must be ${SITE_URL}${file}`);
+    }
+  }
+  if (images.some((image) => image.startsWith("/"))) {
+    throw new Error("JSON-LD images must be absolute URLs");
+  }
+  for (const slug of ["cassidy-cox", "jaclyn-campioni"]) {
+    const member = TEAM.find((person) => person.slug === slug);
+    if (!member?.photo.startsWith("/team/")) throw new Error(`${slug} photo must live in /team`);
+    const image = (personSchema(member) as { image?: string }).image;
+    if (image !== `${SITE_URL}${member.photo}`) {
+      throw new Error(`${slug} Person image must be ${SITE_URL}${member.photo}`);
+    }
+  }
+  const allie = images.find((image) => image.endsWith("/west-des-moines-med-spa-team-member"));
+  if (!allie?.startsWith("https://res.cloudinary.com/")) {
+    throw new Error("Allie's portrait must stay on Cloudinary");
+  }
+}
+
+assertLocalHeadshots();

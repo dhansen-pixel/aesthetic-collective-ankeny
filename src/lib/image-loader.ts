@@ -18,12 +18,15 @@ type LoaderProps = {
 
 export default function cloudinaryLoader({ src, width, quality }: LoaderProps): string {
   if (src.startsWith(FACE_CROP_PREFIX)) {
-    const id = src.slice(FACE_CROP_PREFIX.length).replace(/^\/+/, "");
+    const id = src.slice(FACE_CROP_PREFIX.length);
+    // Studio files in /public are not Cloudinary public ids.
+    if (id.startsWith("/")) return id;
+    const bare = id.replace(/^\/+/, "");
     const w = Math.min(width, FACE_CROP_MAX_WIDTH);
     const h = Math.round(w * FACE_CROP_RATIO);
     // q_auto matches cld() for these portraits. A numeric next/image quality
     // would swap the file the page already delivers.
-    return `${BASE}/f_auto,q_auto,c_fill,g_face,w_${w},h_${h}/${id}`;
+    return `${BASE}/f_auto,q_auto,c_fill,g_face,w_${w},h_${h}/${bare}`;
   }
 
   // Local assets live in /public (logos) and SVGs aren't delivered via

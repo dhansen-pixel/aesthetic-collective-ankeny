@@ -5,8 +5,9 @@
 //
 // Service names are the Ankeny list for this phase: no laser category. Dysport
 // appears only in the sentence "we don't carry Dysport". The only price is
-// medical weight loss. Allie, Diana, and Jaclyn credentials, titles, bios, and
-// photo ids are copied from the West Des Moines repo
+// medical weight loss. Allie, Diana, and Jaclyn credentials, titles, and bios
+// are copied from the West Des Moines repo. Allie's and Diana's photo ids are
+// too; Jaclyn's portrait is the local studio file.
 // (michaelforreal/aesthetic-collective):
 //   - src/lib/site.ts — TEAM entries allie-arthur, diana-cavan, jaclyn-campioni
 //   - src/lib/cloudinary.ts — TEAM_PHOTO.allie, TEAM_PHOTO.diana, TEAM_PHOTO.jaclyn
@@ -14,7 +15,7 @@
 // Allie's and Jaclyn's specialty sentences omit laser and HydraFacial.
 // Cassidy Cox is listed with the Ankeny details provided for this site:
 // full name, ARNP, Medical Director & Nurse Practitioner Injector, bio,
-// photo cassidy-cox_hjntzn, Instagram, and specialties.
+// photo /team/cassidy-cox.jpg, Instagram, and specialties.
 
 import { TEAM_PHOTO } from "./cloudinary";
 import { NAP, SITE_URL } from "./site";

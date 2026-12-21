@@ -19,6 +19,11 @@ export const OG_CARD_PLACE_LINE = "OPENING SPRING 2027 · ANKENY, IOWA";
 /** Alt text for the branded card: the photo plus the place line burned into it. */
 export const OG_IMAGE_ALT = `Aesthetic Collective photo labeled ${OG_CARD_PLACE_LINE}`;
 
+/** A file in /public. Delivery helpers must not prepend the Cloudinary host. */
+function isPublicFile(publicId: string): boolean {
+  return publicId.startsWith("/");
+}
+
 /**
  * Branded Open Graph / link-unfurl card (1200×630): the photo filled edge to
  * edge with an ink-colored brand band along the bottom ("AESTHETIC COLLECTIVE"
@@ -27,6 +32,7 @@ export const OG_IMAGE_ALT = `Aesthetic Collective photo labeled ${OG_CARD_PLACE_
  * card from its own photo with no pre-rendered assets.
  */
 export function cldOgCard(publicId: string): string {
+  if (isPublicFile(publicId)) return publicId;
   // Commas/slashes in overlay text must be DOUBLE-encoded (%252C) — a
   // single-encoded %2C decodes to "," and breaks Cloudinary's URL parsing.
   const enc = (s: string) => encodeURIComponent(s).replace(/%2C/g, "%252C").replace(/%2F/g, "%252F");
@@ -60,12 +66,25 @@ export function cld(
   publicId: string,
   opts: { w?: number; h?: number; crop?: string; gravity?: string } = {}
 ): string {
+  if (isPublicFile(publicId)) return publicId;
   const { w, h, crop = "fill", gravity = "auto" } = opts;
   const parts = ["f_auto", "q_auto", `c_${crop}`];
   if (crop === "fill" || crop === "thumb") parts.push(`g_${gravity}`);
   if (w) parts.push(`w_${w}`);
   if (h) parts.push(`h_${h}`);
   return `${IMG_BASE}/${parts.join(",")}/${publicId}`;
+}
+
+/**
+ * Cloudinary delivery URL for next/image srcset (slash-separated transforms,
+ * so a comma cannot split the candidate). A root-relative id is a file in
+ * /public and is returned unchanged.
+ */
+export function cldDelivery(publicId: string, width: number, quality?: number): string {
+  if (isPublicFile(publicId)) return publicId;
+  const q = quality ? `q_${quality}` : "q_auto";
+  const id = publicId.replace(/^\/+/, "");
+  return `${IMG_BASE}/f_auto/${q}/c_limit/w_${width}/${id}`;
 }
 
 /**
@@ -107,6 +126,7 @@ export function cldVideoPoster(
  * unfurl. Used by the /lp/* landing pages; the site-wide default is OG_IMAGE_URL.
  */
 export function cldOg(publicId: string, bg = "BA9A88"): string {
+  if (isPublicFile(publicId)) return publicId;
   return `${IMG_BASE}/f_jpg,q_auto:good,c_pad,b_rgb:${bg},w_1200,h_630/${publicId}`;
 }
 
@@ -189,10 +209,20 @@ export const TEAM_PHOTO = {
   madison: "Madison_Werden",
   chloe: "chloe_youzde",
   sarah: "west-des-moines-med-spa-team-member-portrait",
-  // Client-uploaded 2026-11-22; source is 427×640, so delivery upscales slightly.
-  jaclyn: "Jaclyn_Campioni_jftakp",
-  cassidy: "cassidy-cox_hjntzn",
+  // Owner-approved cream/white studio portraits served from /public/team.
+  jaclyn: "/team/jaclyn-campioni.jpg",
+  cassidy: "/team/cassidy-cox.jpg",
 } as const;
+
+// Local portraits stay root-relative. Cloudinary ids still get a delivery URL.
+for (const id of [TEAM_PHOTO.cassidy, TEAM_PHOTO.jaclyn]) {
+  if (cld(id) !== id || cldDelivery(id, 640) !== id || cldOgCard(id) !== id) {
+    throw new Error(`Local team photo must bypass Cloudinary: ${id}`);
+  }
+}
+if (!cld(TEAM_PHOTO.allie).startsWith(`${IMG_BASE}/`)) {
+  throw new Error("Cloudinary team photos must still use the delivery host");
+}
 
 // The About-page hero portrait of Dr. Darya Hansen (founder) — the original
 // "dr-darya-hansen" headshot. Kept separate from her team-slider photo
