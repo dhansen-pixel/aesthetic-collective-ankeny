@@ -11,7 +11,7 @@
 //   • Schema text comes from the same strings the page renders.
 
 import { cld } from "./cloudinary";
-import { PRELAUNCH_SERVICES, PRELAUNCH_TEAM, prelaunchFaqs } from "./prelaunch";
+import { PRELAUNCH_SERVICES, PRELAUNCH_TEAM, prelaunchDisplayName, prelaunchFaqs } from "./prelaunch";
 import { FAQ, NAP, Service, SITE_URL, TeamMember } from "./site";
 import { LAUNCH } from "./site-config";
 
@@ -221,19 +221,20 @@ export function jsonLd(...nodes: object[]): string {
 /**
  * Coming-soon home graph: the existing MedicalBusiness, plus employees and
  * makesOffer drawn only from the pre-launch page. Offers carry no price.
- * Person fields are omitted when the West Des Moines profile doesn't have them.
+ * Person fields are omitted when the published profile doesn't have them.
  */
 export function prelaunchJsonLd(): string {
   const people = PRELAUNCH_TEAM.map((m) => ({
     "@type": "Person",
     "@id": `${SITE_URL}/#${m.id}`,
-    name: m.firstName,
+    name: prelaunchDisplayName(m),
     ...(m.credentials ? { honorificSuffix: m.credentials } : {}),
     ...(m.role ? { jobTitle: m.role } : {}),
     ...(m.bio ? { description: m.bio } : {}),
     ...(m.photoId
       ? { image: cld(m.photoId, { w: 800, h: 1000, crop: "fill", gravity: "face" }) }
       : {}),
+    ...(m.instagram ? { sameAs: [m.instagram] } : {}),
     worksFor: bizRef(),
   }));
 

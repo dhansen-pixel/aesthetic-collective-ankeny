@@ -20,7 +20,9 @@ import {
   PRELAUNCH_LIP_FILLER_URL,
   PRELAUNCH_MWL_URL,
   PRELAUNCH_OPENING_LIST_URL,
+  OPENING_TEAM_SENTENCE,
   PRELAUNCH_TEAM,
+  prelaunchDisplayName,
   prelaunchFaqs,
 } from "@/lib/prelaunch";
 import { NAP } from "@/lib/site";
@@ -35,10 +37,16 @@ const sectionPad: CSSProperties = {
 
 const faqLink: CSSProperties = { color: "var(--ac-navy)" };
 
-/** Name, credentials, and role already shown on the card. No last names. */
+function instagramHandle(url: string) {
+  const handle = url.replace(/\/+$/, "").split("/").pop();
+  return handle ? `@${handle}` : url;
+}
+
+/** Name, credentials, and role already shown on the card. */
 function portraitAlt(person: (typeof PRELAUNCH_TEAM)[number]) {
+  const name = prelaunchDisplayName(person);
   const detail = [person.credentials, person.role].filter(Boolean).join(", ");
-  return detail ? `Portrait of ${person.firstName}, ${detail}` : `Portrait of ${person.firstName}`;
+  return detail ? `Portrait of ${name}, ${detail}` : `Portrait of ${name}`;
 }
 
 /**
@@ -217,7 +225,7 @@ export function ComingSoon() {
             </h2>
             <Rule />
             <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
-              Allie, Diana, Jaclyn, and Mia are joining from Aesthetic Collective West Des Moines.
+              {OPENING_TEAM_SENTENCE}
             </p>
           </div>
           <div className="ac-prelaunch-team">
@@ -232,7 +240,7 @@ export function ComingSoon() {
                 ) : null}
                 <div style={{ padding: "20px 22px 24px", display: "flex", flexDirection: "column", gap: 8 }}>
                   <h3 style={{ font: "var(--ac-h4)", color: "var(--ac-ink)", margin: 0 }}>
-                    {person.firstName}
+                    {prelaunchDisplayName(person)}
                     {person.credentials ? (
                       <span style={{ font: "600 13px/1 var(--ac-font)", color: "var(--ac-tan-text)", letterSpacing: ".5px" }}>
                         {" "}
@@ -244,7 +252,7 @@ export function ComingSoon() {
                     <p
                       style={{
                         font: "600 11px/1.4 var(--ac-font)",
-                        letterSpacing: "0.3em",
+                        letterSpacing: person.role.length > 24 ? "0.12em" : "0.3em",
                         textTransform: "uppercase",
                         color: "var(--ac-muted)",
                         margin: 0,
@@ -255,6 +263,21 @@ export function ComingSoon() {
                   ) : null}
                   {person.bio ? (
                     <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: "6px 0 0" }}>{person.bio}</p>
+                  ) : null}
+                  {person.tags && person.tags.length > 0 ? (
+                    <p style={{ font: "var(--ac-small)", color: "var(--ac-muted)", margin: "4px 0 0" }}>
+                      {person.tags.join(" · ")}
+                    </p>
+                  ) : null}
+                  {person.instagram ? (
+                    <a
+                      href={person.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ font: "var(--ac-small)", color: "var(--ac-navy)", textDecoration: "underline", textUnderlineOffset: 3 }}
+                    >
+                      {instagramHandle(person.instagram)}
+                    </a>
                   ) : null}
                 </div>
               </article>

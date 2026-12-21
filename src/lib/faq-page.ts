@@ -3,11 +3,16 @@
 // Facts are limited to what the Ankeny site already publishes: Coming Soon,
 // Spring 2027, the Ankeny address, the opening list, West Des Moines in the
 // meantime, virtual medical weight loss, planned services, and the opening
-// team first names. No April date, no laser services, no Diamond Glow, no
+// opening team. No April date, no laser services, no Diamond Glow, no
 // Plano or Texas, and no price other than medical weight loss.
 
 import "server-only";
-import { MEDICAL_WEIGHT_LOSS_PRICE, PRELAUNCH_MWL_URL, PRELAUNCH_OPENING_LIST_URL } from "./prelaunch";
+import {
+  MEDICAL_WEIGHT_LOSS_PRICE,
+  OPENING_TEAM_SENTENCE,
+  PRELAUNCH_MWL_URL,
+  PRELAUNCH_OPENING_LIST_URL,
+} from "./prelaunch";
 import { breadcrumbSchema, faqSchema, jsonLd } from "./schema";
 import { NAP, SITE_URL, type FAQ } from "./site";
 import { OPENING, WDM } from "./site-config";
@@ -62,7 +67,7 @@ export function ankenyFaqs(): FAQ[] {
     },
     {
       q: "Who is on the Ankeny opening team?",
-      a: "Allie, Diana, Jaclyn, and Mia are joining from Aesthetic Collective West Des Moines.",
+      a: OPENING_TEAM_SENTENCE,
     },
   ];
 }
@@ -158,11 +163,14 @@ function assertFaqPage() {
   }
 
   const team = requireFaq(faqs, "Who is on the Ankeny opening team?");
-  for (const name of ["Allie", "Diana", "Jaclyn", "Mia"]) {
+  for (const name of ["Cassidy Cox", "ARNP", "Medical Director & Nurse Practitioner Injector", "Allie", "Diana", "Jaclyn", "Mia"]) {
     if (!team.a.includes(name)) throw new Error(`Team FAQ must name ${name}`);
   }
   if (!team.a.includes("West Des Moines")) {
-    throw new Error("Team FAQ must say the opening team is from West Des Moines");
+    throw new Error("Team FAQ must say Allie, Diana, Jaclyn, and Mia are from West Des Moines");
+  }
+  if (team.a !== OPENING_TEAM_SENTENCE) {
+    throw new Error("Team FAQ must use the shared opening-team sentence");
   }
 
   const blob = [FAQ_TITLE, FAQ_H1, FAQ_META_DESCRIPTION, FAQ_INTRO, ...faqs.flatMap((faq) => [faq.q, faq.a])].join(

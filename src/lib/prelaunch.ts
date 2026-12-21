@@ -5,12 +5,16 @@
 //
 // Service names are the Ankeny list for this phase: no laser category. Dysport
 // appears only in the sentence "we don't carry Dysport". The only price is
-// medical weight loss. Team credentials, titles, bios, and photo ids are
-// copied from the West Des Moines repo (michaelforreal/aesthetic-collective):
+// medical weight loss. Allie, Diana, and Jaclyn credentials, titles, bios, and
+// photo ids are copied from the West Des Moines repo
+// (michaelforreal/aesthetic-collective):
 //   - src/lib/site.ts — TEAM entries allie-arthur, diana-cavan, jaclyn-campioni
 //   - src/lib/cloudinary.ts — TEAM_PHOTO.allie, TEAM_PHOTO.diana, TEAM_PHOTO.jaclyn
 // Mia does not appear in that repo, so this page shows her first name only.
 // Allie's and Jaclyn's specialty sentences omit laser and HydraFacial.
+// Cassidy Cox is listed with the Ankeny details provided for this site:
+// full name, ARNP, Medical Director & Nurse Practitioner Injector, bio,
+// photo cassidy-cox_hjntzn, Instagram, and specialties.
 
 import { TEAM_PHOTO } from "./cloudinary";
 import { NAP, SITE_URL } from "./site";
@@ -87,17 +91,40 @@ export const STANDALONE_PRELAUNCH_PAGES: readonly { id: string; name: string }[]
 
 export type PrelaunchPerson = {
   id: string;
-  /** Shown on the page. Last names are not displayed. */
+  /** Shown on the page. Last names are not displayed unless `name` is set. */
   firstName: string;
-  /** Present only when the West Des Moines profile includes it. */
+  /** Full name, when the Ankeny listing uses it. */
+  name?: string;
+  /** Present only when the published profile includes it. */
   credentials?: string;
   role?: string;
   bio?: string;
-  /** Cloudinary public id, only when the West Des Moines profile has a photo. */
+  /** Cloudinary public id, only when a published photo exists. */
   photoId?: string;
+  instagram?: string;
+  tags?: readonly string[];
 };
 
+/** Shared opening-team sentence for the homepage, About, and /faq. */
+export const OPENING_TEAM_SENTENCE =
+  "Cassidy Cox, ARNP, is Medical Director & Nurse Practitioner Injector. Allie, Diana, Jaclyn, and Mia are joining from Aesthetic Collective West Des Moines.";
+
+export function prelaunchDisplayName(person: PrelaunchPerson): string {
+  return person.name ?? person.firstName;
+}
+
 export const PRELAUNCH_TEAM: readonly PrelaunchPerson[] = [
+  {
+    id: "cassidy",
+    firstName: "Cassidy",
+    name: "Cassidy Cox",
+    credentials: "ARNP",
+    role: "Medical Director & Nurse Practitioner Injector",
+    photoId: TEAM_PHOTO.cassidy,
+    instagram: "https://www.instagram.com/injector_cassidy/",
+    tags: ["Injectables", "Facial Balancing", "Functional Medicine"],
+    bio: "With six years of acute-care nursing, most recently in the operating room, Cassidy is a board-certified nurse practitioner who brings a fresh passion for aesthetics and functional medicine. She's dedicated to a personalized experience built on precision, detail and facial harmony.",
+  },
   {
     id: "allie",
     firstName: "Allie",
