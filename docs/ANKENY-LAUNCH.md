@@ -14,7 +14,7 @@
 - **Mia Mattingly, Client Coordinator** (`src/lib/site.ts`, TEAM): headshot (coming
   later — the brand mark shows until then) and a short bio.
 - **Cassidy Cox, ARNP**: Medical Director & Nurse Practitioner Injector. Bio,
-  photo (`cassidy-cox_hjntzn`), Instagram (`@injector_cassidy`), and specialties
+  photo (`/team/cassidy-cox.jpg`), Instagram (`@injector_cassidy`), and specialties
   (Injectables, Facial Balancing, Functional Medicine) are on the coming-soon
   team section, About, `/faq`, and `llms.txt`.
 - **Providers**: roles confirmed (Allie + Diana injectors, Jaclyn esthetician). Their

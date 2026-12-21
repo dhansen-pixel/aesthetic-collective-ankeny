@@ -9,7 +9,7 @@
 // against `metadataBase` (SITE_URL) set in the root layout.
 
 import type { Metadata } from "next";
-import { NAP } from "./site";
+import { NAP, SITE_URL } from "./site";
 import { OG_IMAGE_ALT, OG_IMAGE_URL } from "./cloudinary";
 
 export type PageMetaInput = {
@@ -49,7 +49,11 @@ export function pageMeta({
 }: PageMetaInput): Metadata {
   const ogT = ogTitle ?? (titleAbsolute ? title : `${title} | ${NAP.name}`);
   const ogD = ogDescription ?? description;
-  const card = { url: image, width: 1200, height: 630, alt: imageAlt };
+  // Root-relative files (studio headshots in /public) are not Cloudinary cards.
+  const imageUrl = image.startsWith("/") ? `${SITE_URL}${image}` : image;
+  const card = image.startsWith("/")
+    ? { url: imageUrl, alt: imageAlt }
+    : { url: imageUrl, width: 1200, height: 630, alt: imageAlt };
   return {
     title: titleAbsolute ? { absolute: title } : title,
     description,

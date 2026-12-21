@@ -61,9 +61,11 @@ export function FacePortrait({
   alt: string;
   style?: React.CSSProperties;
 }) {
+  // /public portraits are already cropped. The g_face prefix is only for Cloudinary ids.
+  const src = publicId.startsWith("/") ? publicId : `${FACE_CROP_PREFIX}${publicId}`;
   return (
     <Image
-      src={`${FACE_CROP_PREFIX}${publicId}`}
+      src={src}
       alt={alt}
       width={480}
       height={570}

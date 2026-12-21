@@ -60,6 +60,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       : desc,
     canonical: `/team/${m.slug}`,
     image: m.photo ? cldOgCard(m.photo) : OG_IMAGE_URL,
+    imageAlt: m.photo?.startsWith("/")
+      ? `${m.name}, ${m.credentials || m.role} at Aesthetic Collective Ankeny`
+      : undefined,
   });
 }
 
