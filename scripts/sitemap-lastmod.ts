@@ -192,6 +192,14 @@ function dateFor(path: string): string | null {
     return latest([fileDate("src/app/about/page.tsx"), fileDate("src/lib/about-page.ts")]);
   }
 
+  if (path === "/faq") {
+    return latest([
+      fileDate("src/app/faq/page.tsx"),
+      fileDate("src/lib/faq-page.ts"),
+      fileDate("src/components/FaqAnkeny.tsx"),
+    ]);
+  }
+
   const guideCopy: Record<string, string> = {
     [NEUROMODULATOR_GUIDE_PATH]: "src/lib/neuromodulator-guide.ts",
     [BOTOX_DURATION_GUIDE_PATH]: "src/lib/botox-duration-guide.ts",

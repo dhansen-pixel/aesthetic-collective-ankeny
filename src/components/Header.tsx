@@ -23,6 +23,7 @@ import { BookButton } from "./BookButton";
 const NAV_LINKS: { label: string; href: string; menu?: "services" | "locations" }[] = [
   { label: "Services", href: "/services", menu: "services" },
   { label: "About", href: "/about" },
+  { label: "FAQ", href: "/faq" },
   { label: "Providers", href: "/team" },
   { label: "Contact & Location", href: "/contact" },
 ];

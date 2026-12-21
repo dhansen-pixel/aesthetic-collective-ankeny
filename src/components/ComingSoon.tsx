@@ -144,11 +144,12 @@ export function ComingSoon() {
           <nav aria-label="Primary" className="ac-prelaunch-jump">
             <Link href="/about">About</Link>
             <Link href="/services">Services</Link>
+            <Link href="/faq">FAQ</Link>
           </nav>
           <nav aria-label="On this page" className="ac-prelaunch-jump">
             <a href="#opening-list">Opening list</a>
             <a href="#team">Team</a>
-            <a href="#faq">FAQ</a>
+            <Link href="/faq">FAQ</Link>
           </nav>
         </div>
       </section>
@@ -270,6 +271,11 @@ export function ComingSoon() {
               <TwoLine text="Questions" />
             </h2>
             <Rule />
+            <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
+              <Link href="/faq" style={{ color: "var(--ac-navy)" }}>
+                Read the Ankeny pre-launch FAQ
+              </Link>
+            </p>
           </div>
           <div>
             {faqs.map((faq, i) => (
@@ -343,6 +349,7 @@ export function ComingSoon() {
         <nav aria-label="Footer" className="ac-prelaunch-jump" style={{ justifyContent: "center" }}>
           <Link href="/about">About</Link>
           <Link href="/services">Services</Link>
+          <Link href="/faq">FAQ</Link>
         </nav>
         <p style={{ margin: "8px 0 0" }}>© 2026 Aesthetic Collective · Ankeny, IA</p>
       </footer>

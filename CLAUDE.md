@@ -13,9 +13,9 @@ were deliberately NOT carried over.
 - coming-soon: `/` renders `ComingSoon`. `/services`, one page per service in
  the home preview (`/services/<id>`), `/services/medical-weight-loss`
  (available now through virtual appointments; the Ankeny office opens Spring 2027),
- `/about`, and the guides stay public. Unknown URLs return 404 (`src/app/not-found.tsx`).
- `/faq`, `/team`, `/contact`, and `/opening-list` permanently redirect (308)
- to the homepage and its anchors. Sitemap lists `/`, `/about`, `/services`,
+ `/about`, `/faq`, and the guides stay public. Unknown URLs return 404 (`src/app/not-found.tsx`).
+ `/team`, `/contact`, and `/opening-list` permanently redirect (308)
+ to the homepage and its anchors. Sitemap lists `/`, `/about`, `/faq`, `/services`,
  those service pages, `/services/medical-weight-loss`, and the guides
  `/guides/botox-vs-xeomin-vs-jeuveau-vs-daxxify` and `/guides/how-long-does-botox-last`.
  Indexable (no noindex).

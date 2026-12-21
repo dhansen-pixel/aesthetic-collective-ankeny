@@ -285,6 +285,9 @@ function AboutFrame({ children }: { children: ReactNode }) {
             <Link href={ABOUT_PATH} style={navLink} aria-current="page">
               About
             </Link>
+            <Link href="/faq" style={navLink}>
+              FAQ
+            </Link>
             <Link href="/#opening-list" style={navLink}>
               Opening list
             </Link>
@@ -322,6 +325,12 @@ function AboutFrame({ children }: { children: ReactNode }) {
           </Link>
           <Link href="/services" style={navLink}>
             Services
+          </Link>
+          <Link href="/about" style={navLink}>
+            About
+          </Link>
+          <Link href="/faq" style={navLink}>
+            FAQ
           </Link>
         </nav>
         <p style={{ margin: "8px 0 0" }}>© 2026 Aesthetic Collective · Ankeny, IA</p>

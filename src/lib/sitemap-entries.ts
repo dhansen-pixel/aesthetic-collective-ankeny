@@ -15,9 +15,9 @@ export type SitemapEntry = {
   priority: number;
 };
 
-// Coming Soon: home, /about, the pre-opening service pages, medical weight
-// loss, and the guides. Open: the full site, including /about and the
-// guides. /llms.txt is a text file, not a page, so it is not listed.
+// Coming Soon: home, /about, /faq, the pre-opening service pages, medical
+// weight loss, and the guides. Open: the full site, including /about, /faq,
+// and the guides. /llms.txt is a text file, not a page, so it is not listed.
 export function sitemapEntries(isOpen: boolean): SitemapEntry[] {
   const guides: SitemapEntry[] = [NEUROMODULATOR_GUIDE_PATH, BOTOX_DURATION_GUIDE_PATH].map(
     (path) => ({
@@ -30,6 +30,7 @@ export function sitemapEntries(isOpen: boolean): SitemapEntry[] {
     return [
       { path: "/", changefreq: "weekly", priority: 1.0 },
       { path: "/about", changefreq: "monthly", priority: 0.6 },
+      { path: "/faq", changefreq: "monthly", priority: 0.6 },
       { path: "/services", changefreq: "monthly", priority: 0.8 },
       ...PRELAUNCH_SERVICES.map(
         (service): SitemapEntry => ({
@@ -52,6 +53,7 @@ export function sitemapEntries(isOpen: boolean): SitemapEntry[] {
   const core: SitemapEntry[] = [
     { path: "/", changefreq: "weekly", priority: 1.0 },
     { path: "/about", changefreq: "monthly", priority: 0.7 },
+    { path: "/faq", changefreq: "monthly", priority: 0.6 },
     { path: "/services", changefreq: "monthly", priority: 0.9 },
     { path: "/contact", changefreq: "monthly", priority: 0.8 },
   ];
@@ -80,6 +82,7 @@ export function sitemapEntries(isOpen: boolean): SitemapEntry[] {
 export const COMING_SOON_SITEMAP_PATHS: readonly string[] = [
   "/",
   "/about",
+  "/faq",
   "/services",
   ...PRELAUNCH_SERVICES.map((service) => `/services/${service.id}`),
   ...STANDALONE_PRELAUNCH_PAGES.map((page) => `/services/${page.id}`),

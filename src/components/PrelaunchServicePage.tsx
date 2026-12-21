@@ -153,6 +153,9 @@ export function PrelaunchFrame({ children }: { children: ReactNode }) {
             <Link href="/about" style={navLink}>
               About
             </Link>
+            <Link href="/faq" style={navLink}>
+              FAQ
+            </Link>
             <Link href="#opening-list" style={navLink}>
               Opening list
             </Link>
@@ -173,6 +176,20 @@ export function PrelaunchFrame({ children }: { children: ReactNode }) {
           padding: "26px var(--ac-gutter)",
         }}
       >
+        <nav aria-label="Footer" style={{ display: "flex", justifyContent: "center", gap: 18, flexWrap: "wrap", marginBottom: 8 }}>
+          <Link href="/" style={navLink}>
+            Home
+          </Link>
+          <Link href="/services" style={navLink}>
+            Services
+          </Link>
+          <Link href="/about" style={navLink}>
+            About
+          </Link>
+          <Link href="/faq" style={navLink}>
+            FAQ
+          </Link>
+        </nav>
         © 2026 Aesthetic Collective · Ankeny, IA
       </footer>
     </>
