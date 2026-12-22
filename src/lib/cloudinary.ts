@@ -201,7 +201,6 @@ export const TEAM_PHOTO = {
   madi: "west-des-moines-med-spa-team-member-13",
   amanda: "west-des-moines-med-spa-team-member-15",
   diana: "young-woman-smiling-med-spa-team",
-  allie: "west-des-moines-med-spa-team-member",
   morgan: "west-des-moines-med-spa-team-member-22",
   abby: "west-des-moines-med-spa-team-member-2",
   kellee: "west-des-moines-med-spa-team-member-5",
@@ -210,17 +209,18 @@ export const TEAM_PHOTO = {
   chloe: "chloe_youzde",
   sarah: "west-des-moines-med-spa-team-member-portrait",
   // Owner-approved cream/white studio portraits served from /public/team.
+  allie: "/team/allie-arthur.jpg",
   jaclyn: "/team/jaclyn-campioni.jpg",
   cassidy: "/team/cassidy-cox.jpg",
 } as const;
 
 // Local portraits stay root-relative. Cloudinary ids still get a delivery URL.
-for (const id of [TEAM_PHOTO.cassidy, TEAM_PHOTO.jaclyn]) {
+for (const id of [TEAM_PHOTO.cassidy, TEAM_PHOTO.allie, TEAM_PHOTO.jaclyn]) {
   if (cld(id) !== id || cldDelivery(id, 640) !== id || cldOgCard(id) !== id) {
     throw new Error(`Local team photo must bypass Cloudinary: ${id}`);
   }
 }
-if (!cld(TEAM_PHOTO.allie).startsWith(`${IMG_BASE}/`)) {
+if (!cld(TEAM_PHOTO.diana).startsWith(`${IMG_BASE}/`)) {
   throw new Error("Cloudinary team photos must still use the delivery host");
 }
 
