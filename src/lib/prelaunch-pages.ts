@@ -96,6 +96,8 @@ type PageCopy = {
 const MEDICAL_WEIGHT_LOSS_COST_QUESTION = "How much does medical weight loss cost?";
 const PRELAUNCH_FACIALS_URL = `${SITE_URL}/services/facials`;
 const PRELAUNCH_FILLERS_URL = `${SITE_URL}/services/fillers`;
+const PRELAUNCH_WELLNESS_URL = `${SITE_URL}/services/wellness`;
+const PRELAUNCH_FAQ_URL = `${SITE_URL}/faq`;
 
 const COPY: Record<string, PageCopy> = {
   injectables: {
@@ -448,38 +450,101 @@ const COPY: Record<string, PageCopy> = {
     related: ["injectables", "fillers"],
   },
   wellness: {
-    title: "Functional Medicine in Ankeny | Aesthetic Collective",
-    metaDescription: `Hormone therapy and medical weight loss are planned at Aesthetic Collective Ankeny. Opening ${OPENING}. Join the list or book West Des Moines.`,
+    title: "Functional Medicine in Ankeny, IA | Aesthetic Collective",
+    metaDescription: `Hormone therapy is planned in Ankeny for ${OPENING}. Virtual medical weight loss is available now. Join the list or book West Des Moines.`,
+    quickAnswer: `Functional medicine and wellness planned for Ankeny are hormone therapy and medical weight loss. The West Des Moines functional medicine page describes hormone therapy as customized from symptoms, health history, and laboratory testing, and medical weight loss as a physician-guided program. Hormone therapy at the Ankeny office is planned for ${OPENING}. Medical weight loss is available now through virtual appointments. Coming ${OPENING} at ${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}. There is no exact opening date.`,
     about: [
       "Functional medicine and wellness planned for Ankeny are hormone therapy and medical weight loss. Both are medical conversations. A licensed provider decides whether either is appropriate.",
-      "This page does not name medications, and it does not promise a change in how you feel or in your weight.",
+      "The West Des Moines functional medicine page describes functional medicine as focusing on identifying underlying factors that may be affecting energy, metabolism, hormone balance, and overall well-being. This Ankeny page uses that description. It does not add a service that is not on the Ankeny list.",
+      `Hormone therapy at the Ankeny office is planned for ${OPENING}. Medical weight loss is available now through virtual appointments. This page does not name medications, and it does not promise a change in how you feel or in your weight.`,
     ],
     who: [
-      "These visits are for adults who want to talk with a provider about hormones or weight. They are not for everyone, and they are not emergency care. This page is general information, not medical advice.",
+      "These visits are for adults who want to talk with a provider about hormones or weight. The West Des Moines functional medicine page says individuals experiencing symptoms that may be associated with hormonal changes, or who want a consultation about weight management, may benefit from a consultation. They are not for everyone, and they are not emergency care. This page is general information, not medical advice.",
     ],
     expect: [
-      "The visit is a medical conversation about your history and goals. A provider decides whether hormone therapy or medical weight loss is appropriate. This page does not describe a protocol.",
+      "The West Des Moines hormone therapy page says the visit starts with a review of symptoms, health history, lifestyle factors, and wellness goals to determine whether hormone therapy may be appropriate. Laboratory testing may be part of that evaluation.",
+      "The West Des Moines medical weight loss page says the visit starts with a review of health history, lifestyle, weight management goals, and any factors that may be affecting progress. A provider decides whether hormone therapy or medical weight loss is appropriate. This page does not describe a protocol.",
     ],
     options: [
       {
         name: "Hormone Therapy",
-        text: "Hormone therapy is a visit about hormones. Any medication would be decided by a provider. None are named here.",
+        text: `The West Des Moines hormone therapy page describes hormone therapy as customized based on symptoms, health history, and laboratory testing. Any medication would be decided by a provider. None are named here. Hormone therapy at the Ankeny office is planned for ${OPENING}.`,
       },
       {
         name: "Medical Weight Loss",
-        text: "Medical weight loss is a visit about weight with a provider. This page does not name a medication or an amount of weight.",
+        text: "The West Des Moines medical weight loss page describes medical weight loss as a physician-guided approach that goes beyond diet and exercise alone. This page does not name a medication or an amount of weight. Medical weight loss is available now through virtual appointments.",
         href: "/services/medical-weight-loss",
       },
     ],
+    comparison: {
+      heading: "How they compare",
+      intro: [
+        "These two services are planned for Ankeny. The lines below follow the matching West Des Moines pages. A provider decides which, if either, is appropriate.",
+      ],
+      columns: ["Service", "What the West Des Moines page says"],
+      rows: [
+        {
+          cells: [
+            "Hormone Therapy",
+            "Customized based on symptoms, health history, and laboratory testing. The visit covers symptoms, health history, lifestyle factors, and wellness goals.",
+          ],
+        },
+        {
+          cells: [
+            "Medical Weight Loss",
+            "A physician-guided approach to weight management that goes beyond diet and exercise alone. Programs are tailored to health history, lifestyle, goals, and individual needs.",
+          ],
+        },
+      ],
+    },
     faqs: [
-      when("hormone therapy and medical weight loss"),
+      {
+        q: "When will hormone therapy be available in Ankeny?",
+        a: `Coming ${OPENING}. There is no exact opening date. Join the opening list: ${PRELAUNCH_OPENING_LIST_URL}.`,
+      },
+      {
+        q: "Is hormone therapy available before the Ankeny office opens?",
+        a: `No. Hormone therapy at the Ankeny office is planned for ${OPENING}. There is no exact opening date. Medical weight loss is a separate service and is available now through virtual appointments: ${PRELAUNCH_MWL_URL}. Until Ankeny opens, you can also book at West Des Moines: ${WDM.bookUrl} or call ${WDM.phone}. That phone number is West Des Moines, not Ankeny.`,
+      },
+      {
+        q: "When will medical weight loss be available?",
+        a: `Medical weight loss is available now through virtual appointments: ${PRELAUNCH_MWL_URL}. ${MEDICAL_WEIGHT_LOSS_PRICE}. The Ankeny office opens ${OPENING}. There is no exact opening date.`,
+      },
       {
         q: "What wellness services are planned?",
-        a: "Hormone therapy and medical weight loss.",
+        a: "Hormone Therapy and Medical Weight Loss.",
+      },
+      {
+        q: "What is functional medicine?",
+        a: "The West Des Moines functional medicine page says functional medicine focuses on identifying and addressing underlying factors that may contribute to health concerns rather than simply managing symptoms. A provider decides whether hormone therapy or medical weight loss is appropriate. This page is general information, not medical advice.",
+      },
+      {
+        q: "What is hormone therapy?",
+        a: `The West Des Moines hormone therapy page describes hormone therapy as customized based on symptoms, health history, and laboratory testing. Hormone levels naturally change over time and may contribute to symptoms such as fatigue, low energy, mood changes, sleep concerns, weight fluctuations, and reduced libido. A provider decides whether hormone therapy is appropriate. Hormone therapy at the Ankeny office is planned for ${OPENING}. This page does not name medications.`,
+      },
+      {
+        q: "What is medical weight loss?",
+        a: `The West Des Moines medical weight loss page describes medical weight loss as a physician-guided approach to weight management that goes beyond diet and exercise alone. Programs there are tailored to health history, lifestyle, goals, and individual needs. The Ankeny page is ${PRELAUNCH_MWL_URL}. This page does not name a medication or an amount of weight.`,
+      },
+      {
+        q: "Is hormone therapy the same as medical weight loss?",
+        a: `No. Hormone therapy is a visit about hormones. Medical weight loss is a visit about weight with a provider. Both are planned for Ankeny. Medical weight loss is available now through virtual appointments: ${PRELAUNCH_MWL_URL}. Hormone therapy at the Ankeny office is planned for ${OPENING}.`,
       },
       {
         q: "Are medications listed on this page?",
         a: "No. A provider would discuss any medication at a visit. None are named here.",
+      },
+      {
+        q: "Where will Ankeny wellness visits be?",
+        a: `${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}. Coming ${OPENING}. There is no exact opening date. Medical weight loss is available now through virtual appointments.`,
+      },
+      {
+        q: "How do I join the opening list?",
+        a: `Join the opening list: ${PRELAUNCH_OPENING_LIST_URL}. Coming ${OPENING}. There is no exact opening date and no Ankeny booking link.`,
+      },
+      {
+        q: "Where can I read other Ankeny pre-launch answers?",
+        a: `The Ankeny FAQ page is ${PRELAUNCH_FAQ_URL}. It covers the opening window, the Ankeny address, the opening list, West Des Moines visits, and virtual medical weight loss.`,
       },
       bookNow(),
     ],
@@ -798,6 +863,56 @@ function assertClean(label: string, text: string) {
       if (!facialsLine.includes(required)) throw new Error(`llms.txt facials line is missing: ${required}`);
     }
   }
+  if (label === "wellness") {
+    const address = `${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}`;
+    if (!text.includes(address) || !text.includes(`Coming ${OPENING}`) || !text.includes("no exact opening date")) {
+      throw new Error('wellness must keep the Spring 2027 opening, the Ankeny address, and "no exact opening date"');
+    }
+    for (const name of ["Hormone Therapy", "Medical Weight Loss"]) {
+      if (!text.includes(name)) throw new Error(`wellness copy must name ${name}`);
+    }
+    if (!text.includes("West Des Moines functional medicine page") || !text.includes("West Des Moines hormone therapy page")) {
+      throw new Error("wellness must attribute general facts to the West Des Moines functional medicine pages");
+    }
+    if (!text.includes("available now through virtual appointments")) {
+      throw new Error("wellness must say medical weight loss is available now through virtual appointments");
+    }
+    if (!text.includes("Hormone therapy at the Ankeny office is planned")) {
+      throw new Error("wellness must keep hormone therapy planned for the Ankeny office opening");
+    }
+    if (text.split(MEDICAL_WEIGHT_LOSS_PRICE).length - 1 !== 1) {
+      throw new Error("wellness must mention the medical weight loss price once");
+    }
+    if (!text.includes(PRELAUNCH_MWL_URL)) {
+      throw new Error("wellness FAQ must link the medical weight loss page");
+    }
+    if (!text.includes(PRELAUNCH_FAQ_URL)) {
+      throw new Error("wellness FAQ must link the FAQ page");
+    }
+    if (!text.includes(PRELAUNCH_OPENING_LIST_URL)) {
+      throw new Error("wellness FAQ must link the opening list");
+    }
+    if (!text.includes(WDM.bookUrl) || !text.includes(WDM.phone) || !text.includes("West Des Moines, not Ankeny")) {
+      throw new Error("wellness FAQ must send booking to West Des Moines");
+    }
+    for (const name of ["GLP-1", "semaglutide", "tirzepatide", "testosterone", "estrogen", "HRT", "BHRT"]) {
+      if (text.includes(name)) throw new Error(`wellness must not name ${name}`);
+    }
+    scanned = scanned.split(MEDICAL_WEIGHT_LOSS_PRICE).join("");
+    const llms = readFileSync(join(process.cwd(), "public/llms.txt"), "utf8");
+    const wellnessLine = llms.split("\n").find((line) => line.startsWith(`- ${PRELAUNCH_WELLNESS_URL}`));
+    if (!wellnessLine) throw new Error("llms.txt is missing the wellness line");
+    for (const required of [
+      "Hormone Therapy",
+      "Medical Weight Loss",
+      "virtual appointments",
+      PRELAUNCH_MWL_URL,
+      PRELAUNCH_FAQ_URL,
+      PRELAUNCH_OPENING_LIST_URL,
+    ]) {
+      if (!wellnessLine.includes(required)) throw new Error(`llms.txt wellness line is missing: ${required}`);
+    }
+  }
   for (const pattern of BANNED) {
     if (pattern.test(scanned)) {
       throw new Error(`Prelaunch copy for ${label} matches ${pattern}`);
@@ -897,6 +1012,20 @@ function buildOne(
     if (!rows[1].cells[1].includes("VAMP") || !rows[1].cells[1].includes("PDRN")) {
       throw new Error("facials comparison must keep VAMP and PDRN on the medical microneedling row");
     }
+  } else if (id === "wellness") {
+    if (!copy.quickAnswer || !copy.comparison) {
+      throw new Error("wellness needs a quick answer and a comparison table");
+    }
+    const { columns, rows } = copy.comparison;
+    if (columns.length !== 2 || columns.join("|") !== "Service|What the West Des Moines page says") {
+      throw new Error("wellness comparison columns must be Service and What the West Des Moines page says");
+    }
+    const services = ["Hormone Therapy", "Medical Weight Loss"];
+    if (rows.length !== services.length) throw new Error("wellness comparison must list the two planned services in order");
+    rows.forEach((row, i) => {
+      if (row.cells.length !== columns.length) throw new Error(`wellness comparison row ${i} has the wrong number of cells`);
+      if (row.cells[0] !== services[i]) throw new Error(`wellness comparison row ${i} must be ${services[i]}`);
+    });
   } else if (copy.quickAnswer || copy.comparison) {
     throw new Error(`${id} cannot set a quick answer or comparison`);
   }
