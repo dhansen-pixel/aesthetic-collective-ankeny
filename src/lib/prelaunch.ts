@@ -6,8 +6,8 @@
 // Service names are the Ankeny list for this phase: no laser category. Dysport
 // appears only in the sentence "we don't carry Dysport". The only price is
 // medical weight loss. Allie, Diana, and Jaclyn credentials, titles, and bios
-// are copied from the West Des Moines repo. Allie's and Diana's photo ids are
-// too; Jaclyn's portrait is the local studio file.
+// are copied from the West Des Moines repo. Diana's photo id is too; Allie's
+// and Jaclyn's portraits are the local studio files.
 // (michaelforreal/aesthetic-collective):
 //   - src/lib/site.ts — TEAM entries allie-arthur, diana-cavan, jaclyn-campioni
 //   - src/lib/cloudinary.ts — TEAM_PHOTO.allie, TEAM_PHOTO.diana, TEAM_PHOTO.jaclyn

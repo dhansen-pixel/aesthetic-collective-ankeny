@@ -19,7 +19,8 @@
   team section, About, `/faq`, and `llms.txt`.
 - **Providers**: roles confirmed (Allie + Diana injectors, Jaclyn esthetician). Their
   bios are verbatim WDM bios; Allie's and Jaclyn's mention laser services, which
-  Ankeny won't offer — edit if you want Ankeny-specific bios.
+  Ankeny won't offer — edit if you want Ankeny-specific bios. Allie's and
+  Jaclyn's portraits are `/team/allie-arthur.jpg` and `/team/jaclyn-campioni.jpg`.
 - **Medical reviewer**: WDM service pages say "Medically reviewed by <Medical
   Director>". Who should it be for Ankeny? (Line is omitted until confirmed.)
 - **Claims in the copied WDM service copy** (kept verbatim, please confirm for
