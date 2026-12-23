@@ -77,6 +77,7 @@ const FAQ_LINKS: readonly { text: string; href: string; external?: boolean }[] =
   { text: `${SITE_URL}/services/fillers`, href: "/services/fillers" },
   { text: `${SITE_URL}/services/facials`, href: "/services/facials" },
   { text: PRELAUNCH_MICRONEEDLING_URL, href: "/services/medical-microneedling" },
+  { text: `${SITE_URL}/faq`, href: "/faq" },
 ].sort((a, b) => b.text.length - a.text.length);
 
 function FaqAnswer({ text }: { text: string }) {
