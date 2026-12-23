@@ -32,7 +32,7 @@ export type TagDef = { name: string; description: string; group: string };
 export const TAG_TAXONOMY: TagDef[] = [
   // Injectables
   { name: "botox", group: "injectables", description: "Does this clearly show a Botox neurotoxin injection, vial, or branding?" },
-  { name: "dysport", group: "injectables", description: "Does this clearly show Dysport neurotoxin product or branding?" },
+  { name: "neuromodulator", group: "injectables", description: "Does this clearly show a neuromodulator product or branding?" },
   { name: "xeomin", group: "injectables", description: "Does this clearly show Xeomin neurotoxin product or branding?" },
   { name: "daxxify", group: "injectables", description: "Does this clearly show Daxxify neurotoxin product or branding?" },
   { name: "lip-filler", group: "injectables", description: "Does this show a lip filler injection or lip enhancement treatment?" },

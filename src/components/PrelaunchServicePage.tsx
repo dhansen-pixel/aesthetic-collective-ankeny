@@ -17,6 +17,7 @@ import {
   standaloneIndexCards,
   wdmServiceSeeLabel,
   type PrelaunchComparison,
+  type PrelaunchOpeningCta,
   type PrelaunchPage,
   type PrelaunchQuickFacts,
   type PrelaunchWalkthrough,
@@ -28,6 +29,7 @@ import {
   PRELAUNCH_DURATION_GUIDE_URL,
   PRELAUNCH_INJECTABLES_URL,
   PRELAUNCH_LIP_FILLER_URL,
+  PRELAUNCH_MICRONEEDLING_URL,
   PRELAUNCH_MWL_URL,
   PRELAUNCH_OPENING_LIST_URL,
   PRELAUNCH_SERVICES,
@@ -74,6 +76,7 @@ const FAQ_LINKS: readonly { text: string; href: string; external?: boolean }[] =
   { text: PRELAUNCH_INJECTABLES_URL, href: "/services/injectables" },
   { text: `${SITE_URL}/services/fillers`, href: "/services/fillers" },
   { text: `${SITE_URL}/services/facials`, href: "/services/facials" },
+  { text: PRELAUNCH_MICRONEEDLING_URL, href: "/services/medical-microneedling" },
   { text: `${SITE_URL}/faq`, href: "/faq" },
 ].sort((a, b) => b.text.length - a.text.length);
 
@@ -282,6 +285,28 @@ function QuickAnswer({ text }: { text: string }) {
   );
 }
 
+function OpeningCta({ cta }: { cta: PrelaunchOpeningCta }) {
+  return (
+    <section
+      aria-label={cta.heading}
+      style={{
+        background: "var(--ac-cream)",
+        borderLeft: "4px solid var(--ac-gold)",
+        padding: "18px 20px",
+        display: "flex",
+        flexDirection: "column",
+        gap: 8,
+        maxWidth: 720,
+      }}
+    >
+      <Eyebrow>{cta.heading}</Eyebrow>
+      <div style={{ font: "var(--ac-body-f)", color: "var(--ac-ink)" }}>
+        <FaqAnswer text={cta.text} />
+      </div>
+    </section>
+  );
+}
+
 function QuickFacts({ facts }: { facts: PrelaunchQuickFacts }) {
   return (
     <section
@@ -438,7 +463,7 @@ function WestDesMoinesSection({ service }: { service?: PrelaunchPage }) {
           </Btn>
           <a href={`tel:${WDM.phoneRaw}`} className="ac-btn ac-btn--outline">
             <Phone size={16} strokeWidth={1.8} style={{ marginRight: 8 }} />
-            {WDM.phone}
+            West Des Moines {WDM.phone}
           </a>
         </div>
       </div>
@@ -568,6 +593,7 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
               )}
               <AddressLine />
               {page.quickFacts ? <QuickFacts facts={page.quickFacts} /> : null}
+              {page.openingCta ? <OpeningCta cta={page.openingCta} /> : null}
               {page.quickAnswer ? <QuickAnswer text={page.quickAnswer} /> : null}
             </div>
 

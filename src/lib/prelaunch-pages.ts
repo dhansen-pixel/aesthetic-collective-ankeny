@@ -19,6 +19,7 @@ import {
   PRELAUNCH_DURATION_GUIDE_URL,
   PRELAUNCH_INJECTABLES_URL,
   PRELAUNCH_LIP_FILLER_URL,
+  PRELAUNCH_MICRONEEDLING_URL,
   PRELAUNCH_MWL_URL,
   PRELAUNCH_OPENING_LIST_URL,
   PRELAUNCH_SERVICES,
@@ -46,6 +47,11 @@ export type PrelaunchWalkthrough = {
   steps: readonly { name: string; text: string }[];
 };
 
+export type PrelaunchOpeningCta = {
+  heading: string;
+  text: string;
+};
+
 export type PrelaunchPage = {
   slug: string;
   name: string;
@@ -64,6 +70,8 @@ export type PrelaunchPage = {
   quickFacts?: PrelaunchQuickFacts;
   /** Step-by-step section. Visible text only; FAQ schema stays on `faqs`. */
   walkthrough?: PrelaunchWalkthrough;
+  /** Top-of-page opening and West Des Moines booking block. */
+  openingCta?: PrelaunchOpeningCta;
   /** Category-and-role table. Cells are visible text, with no extra schema. */
   comparison?: PrelaunchComparison;
   /** Short line for the /services index. Home preview cards do not use this. */
@@ -102,6 +110,7 @@ type PageCopy = {
   quickAnswer?: string;
   quickFacts?: PrelaunchQuickFacts;
   walkthrough?: PrelaunchWalkthrough;
+  openingCta?: PrelaunchOpeningCta;
   comparison?: PrelaunchComparison;
   /** Shown on /services for standalone pages only. */
   indexDescription?: string;
@@ -114,8 +123,11 @@ type PageCopy = {
 const MEDICAL_WEIGHT_LOSS_COST_QUESTION = "How much does medical weight loss cost?";
 const MEDICAL_WEIGHT_LOSS_FACTS_HEADING = "Quick Facts / At a Glance";
 const MEDICAL_WEIGHT_LOSS_WALKTHROUGH_HEADING = "How virtual appointments work for Ankeny patients";
+const OPENING_CTA_HEADING = `Opening ${OPENING} in Ankeny — book now at our West Des Moines studio`;
 const PRELAUNCH_FACIALS_URL = `${SITE_URL}/services/facials`;
 const PRELAUNCH_FILLERS_URL = `${SITE_URL}/services/fillers`;
+const ANKENY_ADDRESS = `${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}`;
+const OPENING_CTA_TEXT = `Coming ${OPENING} at ${ANKENY_ADDRESS}. There is no exact opening date and no Ankeny booking link. Book at West Des Moines: ${WDM.bookUrl} or call ${WDM.phone}. That phone number is West Des Moines, not Ankeny.`;
 const PRELAUNCH_WELLNESS_URL = `${SITE_URL}/services/wellness`;
 const PRELAUNCH_FAQ_URL = `${SITE_URL}/faq`;
 
@@ -123,9 +135,31 @@ const COPY: Record<string, PageCopy> = {
   injectables: {
     title: "Botox & Injectables, Ankeny | Aesthetic Collective",
     metaDescription: `Botox, Xeomin, Daxxify, and Jeuveau are planned at Aesthetic Collective Ankeny. Opening ${OPENING}. Join the opening list or book West Des Moines.`,
+    quickFacts: {
+      heading: MEDICAL_WEIGHT_LOSS_FACTS_HEADING,
+      items: [
+        {
+          label: "Planned wrinkle relaxers",
+          text: "Botox, Xeomin, Daxxify, and Jeuveau. Botox is FDA-approved to temporarily improve the look of frown lines.",
+        },
+        {
+          label: "Ankeny office",
+          text: `Opening ${OPENING} at ${ANKENY_ADDRESS}. There is no exact opening date.`,
+        },
+        {
+          label: "Book now",
+          text: `Book at the West Des Moines studio: ${WDM.bookUrl} or call ${WDM.phone}. That phone number is West Des Moines, not Ankeny.`,
+        },
+      ],
+    },
+    openingCta: {
+      heading: OPENING_CTA_HEADING,
+      text: OPENING_CTA_TEXT,
+    },
     about: [
       "Neuromodulators planned for Ankeny include Botox, Xeomin, Daxxify, and Jeuveau. They are medications placed with a small needle into muscles that crease the skin when you frown, squint, or lift your eyebrows. Botox is FDA-approved to temporarily improve the look of frown lines.",
       "Xeomin, Jeuveau, and Daxxify are other FDA-approved neuromodulators planned as options for the same kind of visit. A provider would help choose among them.",
+      `These wrinkle relaxers are planned for the Ankeny office at ${ANKENY_ADDRESS}. Coming ${OPENING}. There is no exact opening date.`,
     ],
     who: [
       "This is for adults who want to ask about frown lines and other expression lines. It is not for everyone. A provider decides whether treatment is appropriate. This page is general information, not medical advice.",
@@ -151,6 +185,43 @@ const COPY: Record<string, PageCopy> = {
         text: "Jeuveau is an FDA-approved neuromodulator planned as an option alongside Botox.",
       },
     ],
+    comparison: {
+      heading: "How they compare",
+      intro: [
+        "These four neuromodulators are planned for Ankeny. The lines below follow the FDA prescribing information already used on this site. A provider decides which, if any, is appropriate.",
+      ],
+      columns: ["Product", "What the FDA label says", "Duration on this page"],
+      rows: [
+        {
+          cells: [
+            "Botox",
+            "Botox Cosmetic is FDA-approved to temporarily improve the look of frown lines.",
+            "The Botox Cosmetic prescribing information says the duration of effect for frown lines is approximately 3 to 4 months.",
+          ],
+        },
+        {
+          cells: [
+            "Xeomin",
+            "Xeomin is an FDA-approved neuromodulator planned as an option alongside Botox.",
+            "The Xeomin prescribing information says the typical duration of effect of each treatment is up to 12 to 16 weeks, and that this may vary by person.",
+          ],
+        },
+        {
+          cells: [
+            "Daxxify",
+            "Daxxify is an FDA-approved neuromodulator planned as an option alongside Botox.",
+            "This page does not say how long a Daxxify effect lasts.",
+          ],
+        },
+        {
+          cells: [
+            "Jeuveau",
+            "Jeuveau is FDA-approved to temporarily improve the look of frown lines in adults.",
+            "Jeuveau's prescribing information does not state a duration, so this page does not treat about 3 to 4 months as a Jeuveau label claim.",
+          ],
+        },
+      ],
+    },
     faqs: [
       {
         q: COMPLIMENTARY_CONSULT_QUESTION,
@@ -180,7 +251,10 @@ const COPY: Record<string, PageCopy> = {
         q: "What if I ask about a neuromodulator that is not Botox, Xeomin, Daxxify, or Jeuveau?",
         a: `The Ankeny list is those four, and ${DYSPORT_SENTENCE}.`,
       },
-      when("injectables"),
+      {
+        q: "When will injectables be available in Ankeny?",
+        a: `Coming ${OPENING}. There is no exact opening date. Join the opening list: ${PRELAUNCH_OPENING_LIST_URL}.`,
+      },
       {
         q: "Which injectables are planned?",
         a: "Botox, Xeomin, Daxxify, and Jeuveau.",
@@ -188,6 +262,18 @@ const COPY: Record<string, PageCopy> = {
       {
         q: "Is Botox FDA-approved?",
         a: "Botox is FDA-approved to temporarily improve the look of frown lines.",
+      },
+      {
+        q: "Where will Ankeny Botox and wrinkle relaxer visits be?",
+        a: `${ANKENY_ADDRESS}. Coming ${OPENING}. There is no exact opening date.`,
+      },
+      {
+        q: "How do I join the opening list?",
+        a: `Join the opening list: ${PRELAUNCH_OPENING_LIST_URL}. Coming ${OPENING}. There is no exact opening date and no Ankeny booking link.`,
+      },
+      {
+        q: "Are Botox and dermal fillers the same?",
+        a: `No. Botox, Xeomin, Daxxify, and Jeuveau are neuromodulators. They do not add volume. Dermal fillers are planned separately: ${PRELAUNCH_FILLERS_URL}.`,
       },
       {
         q: "Can I start medical weight loss before the Ankeny office opens?",
@@ -683,6 +769,111 @@ const COPY: Record<string, PageCopy> = {
     ],
     related: ["wellness"],
   },
+  "medical-microneedling": {
+    title: "Medical Microneedling, Ankeny | Aesthetic Collective",
+    metaDescription: `Medical microneedling with VAMP and PDRN is planned in Ankeny. Opening ${OPENING}. Join the opening list or book West Des Moines.`,
+    indexDescription: `Medical microneedling is planned for Ankeny. Opening ${OPENING}.`,
+    quickFacts: {
+      heading: MEDICAL_WEIGHT_LOSS_FACTS_HEADING,
+      items: [
+        {
+          label: "Planned treatment",
+          text: "Medical Microneedling. The West Des Moines medical microneedling page describes it as traditional microneedling combined with regenerative ingredients, including VAMP and PDRN.",
+        },
+        {
+          label: "Ankeny office",
+          text: `Opening ${OPENING} at ${ANKENY_ADDRESS}. There is no exact opening date.`,
+        },
+        {
+          label: "Book now",
+          text: `Book at the West Des Moines studio: ${WDM.bookUrl} or call ${WDM.phone}. That phone number is West Des Moines, not Ankeny.`,
+        },
+      ],
+    },
+    openingCta: {
+      heading: OPENING_CTA_HEADING,
+      text: OPENING_CTA_TEXT,
+    },
+    about: [
+      "Medical Microneedling is planned for Ankeny. The West Des Moines medical microneedling page describes Medical Microneedling as traditional microneedling combined with regenerative ingredients, including VAMP and PDRN. During treatment, controlled microchannels are created in the skin.",
+      "The same page says Medical Microneedling is often chosen by patients seeking a more advanced approach to skin renewal than traditional microneedling alone. A provider decides whether it is appropriate.",
+      `This treatment is planned for the Ankeny office at ${ANKENY_ADDRESS}. Coming ${OPENING}. There is no exact opening date.`,
+    ],
+    who: [
+      "This is for adults who want to ask about skin texture, hydration, or skin quality. It is not for everyone. A provider decides whether Medical Microneedling is appropriate. This page is general information, not medical advice.",
+    ],
+    expect: [
+      "The West Des Moines medical microneedling page says the visit starts with a consultation: the provider evaluates skin concerns, discusses goals, and determines whether Medical Microneedling is the right treatment.",
+      "That page says that after a topical numbing cream, microneedling is performed to create controlled microchannels in the skin. VAMP and PDRN are then incorporated into the treatment.",
+    ],
+    options: [
+      {
+        name: "Medical Microneedling",
+        text: "The West Des Moines medical microneedling page describes Medical Microneedling as traditional microneedling combined with regenerative ingredients, including VAMP and PDRN. Controlled microchannels are created in the skin.",
+      },
+      {
+        name: "VAMP and PDRN",
+        text: "The West Des Moines medical microneedling page says VAMP and PDRN are regenerative ingredients used to support skin renewal, hydration, and overall skin quality as part of Medical Microneedling treatments.",
+      },
+    ],
+    comparison: {
+      heading: "How they compare",
+      intro: [
+        "Medical Microneedling is planned for Ankeny. The lines below follow the West Des Moines medical microneedling page. A provider decides whether it is appropriate.",
+      ],
+      columns: ["Treatment", "What the West Des Moines page says"],
+      rows: [
+        {
+          cells: [
+            "Traditional microneedling",
+            "Traditional microneedling focuses on collagen stimulation and skin renewal.",
+          ],
+        },
+        {
+          cells: [
+            "Medical Microneedling",
+            "Medical Microneedling enhances the treatment with regenerative ingredients such as VAMP and PDRN. Controlled microchannels are created in the skin.",
+          ],
+        },
+      ],
+    },
+    faqs: [
+      {
+        q: "When will medical microneedling be available in Ankeny?",
+        a: `Coming ${OPENING}. There is no exact opening date. Join the opening list: ${PRELAUNCH_OPENING_LIST_URL}.`,
+      },
+      {
+        q: "What is medical microneedling?",
+        a: "The West Des Moines medical microneedling page describes Medical Microneedling as traditional microneedling combined with regenerative ingredients, including VAMP and PDRN. During treatment, controlled microchannels are created in the skin. A provider decides whether it is appropriate. This page is general information, not medical advice.",
+      },
+      {
+        q: "What is the difference between microneedling and Medical Microneedling?",
+        a: "The West Des Moines medical microneedling page says traditional microneedling focuses on collagen stimulation and skin renewal. Medical Microneedling enhances the treatment with regenerative ingredients such as VAMP and PDRN.",
+      },
+      {
+        q: "What are VAMP and PDRN?",
+        a: "The West Des Moines medical microneedling page says VAMP and PDRN are advanced regenerative ingredients used to support skin renewal, hydration, and overall skin quality as part of Medical Microneedling treatments.",
+      },
+      {
+        q: "Is medical microneedling the same as a custom facial?",
+        a: `No. A custom facial is a personalized skincare visit. Medical microneedling uses controlled microchannels in the skin. Both are planned for Ankeny. The facials page is ${PRELAUNCH_FACIALS_URL}.`,
+      },
+      {
+        q: "Where will Ankeny medical microneedling visits be?",
+        a: `${ANKENY_ADDRESS}. Coming ${OPENING}. There is no exact opening date.`,
+      },
+      {
+        q: "How do I join the opening list?",
+        a: `Join the opening list: ${PRELAUNCH_OPENING_LIST_URL}. Coming ${OPENING}. There is no exact opening date and no Ankeny booking link.`,
+      },
+      {
+        q: "Are injectables the same as medical microneedling?",
+        a: `No. Medical microneedling is a skin treatment. Botox, Xeomin, Daxxify, and Jeuveau are neuromodulators. The injectables page is ${PRELAUNCH_INJECTABLES_URL}.`,
+      },
+      bookNow(),
+    ],
+    related: ["facials", "injectables"],
+  },
 };
 
 /**
@@ -692,6 +883,7 @@ const COPY: Record<string, PageCopy> = {
  */
 const WDM_SERVICE_HREF: Record<string, string> = {
   injectables: "https://aestheticcollectives.com/services/injectables/botox-dysport-xeomin",
+  "medical-microneedling": "https://aestheticcollectives.com/services/skincare/medical-microneedling",
   fillers: "https://aestheticcollectives.com/services/injectables/dermal-fillers",
   "lip-filler": "https://aestheticcollectives.com/services/injectables/lip-filler",
   facials: "https://aestheticcollectives.com/services/skincare",
@@ -723,6 +915,7 @@ const OPEN_REDIRECT: Record<string, string> = {
   facials: "/services/skincare",
   wellness: "/services/functional-medicine",
   "medical-weight-loss": "/services/functional-medicine/weight-loss",
+  "medical-microneedling": "/services/skincare/medical-microneedling",
 };
 
 export function openRedirectForSlug(slug: string): string | null {
@@ -832,6 +1025,36 @@ function assertClean(label: string, text: string) {
     if (!text.includes("does not say how long a Daxxify effect lasts")) {
       throw new Error("injectables must leave Daxxify duration unstated");
     }
+    if (!text.includes(MEDICAL_WEIGHT_LOSS_FACTS_HEADING) || !text.includes(OPENING_CTA_HEADING)) {
+      throw new Error("injectables must include Quick Facts and the opening booking block");
+    }
+    if (!text.includes(ANKENY_ADDRESS) || !text.includes(`Coming ${OPENING}`) || !text.includes("no exact opening date")) {
+      throw new Error("injectables must keep the Spring 2027 opening and the Ankeny address");
+    }
+    if (!text.includes(PRELAUNCH_OPENING_LIST_URL) || !text.includes(PRELAUNCH_FILLERS_URL)) {
+      throw new Error("injectables FAQ must link the opening list and dermal fillers");
+    }
+    if (!text.includes(WDM.bookUrl) || !text.includes(WDM.phone) || !text.includes("West Des Moines, not Ankeny")) {
+      throw new Error("injectables FAQ must send booking to West Des Moines");
+    }
+    const llmsInjectables = readFileSync(join(process.cwd(), "public/llms.txt"), "utf8");
+    const injectablesLine = llmsInjectables
+      .split("\n")
+      .find((line) => line.startsWith(`- ${PRELAUNCH_INJECTABLES_URL}`));
+    if (!injectablesLine) throw new Error("llms.txt is missing the injectables line");
+    for (const required of [
+      "Botox",
+      "Xeomin",
+      "Daxxify",
+      "Jeuveau",
+      ANKENY_ADDRESS,
+      `Opening ${OPENING}`,
+      PRELAUNCH_OPENING_LIST_URL,
+      WDM.bookUrl,
+      WDM.phone,
+    ]) {
+      if (!injectablesLine.includes(required)) throw new Error(`llms.txt injectables line is missing: ${required}`);
+    }
     scanned = scanned
       .split(MEDICAL_WEIGHT_LOSS_PRICE)
       .join("")
@@ -928,6 +1151,50 @@ function assertClean(label: string, text: string) {
       PRELAUNCH_OPENING_LIST_URL,
     ]) {
       if (!lipLine.includes(required)) throw new Error(`llms.txt lip filler line is missing: ${required}`);
+    }
+  }
+  if (label === "medical-microneedling") {
+    if (!text.includes(ANKENY_ADDRESS) || !text.includes(`Coming ${OPENING}`) || !text.includes("no exact opening date")) {
+      throw new Error("medical-microneedling must keep the Spring 2027 opening, the Ankeny address, and \"no exact opening date\"");
+    }
+    if (!text.includes("VAMP") || !text.includes("PDRN")) {
+      throw new Error("medical-microneedling must keep the West Des Moines VAMP and PDRN wording");
+    }
+    if (!text.includes("West Des Moines medical microneedling page")) {
+      throw new Error("medical-microneedling must attribute general facts to the West Des Moines medical microneedling page");
+    }
+    if (!text.includes(MEDICAL_WEIGHT_LOSS_FACTS_HEADING) || !text.includes(OPENING_CTA_HEADING)) {
+      throw new Error("medical-microneedling must include Quick Facts and the opening booking block");
+    }
+    if (!text.includes(PRELAUNCH_FACIALS_URL) || !text.includes(PRELAUNCH_INJECTABLES_URL)) {
+      throw new Error("medical-microneedling FAQ must link the facials and injectables pages");
+    }
+    if (!text.includes(PRELAUNCH_OPENING_LIST_URL)) {
+      throw new Error("medical-microneedling FAQ must link the opening list");
+    }
+    if (!text.includes(WDM.bookUrl) || !text.includes(WDM.phone) || !text.includes("West Des Moines, not Ankeny")) {
+      throw new Error("medical-microneedling FAQ must send booking to West Des Moines");
+    }
+    if (
+      /\b(healing|downtime|recovery)\b/i.test(text) ||
+      /\b(lasts|lasting)\b/i.test(text) ||
+      /\b\d+\s*(hour|hours|day|days|week|weeks|month|months|year|years)\b/i.test(text)
+    ) {
+      throw new Error("medical-microneedling must not state a duration or a healing timeline");
+    }
+    const llms = readFileSync(join(process.cwd(), "public/llms.txt"), "utf8");
+    const line = llms.split("\n").find((entry) => entry.startsWith(`- ${PRELAUNCH_MICRONEEDLING_URL}`));
+    if (!line) throw new Error("llms.txt is missing the medical microneedling line");
+    for (const required of [
+      "Medical Microneedling",
+      "VAMP",
+      "PDRN",
+      PRELAUNCH_FACIALS_URL,
+      PRELAUNCH_INJECTABLES_URL,
+      PRELAUNCH_OPENING_LIST_URL,
+      ANKENY_ADDRESS,
+    ]) {
+      if (!line.includes(required)) throw new Error(`llms.txt medical microneedling line is missing: ${required}`);
     }
   }
   if (label === "facials") {
@@ -1105,8 +1372,24 @@ function buildOne(
   } else if (copy.priceLine || copy.lead) {
     throw new Error(`${id} cannot set a price or a custom lead`);
   }
-  if (id !== "medical-weight-loss" && (copy.quickFacts || copy.walkthrough)) {
-    throw new Error(`${id} cannot set quick facts or a walkthrough`);
+  if (id === "injectables" || id === "medical-microneedling") {
+    if (!copy.quickFacts || copy.quickFacts.heading !== MEDICAL_WEIGHT_LOSS_FACTS_HEADING) {
+      throw new Error(`${id} needs the Quick Facts / At a Glance box`);
+    }
+    const factLabels = copy.quickFacts.items.map((item) => item.label);
+    const expectedLabels =
+      id === "injectables"
+        ? "Planned wrinkle relaxers|Ankeny office|Book now"
+        : "Planned treatment|Ankeny office|Book now";
+    if (factLabels.join("|") !== expectedLabels) {
+      throw new Error(`${id} Quick Facts must list the planned treatment, the Ankeny office, and booking`);
+    }
+    if (!copy.openingCta || copy.openingCta.heading !== OPENING_CTA_HEADING) {
+      throw new Error(`${id} needs the opening and West Des Moines booking block`);
+    }
+    if (!copy.comparison) throw new Error(`${id} needs a comparison table`);
+  } else if (id !== "medical-weight-loss" && (copy.quickFacts || copy.walkthrough || copy.openingCta)) {
+    throw new Error(`${id} cannot set quick facts, a walkthrough, or an opening booking block`);
   }
   if (id === "fillers") {
     if (!copy.quickAnswer || !copy.comparison) {
@@ -1177,6 +1460,36 @@ function buildOne(
     if (copy.quickAnswer || copy.comparison) {
       throw new Error("medical-weight-loss uses Quick Facts instead of a comparison table");
     }
+  } else if (id === "injectables") {
+    const { columns, rows } = copy.comparison!;
+    if (columns.length !== 3 || columns.join("|") !== "Product|What the FDA label says|Duration on this page") {
+      throw new Error("injectables comparison columns must be Product, What the FDA label says, and Duration on this page");
+    }
+    const products = ["Botox", "Xeomin", "Daxxify", "Jeuveau"];
+    if (rows.length !== products.length) throw new Error("injectables comparison must have one row per planned option");
+    rows.forEach((row, i) => {
+      if (row.cells.length !== columns.length) throw new Error(`injectables comparison row ${i} has the wrong number of cells`);
+      if (row.cells[0] !== products[i]) throw new Error(`injectables comparison row ${i} must be ${products[i]}`);
+    });
+  } else if (id === "medical-microneedling") {
+    if (copy.quickAnswer) throw new Error("medical-microneedling uses Quick Facts instead of a quick answer");
+    const { columns, rows } = copy.comparison!;
+    if (columns.length !== 2 || columns.join("|") !== "Treatment|What the West Des Moines page says") {
+      throw new Error("medical-microneedling comparison columns must be Treatment and What the West Des Moines page says");
+    }
+    const treatments = ["Traditional microneedling", "Medical Microneedling"];
+    if (rows.length !== treatments.length) {
+      throw new Error("medical-microneedling comparison must list traditional microneedling and Medical Microneedling");
+    }
+    rows.forEach((row, i) => {
+      if (row.cells.length !== columns.length) {
+        throw new Error(`medical-microneedling comparison row ${i} has the wrong number of cells`);
+      }
+      if (row.cells[0] !== treatments[i]) throw new Error(`medical-microneedling comparison row ${i} must be ${treatments[i]}`);
+    });
+    if (!rows[1].cells[1].includes("VAMP") || !rows[1].cells[1].includes("PDRN")) {
+      throw new Error("medical-microneedling comparison must keep VAMP and PDRN");
+    }
   } else if (copy.quickAnswer || copy.comparison) {
     throw new Error(`${id} cannot set a quick answer or comparison`);
   }
@@ -1209,6 +1522,7 @@ function buildOne(
     ...(copy.quickAnswer ? { quickAnswer: copy.quickAnswer } : {}),
     ...(copy.quickFacts ? { quickFacts: copy.quickFacts } : {}),
     ...(copy.walkthrough ? { walkthrough: copy.walkthrough } : {}),
+    ...(copy.openingCta ? { openingCta: copy.openingCta } : {}),
     ...(copy.comparison ? { comparison: copy.comparison } : {}),
     wdmHref,
     ...(copy.indexDescription ? { indexDescription: copy.indexDescription } : {}),
@@ -1233,6 +1547,8 @@ function buildOne(
     page.walkthrough?.heading ?? "",
     ...(page.walkthrough?.intro ?? []),
     ...(page.walkthrough?.steps.flatMap((step) => [step.name, step.text]) ?? []),
+    page.openingCta?.heading ?? "",
+    page.openingCta?.text ?? "",
     page.comparison?.heading ?? "",
     ...(page.comparison?.intro ?? []),
     ...(page.comparison?.columns ?? []),
@@ -1281,22 +1597,24 @@ function buildPages(): PrelaunchPage[] {
 
 const PAGES = buildPages();
 
-function assertMedicalWeightLossFaqPage() {
-  const page = PAGES.find((entry) => entry.slug === "medical-weight-loss");
-  if (!page) throw new Error("medical-weight-loss page is missing");
+function assertFaqPageMatches(slug: string) {
+  const page = PAGES.find((entry) => entry.slug === slug);
+  if (!page) throw new Error(`${slug} page is missing`);
   const node = faqSchema([...page.faqs]);
   const entities = node.mainEntity ?? [];
   if (entities.length !== page.faqs.length) {
-    throw new Error("medical-weight-loss FAQPage question count does not match the visible FAQ");
+    throw new Error(`${slug} FAQPage question count does not match the visible FAQ`);
   }
   page.faqs.forEach((faq, i) => {
     if (entities[i]?.name !== faq.q || entities[i]?.acceptedAnswer.text !== faq.a) {
-      throw new Error(`medical-weight-loss FAQPage item ${i} does not match the visible Q&A`);
+      throw new Error(`${slug} FAQPage item ${i} does not match the visible Q&A`);
     }
   });
 }
 
-assertMedicalWeightLossFaqPage();
+assertFaqPageMatches("medical-weight-loss");
+assertFaqPageMatches("injectables");
+assertFaqPageMatches("medical-microneedling");
 
 export function prelaunchPages(): readonly PrelaunchPage[] {
   return PAGES;

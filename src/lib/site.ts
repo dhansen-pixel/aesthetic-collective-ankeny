@@ -147,8 +147,8 @@ export const CATEGORIES: Category[] = [
         a: "Most patients benefit from a facial every 4 to 6 weeks, which aligns with the skin's natural renewal cycle and helps maintain healthy skin.",
       },
       {
-        q: "Microneedling vs. BBL: What's the difference?",
-        a: "Microneedling primarily improves texture and stimulates collagen production, while BBL focuses on pigmentation, redness, and overall skin tone.",
+        q: "What is the difference between a custom facial and Medical Microneedling?",
+        a: "A custom facial is a personalized skincare visit. Medical Microneedling combines traditional microneedling with regenerative ingredients such as VAMP and PDRN.",
       },
       {
         q: "What is Medical Microneedling?",
@@ -275,16 +275,16 @@ export const SERVICES: Service[] = [
   {
     // No per-unit price on the Ankeny site (client decision, Nov 2026) — the WDM
     // "$12 per unit" lines were removed on purpose; don't re-add them.
-    slug: "botox-dysport-xeomin",
+    slug: "botox-xeomin",
     cat: "injectables",
-    name: "Botox, Dysport & Xeomin",
+    name: "Botox, Xeomin, Daxxify & Jeuveau",
     kw: "botox west des moines",
     // A real Botox forehead treatment photo — the previous slot (injecting5)
     // is a lip-filler prep shot, which contradicted the hero's Botox alt text.
     img: PROVIDER.botoxForehead,
     tagline: "Smooth fine lines and prevent new ones — subtly, never frozen.",
     overview:
-      "Neuromodulators like Botox, Dysport, Xeomin and Daxxify relax the muscles that create dynamic wrinkles — forehead lines, frown ('11') lines, and crow's feet. At our Ankeny med spa, every treatment is performed by ICU-trained nurses and nurse practitioners who dose conservatively for a refreshed, natural look that still moves like you.",
+      "Neuromodulators like Botox, Xeomin, Daxxify and Jeuveau relax the muscles that create dynamic wrinkles — forehead lines, frown ('11') lines, and crow's feet. At our Ankeny med spa, every treatment is performed by ICU-trained nurses and nurse practitioners who dose conservatively for a refreshed, natural look that still moves like you.",
     benefits: [
       "Softens forehead lines, frown lines, and crow's feet",
       "Helps prevent new wrinkles from forming",
@@ -296,14 +296,14 @@ export const SERVICES: Service[] = [
     ],
     expect: [
       "Complimentary Consultation: meet with an experienced injector to discuss your concerns, treatment areas, and desired results.",
-      "Personalized Treatment: your provider carefully administers Botox, Dysport, Xeomin, or Daxxify using precise injection techniques. Most patients describe the treatment as a quick pinch.",
+      "Personalized Treatment: your provider carefully administers Botox, Xeomin, Daxxify, or Jeuveau using precise injection techniques. Most patients describe the treatment as a quick pinch.",
       "Visible Results: initial improvements typically appear within 3 to 7 days, with full results developing around two weeks after treatment.",
       "Ongoing Maintenance: results generally last 3 to 4 months. We'll help create a maintenance schedule that keeps your results looking consistent year-round.",
     ],
     faqs: [
       {
         q: "How much is Botox in Ankeny?",
-        a: "The total cost of Botox, Dysport, Xeomin, and Daxxify depends on the treatment areas and the number of units needed to achieve your desired results. During your complimentary consultation, we'll provide a personalized treatment plan and transparent pricing.",
+        a: "The total cost of Botox, Xeomin, Daxxify, and Jeuveau depends on the treatment areas and the number of units needed to achieve your desired results. During your complimentary consultation, we'll provide a personalized treatment plan and transparent pricing.",
       },
       {
         q: "Does Botox hurt?",
@@ -315,30 +315,30 @@ export const SERVICES: Service[] = [
       },
       {
         q: "How long do Botox results last?",
-        a: "Botox, Dysport, and Xeomin results typically last 3 to 4 months. Daxxify may last longer for some patients. Regular maintenance treatments can help preserve your results.",
+        a: "Botox and Xeomin results typically last 3 to 4 months. How any one person responds is individual. Regular maintenance treatments can help preserve your results.",
       },
       {
-        q: "What's the difference between Botox, Dysport, Xeomin, and Daxxify?",
-        a: "All four are neuromodulator injectables that reduce dynamic wrinkles. The best option depends on your treatment goals, muscle activity, and personal preferences. Your provider will recommend the most appropriate treatment during your consultation.",
+        q: "What's the difference between Botox, Xeomin, Daxxify, and Jeuveau?",
+        a: "All four are neuromodulator injectables that reduce dynamic wrinkles. The Ankeny list is those four, and we don't carry Dysport. Your provider will recommend the most appropriate treatment during your consultation.",
       },
     ],
     related: ["dermal-fillers", "lip-filler", "custom-facials"],
-    metaTitle: "Botox, Dysport, Xeomin & Daxxify in Ankeny, IA",
+    metaTitle: "Botox, Xeomin, Daxxify & Jeuveau in Ankeny, IA",
     metaDescription:
-      "Smooth wrinkles with Botox, Dysport, Xeomin, and Daxxify in Ankeny. Book your complimentary consultation today.",
+      "Smooth wrinkles with Botox, Xeomin, Daxxify, and Jeuveau in Ankeny. Book your complimentary consultation today.",
     subhead:
       "Reduce fine lines, soften wrinkles, and maintain a refreshed appearance with personalized neuromodulator treatments designed to deliver natural-looking results.",
-    whatIsTitle: "What Are Botox, Dysport & Xeomin?",
+    whatIsTitle: "What Are Botox, Xeomin, Daxxify & Jeuveau?",
     whatIs: [
-      "Botox®, Dysport®, Xeomin®, and Daxxify® are FDA-approved neuromodulators that temporarily relax facial muscles responsible for dynamic wrinkles. These treatments are commonly used to soften forehead lines, frown lines, and crow's feet while helping prevent deeper wrinkles from forming over time.",
+      "Botox®, Xeomin®, Daxxify®, and Jeuveau® are FDA-approved neuromodulators that temporarily relax facial muscles responsible for dynamic wrinkles. These treatments are commonly used to soften forehead lines, frown lines, and crow's feet while helping prevent deeper wrinkles from forming over time.",
       "At Aesthetic Collective, every treatment is customized to your facial anatomy and goals, creating results that look refreshed, never frozen.",
     ],
     subTreatmentsTitle: "Neuromodulator Treatments We Offer",
     subTreatments: [
       { name: "Botox", desc: "One of the most popular wrinkle relaxers, Botox helps reduce dynamic facial lines while maintaining natural expression." },
-      { name: "Dysport", desc: "Dysport offers similar benefits and may provide quicker onset for some patients depending on the treatment area." },
       { name: "Xeomin", desc: "Xeomin is a purified neuromodulator option designed to smooth wrinkles and support natural-looking results." },
       { name: "Daxxify", desc: "Daxxify is a newer neuromodulator that may provide longer-lasting results for some patients." },
+      { name: "Jeuveau", desc: "Jeuveau is an FDA-approved neuromodulator planned as an option alongside Botox." },
     ],
     treatmentAreasTitle: "Treatment Areas",
     treatmentAreas: [
@@ -349,12 +349,12 @@ export const SERVICES: Service[] = [
       { name: "Lip Flip", desc: "Enhance the appearance of the upper lip with a subtle, non-surgical treatment." },
     ],
     benefitsTitle: "Benefits of Neuromodulators",
-    whyChooseTitle: "Why Choose Aesthetic Collective for Botox, Dysport & Xeomin in Ankeny?",
+    whyChooseTitle: "Why Choose Aesthetic Collective for Botox, Xeomin, Daxxify & Jeuveau in Ankeny?",
     whyChoose: [
       "Our ICU-trained nurses and nurse practitioners use a conservative, precision-focused approach to wrinkle relaxers. Every treatment is tailored to your facial anatomy, muscle movement, and aesthetic goals, creating smoother, refreshed results that look natural and never frozen.",
     ],
     pricing: [
-      "Botox, Dysport, and Xeomin treatments are priced by the number of units needed to achieve your desired result — during your complimentary consultation, we'll assess your concerns, recommend the appropriate product and dosing, and give you an exact, transparent quote before treatment begins.",
+      "Botox, Xeomin, Daxxify, and Jeuveau treatments are priced by the number of units needed to achieve your desired result — during your complimentary consultation, we'll assess your concerns, recommend the appropriate product and dosing, and give you an exact, transparent quote before treatment begins.",
     ],
     hubBlurb:
       "Smooth fine lines and soften expression lines with conservative, natural-looking dosing. Every treatment plan is built around your face, not a fixed unit count.",
@@ -410,7 +410,7 @@ export const SERVICES: Service[] = [
         a: "Dermal fillers can be used to enhance the cheeks, jawline, chin, lips, under-eye area, temples, and smile lines. During your consultation, we'll recommend the best treatment plan based on your goals.",
       },
     ],
-    related: ["lip-filler", "botox-dysport-xeomin", "rejuvenation-therapies"],
+    related: ["lip-filler", "botox-xeomin", "rejuvenation-therapies"],
     metaTitle: "Dermal Fillers & Biostimulators in Ankeny, IA",
     metaDescription:
       "Restore volume and enhance facial contours with dermal fillers and biostimulators in Ankeny. Book your complimentary consultation today.",
@@ -496,7 +496,7 @@ export const SERVICES: Service[] = [
         a: "Yes. Hyaluronic acid fillers can be dissolved with hyaluronidase if adjustments are needed or if you decide you'd like to reverse your results.",
       },
     ],
-    related: ["dermal-fillers", "botox-dysport-xeomin", "custom-facials"],
+    related: ["dermal-fillers", "botox-xeomin", "custom-facials"],
     metaTitle: "Lip Filler in Ankeny, IA | Aesthetic Collective",
     metaDescription:
       "Enhance lip shape, symmetry, and volume with lip filler in Ankeny. Book your complimentary consultation today.",
@@ -753,7 +753,7 @@ export const SERVICES: Service[] = [
         a: "Custom facials are performed by licensed estheticians who tailor every treatment to your skin type and goals.",
       },
     ],
-    related: ["medical-microneedling", "dermaplaning", "laser-genesis"],
+    related: ["medical-microneedling", "dermaplaning", "custom-facials"],
     metaTitle: "Custom Facials in Ankeny, IA | Aesthetic Collective",
     metaDescription:
       "Refresh and revitalize your skin with custom facials in Ankeny. Personalized treatments for healthy, radiant skin. Book today.",
@@ -837,7 +837,7 @@ export const SERVICES: Service[] = [
         a: "Medical Microneedling treatments are performed by experienced providers who customize every treatment plan based on your skin concerns and goals.",
       },
     ],
-    related: ["rejuvenation-therapies", "custom-facials", "bbl-photofacial"],
+    related: ["rejuvenation-therapies", "custom-facials", "dermaplaning"],
     metaTitle: "Medical Microneedling in Ankeny, IA | Aesthetic Collective",
     metaDescription:
       "Enhance skin renewal with Medical Microneedling featuring VAMP and PDRN in Ankeny. Book your consultation today.",
@@ -922,7 +922,7 @@ export const SERVICES: Service[] = [
         a: "Dermaplaning treatments are performed by experienced skincare professionals who tailor every treatment to your skin's needs and goals.",
       },
     ],
-    related: ["custom-facials", "medical-microneedling", "laser-genesis"],
+    related: ["custom-facials", "medical-microneedling", "dermaplaning"],
     metaTitle: "Dermaplaning in Ankeny, IA | Aesthetic Collective",
     metaDescription:
       "Reveal smoother, brighter skin with dermaplaning in Ankeny. Remove peach fuzz and dead skin for an instant glow. Book today.",

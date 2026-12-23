@@ -27,8 +27,8 @@ export function generateStaticParams() {
 // Specialty chips that map cleanly to a service page become internal links;
 // anything unmapped renders as a plain chip.
 const TAG_LINKS: Record<string, string> = {
-  Botox: "/services/injectables/botox-dysport-xeomin",
-  Neurotoxins: "/services/injectables/botox-dysport-xeomin",
+  Botox: "/services/injectables/botox-xeomin",
+  Neurotoxins: "/services/injectables/botox-xeomin",
   "Dermal Fillers": "/services/injectables/dermal-fillers",
   Fillers: "/services/injectables/dermal-fillers",
   Sculptra: "/services/injectables/dermal-fillers",

@@ -209,7 +209,7 @@ export function CategoryGrid() {
 }
 
 export function FeaturedTreatments() {
-  const picks = ["botox-dysport-xeomin", "dermal-fillers", "hormone-therapy"]
+  const picks = ["botox-xeomin", "dermal-fillers", "hormone-therapy"]
     .map((s) => SERVICE_BY_SLUG[s])
     .filter(Boolean);
   return (
