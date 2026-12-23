@@ -24,6 +24,7 @@ import {
   PRELAUNCH_SERVICES,
   STANDALONE_PRELAUNCH_PAGES,
 } from "./prelaunch";
+import { faqSchema } from "./schema";
 import { OPENING, WDM } from "./site-config";
 import { NAP, SITE_URL, type FAQ } from "./site";
 
@@ -32,6 +33,17 @@ export type PrelaunchComparison = {
   intro: readonly string[];
   columns: readonly string[];
   rows: readonly { cells: readonly string[] }[];
+};
+
+export type PrelaunchQuickFacts = {
+  heading: string;
+  items: readonly { label: string; text: string }[];
+};
+
+export type PrelaunchWalkthrough = {
+  heading: string;
+  intro: readonly string[];
+  steps: readonly { name: string; text: string }[];
 };
 
 export type PrelaunchPage = {
@@ -48,6 +60,10 @@ export type PrelaunchPage = {
   related: readonly { slug: string; name: string }[];
   /** Short answer under the page title. Same facts as the rest of the page. */
   quickAnswer?: string;
+  /** Top-of-page facts box. Same cream-and-gold styling as the quick answer. */
+  quickFacts?: PrelaunchQuickFacts;
+  /** Step-by-step section. Visible text only; FAQ schema stays on `faqs`. */
+  walkthrough?: PrelaunchWalkthrough;
   /** Category-and-role table. Cells are visible text, with no extra schema. */
   comparison?: PrelaunchComparison;
   /** Short line for the /services index. Home preview cards do not use this. */
@@ -84,6 +100,8 @@ type PageCopy = {
   /** Other prelaunch slugs to link, including standalone pages. */
   related?: readonly string[];
   quickAnswer?: string;
+  quickFacts?: PrelaunchQuickFacts;
+  walkthrough?: PrelaunchWalkthrough;
   comparison?: PrelaunchComparison;
   /** Shown on /services for standalone pages only. */
   indexDescription?: string;
@@ -94,6 +112,8 @@ type PageCopy = {
 };
 
 const MEDICAL_WEIGHT_LOSS_COST_QUESTION = "How much does medical weight loss cost?";
+const MEDICAL_WEIGHT_LOSS_FACTS_HEADING = "Quick Facts / At a Glance";
+const MEDICAL_WEIGHT_LOSS_WALKTHROUGH_HEADING = "How virtual appointments work for Ankeny patients";
 const PRELAUNCH_FACIALS_URL = `${SITE_URL}/services/facials`;
 const PRELAUNCH_FILLERS_URL = `${SITE_URL}/services/fillers`;
 const PRELAUNCH_WELLNESS_URL = `${SITE_URL}/services/wellness`;
@@ -552,10 +572,47 @@ const COPY: Record<string, PageCopy> = {
   },
   "medical-weight-loss": {
     title: `Medical Weight Loss in Ankeny, IA (Opening ${OPENING})`,
-    metaDescription: `Medical weight loss is available now through virtual appointments. The Ankeny office opens ${OPENING}. Join the opening list or book West Des Moines.`,
+    metaDescription: `Medical weight loss is available now through virtual appointments for Ankeny patients. ${MEDICAL_WEIGHT_LOSS_PRICE}. The Ankeny office opens ${OPENING}.`,
     indexDescription: `Available now through virtual appointments. The Ankeny office opens ${OPENING}.`,
     lead: `Medical weight loss is available now through virtual appointments. The Ankeny office opens ${OPENING}. There is no exact opening date.`,
     priceLine: MEDICAL_WEIGHT_LOSS_PRICE,
+    quickFacts: {
+      heading: MEDICAL_WEIGHT_LOSS_FACTS_HEADING,
+      items: [
+        {
+          label: "Start now",
+          text: "Ankeny patients can start medical weight loss now through virtual appointments.",
+        },
+        {
+          label: "Starting amount",
+          text: MEDICAL_WEIGHT_LOSS_PRICE,
+        },
+        {
+          label: "Ankeny office",
+          text: `Opening ${OPENING} at ${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}. There is no exact opening date.`,
+        },
+      ],
+    },
+    walkthrough: {
+      heading: MEDICAL_WEIGHT_LOSS_WALKTHROUGH_HEADING,
+      intro: [
+        `Ankeny patients can start medical weight loss now through virtual appointments. The Ankeny office opens ${OPENING} at ${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}. There is no exact opening date and no Ankeny booking link.`,
+      ],
+      steps: [
+        {
+          name: "Get started virtually today",
+          text: `There is no Ankeny phone number yet. Book at West Des Moines: ${WDM.bookUrl} or call ${WDM.phone}. That phone number is West Des Moines, not Ankeny. ${MEDICAL_WEIGHT_LOSS_PRICE}. A provider decides whether medical weight loss is appropriate. This page is general information, not medical advice.`,
+        },
+        {
+          name: "What a virtual visit covers",
+          text: "The West Des Moines medical weight loss page says the visit starts with a review of health history, lifestyle, weight management goals, and any factors that may be affecting progress. A provider may recommend laboratory testing and develop a customized treatment plan based on individual needs and goals. Follow-up visits help track progress, make adjustments when necessary, and provide continued support.",
+        },
+        {
+          name: "Continue at the Ankeny office when it opens",
+          text: `When the Ankeny office opens, patients who started with virtual appointments can continue medical weight loss care at ${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}. The office opens ${OPENING}. There is no exact opening date. Join the opening list: ${PRELAUNCH_OPENING_LIST_URL}.`,
+        },
+      ],
+    },
     about: [
       `Medical weight loss is available now through virtual appointments. The Ankeny office opens ${OPENING}. There is no exact opening date. The West Des Moines medical weight loss page describes it as a physician-guided program tailored to your health history, lifestyle, and goals, rather than diet and exercise alone. Plans may include nutritional guidance, lifestyle recommendations, ongoing monitoring, and medication when it is medically appropriate.`,
       "That page describes medical weight loss as a physician-guided approach to weight management that goes beyond diet and exercise alone. Programs there are tailored to health history, lifestyle, goals, and individual needs. Treatment plans may include nutritional guidance, lifestyle recommendations, ongoing monitoring, and medication options when medically appropriate. The stated goal is to help patients build sustainable habits and long-term strategies that support overall health and wellness.",
@@ -570,6 +627,26 @@ const COPY: Record<string, PageCopy> = {
       "Follow-up visits help track progress, make adjustments when necessary, and provide continued support.",
     ],
     faqs: [
+      {
+        q: "Can Ankeny patients start medical weight loss now?",
+        a: `Yes. Ankeny patients can start medical weight loss now through virtual appointments. The Ankeny office opens ${OPENING}. There is no exact opening date.`,
+      },
+      {
+        q: "How do virtual appointments work for Ankeny patients?",
+        a: `Ankeny patients can start medical weight loss now through virtual appointments. There is no Ankeny booking link and no Ankeny phone number yet. Book at West Des Moines: ${WDM.bookUrl} or call ${WDM.phone}. That phone number is West Des Moines, not Ankeny. The West Des Moines medical weight loss page says the visit starts with a review of health history, lifestyle, weight management goals, and any factors that may be affecting progress. A provider may recommend laboratory testing and develop a customized treatment plan. Follow-up visits help track progress and provide continued support.`,
+      },
+      {
+        q: "How do I get started with virtual medical weight loss today?",
+        a: `Book at West Des Moines: ${WDM.bookUrl} or call ${WDM.phone}. That phone number is West Des Moines, not Ankeny. ${MEDICAL_WEIGHT_LOSS_PRICE}. A provider decides whether medical weight loss is appropriate.`,
+      },
+      {
+        q: "What happens when the Ankeny office opens?",
+        a: `When the Ankeny office opens, patients who started medical weight loss through virtual appointments can continue care at ${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}. The office opens ${OPENING}. There is no exact opening date. Join the opening list: ${PRELAUNCH_OPENING_LIST_URL}.`,
+      },
+      {
+        q: "Where will Ankeny medical weight loss visits be after the office opens?",
+        a: `${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}. Opening ${OPENING}. There is no exact opening date. Until then, medical weight loss is available through virtual appointments.`,
+      },
       {
         q: "When does the Ankeny office open?",
         a: `The Ankeny office opens ${OPENING}. There is no exact opening date. Medical weight loss is available now through virtual appointments.`,
@@ -597,6 +674,10 @@ const COPY: Record<string, PageCopy> = {
       {
         q: "Who oversees the medical weight loss program?",
         a: "The West Des Moines page says qualified healthcare providers oversee the program, monitor progress, and adjust recommendations. This page does not name an Ankeny provider.",
+      },
+      {
+        q: "How do I join the opening list?",
+        a: `Join the opening list: ${PRELAUNCH_OPENING_LIST_URL}. Opening ${OPENING}. There is no exact opening date and no Ankeny booking link.`,
       },
       bookNow(),
     ],
@@ -687,11 +768,46 @@ function assertClean(label: string, text: string) {
     if (!text.includes(MEDICAL_WEIGHT_LOSS_COST_QUESTION)) {
       throw new Error("medical-weight-loss must ask the approved cost question");
     }
+    const address = `${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}`;
+    if (!text.includes(address) || !text.includes(`Opening ${OPENING}`) || !text.includes("no exact opening date")) {
+      throw new Error("medical-weight-loss must keep the Spring 2027 opening and the Ankeny address");
+    }
+    if (!text.includes("Ankeny patients can start") || !text.includes("virtual appointments")) {
+      throw new Error("medical-weight-loss must say Ankeny patients can start now through virtual appointments");
+    }
+    if (!text.includes(MEDICAL_WEIGHT_LOSS_FACTS_HEADING) || !text.includes(MEDICAL_WEIGHT_LOSS_WALKTHROUGH_HEADING)) {
+      throw new Error("medical-weight-loss must include Quick Facts and the virtual appointment walkthrough");
+    }
+    if (!text.includes("continue medical weight loss care") && !text.includes("continue care")) {
+      throw new Error("medical-weight-loss must say care can continue at the Ankeny office when it opens");
+    }
+    if (!text.includes(WDM.bookUrl) || !text.includes(WDM.phone) || !text.includes("West Des Moines, not Ankeny")) {
+      throw new Error("medical-weight-loss must send booking to West Des Moines");
+    }
+    if (!text.includes(PRELAUNCH_OPENING_LIST_URL)) {
+      throw new Error("medical-weight-loss must link the opening list");
+    }
+    if (!text.includes("no Ankeny booking link") || !text.includes("no Ankeny phone number")) {
+      throw new Error("medical-weight-loss must not invent an Ankeny booking link or phone number");
+    }
     // Drop only this page's approved price and its cost question. Any other
     // dollar amount, price word, or billing period still fails the scan.
     scanned = text.split(MEDICAL_WEIGHT_LOSS_PRICE).join("").split(MEDICAL_WEIGHT_LOSS_COST_QUESTION).join("");
     if (/\bper\s+(month|visit|week|year)\b/i.test(scanned) || /\bmonthly\b/i.test(scanned)) {
       throw new Error("medical-weight-loss price must not include a billing period");
+    }
+    const llms = readFileSync(join(process.cwd(), "public/llms.txt"), "utf8");
+    const mwlLine = llms.split("\n").find((line) => line.startsWith(`- ${PRELAUNCH_MWL_URL}`));
+    if (!mwlLine) throw new Error("llms.txt is missing the medical weight loss line");
+    for (const required of [
+      "virtual appointments",
+      MEDICAL_WEIGHT_LOSS_PRICE,
+      address,
+      `Opening ${OPENING}`,
+      WDM.bookUrl,
+      WDM.phone,
+    ]) {
+      if (!mwlLine.includes(required)) throw new Error(`llms.txt medical weight loss line is missing: ${required}`);
     }
   }
   if (label === "injectables") {
@@ -958,8 +1074,39 @@ function buildOne(
     if (!copy.lead?.includes("available now through virtual appointments")) {
       throw new Error("medical-weight-loss must say virtual appointments are available now");
     }
+    if (!copy.quickFacts || copy.quickFacts.heading !== MEDICAL_WEIGHT_LOSS_FACTS_HEADING) {
+      throw new Error("medical-weight-loss needs the Quick Facts / At a Glance box");
+    }
+    const factLabels = copy.quickFacts.items.map((item) => item.label);
+    if (factLabels.join("|") !== "Start now|Starting amount|Ankeny office") {
+      throw new Error("medical-weight-loss Quick Facts must list start now, the starting amount, and the Ankeny office");
+    }
+    if (copy.quickFacts.items[1]?.text !== MEDICAL_WEIGHT_LOSS_PRICE) {
+      throw new Error("medical-weight-loss Quick Facts must use the approved starting amount");
+    }
+    if (!copy.walkthrough || copy.walkthrough.heading !== MEDICAL_WEIGHT_LOSS_WALKTHROUGH_HEADING) {
+      throw new Error("medical-weight-loss needs the virtual appointment walkthrough");
+    }
+    if (copy.walkthrough.steps.length !== 3) {
+      throw new Error("medical-weight-loss walkthrough must have three steps");
+    }
+    const requiredQuestions = [
+      "Can Ankeny patients start medical weight loss now?",
+      "How do virtual appointments work for Ankeny patients?",
+      "How do I get started with virtual medical weight loss today?",
+      "What happens when the Ankeny office opens?",
+      MEDICAL_WEIGHT_LOSS_COST_QUESTION,
+    ];
+    for (const question of requiredQuestions) {
+      if (!copy.faqs.some((faq) => faq.q === question)) {
+        throw new Error(`medical-weight-loss FAQ is missing: ${question}`);
+      }
+    }
   } else if (copy.priceLine || copy.lead) {
     throw new Error(`${id} cannot set a price or a custom lead`);
+  }
+  if (id !== "medical-weight-loss" && (copy.quickFacts || copy.walkthrough)) {
+    throw new Error(`${id} cannot set quick facts or a walkthrough`);
   }
   if (id === "fillers") {
     if (!copy.quickAnswer || !copy.comparison) {
@@ -1026,6 +1173,10 @@ function buildOne(
       if (row.cells.length !== columns.length) throw new Error(`wellness comparison row ${i} has the wrong number of cells`);
       if (row.cells[0] !== services[i]) throw new Error(`wellness comparison row ${i} must be ${services[i]}`);
     });
+  } else if (id === "medical-weight-loss") {
+    if (copy.quickAnswer || copy.comparison) {
+      throw new Error("medical-weight-loss uses Quick Facts instead of a comparison table");
+    }
   } else if (copy.quickAnswer || copy.comparison) {
     throw new Error(`${id} cannot set a quick answer or comparison`);
   }
@@ -1056,6 +1207,8 @@ function buildOne(
     faqs: copy.faqs,
     related,
     ...(copy.quickAnswer ? { quickAnswer: copy.quickAnswer } : {}),
+    ...(copy.quickFacts ? { quickFacts: copy.quickFacts } : {}),
+    ...(copy.walkthrough ? { walkthrough: copy.walkthrough } : {}),
     ...(copy.comparison ? { comparison: copy.comparison } : {}),
     wdmHref,
     ...(copy.indexDescription ? { indexDescription: copy.indexDescription } : {}),
@@ -1075,6 +1228,11 @@ function buildOne(
     ...page.who,
     ...page.expect,
     page.quickAnswer ?? "",
+    page.quickFacts?.heading ?? "",
+    ...(page.quickFacts?.items.flatMap((item) => [item.label, item.text]) ?? []),
+    page.walkthrough?.heading ?? "",
+    ...(page.walkthrough?.intro ?? []),
+    ...(page.walkthrough?.steps.flatMap((step) => [step.name, step.text]) ?? []),
     page.comparison?.heading ?? "",
     ...(page.comparison?.intro ?? []),
     ...(page.comparison?.columns ?? []),
@@ -1122,6 +1280,23 @@ function buildPages(): PrelaunchPage[] {
 }
 
 const PAGES = buildPages();
+
+function assertMedicalWeightLossFaqPage() {
+  const page = PAGES.find((entry) => entry.slug === "medical-weight-loss");
+  if (!page) throw new Error("medical-weight-loss page is missing");
+  const node = faqSchema([...page.faqs]);
+  const entities = node.mainEntity ?? [];
+  if (entities.length !== page.faqs.length) {
+    throw new Error("medical-weight-loss FAQPage question count does not match the visible FAQ");
+  }
+  page.faqs.forEach((faq, i) => {
+    if (entities[i]?.name !== faq.q || entities[i]?.acceptedAnswer.text !== faq.a) {
+      throw new Error(`medical-weight-loss FAQPage item ${i} does not match the visible Q&A`);
+    }
+  });
+}
+
+assertMedicalWeightLossFaqPage();
 
 export function prelaunchPages(): readonly PrelaunchPage[] {
   return PAGES;

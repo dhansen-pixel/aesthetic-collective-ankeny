@@ -289,11 +289,11 @@ function assertPrelaunchFaqPage() {
 
 assertPrelaunchFaqPage();
 
-/** Cassidy and Jaclyn use local studio files. Other portraits stay on Cloudinary. */
+/** Cassidy, Allie, and Jaclyn use local studio files. Other portraits stay on Cloudinary. */
 function assertLocalHeadshots() {
   const graph = JSON.parse(prelaunchJsonLd())["@graph"] as { image?: string }[];
   const images = graph.flatMap((node) => (node.image ? [node.image] : []));
-  for (const file of ["/team/cassidy-cox.jpg", "/team/jaclyn-campioni.jpg"]) {
+  for (const file of ["/team/cassidy-cox.jpg", "/team/allie-arthur.jpg", "/team/jaclyn-campioni.jpg"]) {
     if (!images.includes(`${SITE_URL}${file}`)) {
       throw new Error(`Coming-soon JSON-LD image must be ${SITE_URL}${file}`);
     }
@@ -301,7 +301,7 @@ function assertLocalHeadshots() {
   if (images.some((image) => image.startsWith("/"))) {
     throw new Error("JSON-LD images must be absolute URLs");
   }
-  for (const slug of ["cassidy-cox", "jaclyn-campioni"]) {
+  for (const slug of ["cassidy-cox", "allie-arthur", "jaclyn-campioni"]) {
     const member = TEAM.find((person) => person.slug === slug);
     if (!member?.photo.startsWith("/team/")) throw new Error(`${slug} photo must live in /team`);
     const image = (personSchema(member) as { image?: string }).image;
@@ -309,9 +309,9 @@ function assertLocalHeadshots() {
       throw new Error(`${slug} Person image must be ${SITE_URL}${member.photo}`);
     }
   }
-  const allie = images.find((image) => image.endsWith("/west-des-moines-med-spa-team-member"));
-  if (!allie?.startsWith("https://res.cloudinary.com/")) {
-    throw new Error("Allie's portrait must stay on Cloudinary");
+  const diana = images.find((image) => image.endsWith("/young-woman-smiling-med-spa-team"));
+  if (!diana?.startsWith("https://res.cloudinary.com/")) {
+    throw new Error("Diana's portrait must stay on Cloudinary");
   }
 }
 

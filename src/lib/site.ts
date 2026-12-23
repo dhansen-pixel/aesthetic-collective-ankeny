@@ -1151,8 +1151,10 @@ export type TeamMember = {
  * Injector (details provided for this site). Roles confirmed by the client
  * (Nov 2026): Allie Arthur and Diana Cavan — injectors; Jaclyn Campioni —
  * esthetician; Mia Mattingly — Client Coordinator. Allie, Diana, and Jaclyn
- * bios + photos are reused from the West Des Moines site. Allie's and
- * Jaclyn's bios omit laser and HydraFacial, which Ankeny will not offer.
+ * bios are reused from the West Des Moines site. Allie's and Jaclyn's
+ * portraits are the local studio files; Diana's photo is reused from West
+ * Des Moines. Allie's and Jaclyn's bios omit laser and HydraFacial, which
+ * Ankeny will not offer.
  * TODO: Mia's headshot + bio.
  */
 export const TEAM: TeamMember[] = [

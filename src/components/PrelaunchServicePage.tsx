@@ -18,6 +18,8 @@ import {
   wdmServiceSeeLabel,
   type PrelaunchComparison,
   type PrelaunchPage,
+  type PrelaunchQuickFacts,
+  type PrelaunchWalkthrough,
   type StandaloneIndexCard,
 } from "@/lib/prelaunch-pages";
 import {
@@ -280,6 +282,56 @@ function QuickAnswer({ text }: { text: string }) {
   );
 }
 
+function QuickFacts({ facts }: { facts: PrelaunchQuickFacts }) {
+  return (
+    <section
+      aria-label={facts.heading}
+      style={{
+        background: "var(--ac-cream)",
+        borderLeft: "4px solid var(--ac-gold)",
+        padding: "18px 20px",
+        display: "flex",
+        flexDirection: "column",
+        gap: 12,
+        maxWidth: 720,
+      }}
+    >
+      <Eyebrow>{facts.heading}</Eyebrow>
+      <dl style={{ margin: 0, display: "flex", flexDirection: "column", gap: 12 }}>
+        {facts.items.map((item) => (
+          <div key={item.label} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            <dt style={{ font: "var(--ac-small)", color: "var(--ac-ink)", margin: 0, fontWeight: 600 }}>{item.label}</dt>
+            <dd style={{ font: "var(--ac-body-f)", color: "var(--ac-ink)", margin: 0 }}>{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function Walkthrough({ walkthrough }: { walkthrough: PrelaunchWalkthrough }) {
+  return (
+    <section style={prose} aria-labelledby="virtual-walkthrough">
+      <h2 id="virtual-walkthrough" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+        <TwoLine text={walkthrough.heading} />
+      </h2>
+      {walkthrough.intro.map((paragraph) => (
+        <div key={paragraph} style={{ font: "var(--ac-body-f)", color: "var(--ac-body)" }}>
+          <FaqAnswer text={paragraph} />
+        </div>
+      ))}
+      <ol style={{ margin: 0, paddingLeft: 22, display: "flex", flexDirection: "column", gap: 16 }}>
+        {walkthrough.steps.map((step) => (
+          <li key={step.name} style={{ font: "var(--ac-body-f)", color: "var(--ac-body)" }}>
+            <h3 style={{ font: "var(--ac-h3)", color: "var(--ac-ink)", margin: "0 0 6px" }}>{step.name}</h3>
+            <FaqAnswer text={step.text} />
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 function ComparisonTable({ comparison }: { comparison: PrelaunchComparison }) {
   return (
     <section aria-labelledby="how-they-compare" style={{ ...prose, maxWidth: "100%", minWidth: 0 }}>
@@ -515,6 +567,7 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
                 <ComingNote subject="This service is not available" />
               )}
               <AddressLine />
+              {page.quickFacts ? <QuickFacts facts={page.quickFacts} /> : null}
               {page.quickAnswer ? <QuickAnswer text={page.quickAnswer} /> : null}
             </div>
 
@@ -560,6 +613,8 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
                 ))}
               </section>
             ) : null}
+
+            {page.walkthrough ? <Walkthrough walkthrough={page.walkthrough} /> : null}
 
             {page.comparison ? <ComparisonTable comparison={page.comparison} /> : null}
 
