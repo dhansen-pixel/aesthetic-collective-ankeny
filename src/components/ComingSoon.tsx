@@ -190,11 +190,11 @@ export function ComingSoon() {
               <a href={WDM.bookUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--ac-navy)" }}>
                 {WDM.bookUrl}
               </a>{" "}
-              or{" "}
+              or call West Des Moines{" "}
               <a href={`tel:${WDM.phoneRaw}`} style={{ color: "var(--ac-navy)" }}>
                 {WDM.phone}
               </a>
-              .
+              . That phone number is West Des Moines, not Ankeny.
             </p>
           </div>
         )}
@@ -341,7 +341,7 @@ export function ComingSoon() {
               </Btn>
               <a href={`tel:${WDM.phoneRaw}`} className="ac-btn ac-btn--outline">
                 <Phone size={16} strokeWidth={1.8} style={{ marginRight: 8 }} />
-                {WDM.phone}
+                West Des Moines {WDM.phone}
               </a>
             </div>
             <a

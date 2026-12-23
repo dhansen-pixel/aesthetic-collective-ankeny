@@ -37,6 +37,11 @@ const nextConfig: NextConfig = {
     return [
       // --- Current-app slug changes ---
       { source: "/pricing", destination: "/services", permanent: true },
+      {
+        source: "/services/injectables/botox-dysport-xeomin",
+        destination: "/services/injectables/botox-xeomin",
+        permanent: true,
+      },
       // PRF & PRP → Rejuvenation Therapies
       {
         source: "/services/injectables/prf-prp",
@@ -85,32 +90,32 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/portfolio/broadband-light-therapy-west-des-moines",
-        destination: "/services/laser-treatments/bbl-photofacial",
+        destination: "/services",
         permanent: true,
       },
       {
         source: "/portfolio/halo-laser-treatments-west-des-moines",
-        destination: "/services/laser-treatments/halo-laser",
+        destination: "/services",
         permanent: true,
       },
       {
         source: "/portfolio/laser-genesis-west-des-moines",
-        destination: "/services/laser-treatments/laser-genesis",
+        destination: "/services",
         permanent: true,
       },
       {
         source: "/portfolio/leg-and-facial-veins-laser-west-des-moines",
-        destination: "/services/laser-treatments/vein-removal",
+        destination: "/services",
         permanent: true,
       },
       {
         source: "/portfolio/moxi-laser-west-des-moines",
-        destination: "/services/laser-treatments/moxi-laser",
+        destination: "/services",
         permanent: true,
       },
       {
         source: "/portfolio/nanolaser-peel-and-micro-peel-west-des-moines",
-        destination: "/services/laser-treatments/laser-peels",
+        destination: "/services",
         permanent: true,
       },
       {
@@ -133,10 +138,8 @@ const nextConfig: NextConfig = {
         destination: "/financing",
         permanent: true,
       },
-      // NOTE: /portfolio/trl-laser-west-des-moines and
-      // /portfolio/forever-clear-bbl are intentionally NOT redirected yet —
-      // their destination service pages don't exist. Add once those pages are
-      // created (point to /services/laser-treatments/{trl-laser,forever-clear-bbl}).
+      // Ankeny does not offer laser services. Old WDM laser portfolio URLs
+      // redirect to /services.
     ];
   },
 };

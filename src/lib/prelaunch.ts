@@ -27,6 +27,7 @@ export const PRELAUNCH_MWL_URL = `${SITE_URL}/services/medical-weight-loss`;
 export const PRELAUNCH_OPENING_LIST_URL = `${SITE_URL}/#opening-list`;
 export const PRELAUNCH_INJECTABLES_URL = `${SITE_URL}/services/injectables`;
 export const PRELAUNCH_LIP_FILLER_URL = `${SITE_URL}/services/lip-filler`;
+export const PRELAUNCH_MICRONEEDLING_URL = `${SITE_URL}/services/medical-microneedling`;
 
 /** The only price the coming-soon site may publish, and only for medical weight loss. */
 export const MEDICAL_WEIGHT_LOSS_PRICE = "Starts at $399 every 4–6 weeks";
@@ -88,6 +89,7 @@ export const PRELAUNCH_SERVICES: readonly PrelaunchService[] = [
  */
 export const STANDALONE_PRELAUNCH_PAGES: readonly { id: string; name: string }[] = [
   { id: "medical-weight-loss", name: "Medical Weight Loss" },
+  { id: "medical-microneedling", name: "Medical Microneedling" },
 ];
 
 export type PrelaunchPerson = {
@@ -205,7 +207,7 @@ export function prelaunchFaqs(): FAQ[] {
     },
     {
       q: "Can I book now?",
-      a: `Yes. Book at West Des Moines: ${WDM.bookUrl} or ${WDM.phone}.`,
+      a: `Yes. Book at West Des Moines: ${WDM.bookUrl} or ${WDM.phone}. That phone number is West Des Moines, not Ankeny.`,
     },
     {
       q: "Which services will be offered?",
