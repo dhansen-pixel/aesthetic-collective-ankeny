@@ -122,7 +122,14 @@ const navLink: CSSProperties = {
   alignItems: "center",
 };
 
-export function PrelaunchFrame({ children }: { children: ReactNode }) {
+export function PrelaunchFrame({
+  children,
+  openingListHref = "#opening-list",
+}: {
+  children: ReactNode;
+  /** Pages without their own opening-list section point the header link at the home page's. */
+  openingListHref?: string;
+}) {
   return (
     <>
       <header className="ac-on-dark" style={{ background: "var(--ac-ink)", color: "var(--ac-porcelain)" }}>
@@ -162,7 +169,7 @@ export function PrelaunchFrame({ children }: { children: ReactNode }) {
             <Link href="/faq" style={navLink}>
               FAQ
             </Link>
-            <Link href="#opening-list" style={navLink}>
+            <Link href={openingListHref} style={navLink}>
               Opening list
             </Link>
           </nav>

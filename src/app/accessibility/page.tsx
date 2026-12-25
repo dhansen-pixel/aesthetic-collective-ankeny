@@ -104,7 +104,7 @@ export default function AccessibilityPage() {
     );
   }
   return (
-    <PrelaunchFrame>
+    <PrelaunchFrame openingListHref="/#opening-list">
       {data}
       <main id="main-content" tabIndex={-1} style={{ background: "var(--ac-porcelain)" }}>
         <Statement />
