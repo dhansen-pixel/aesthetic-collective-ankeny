@@ -31,6 +31,7 @@ export function sitemapEntries(isOpen: boolean): SitemapEntry[] {
       { path: "/", changefreq: "weekly", priority: 1.0 },
       { path: "/about", changefreq: "monthly", priority: 0.6 },
       { path: "/faq", changefreq: "monthly", priority: 0.6 },
+      { path: "/accessibility", changefreq: "yearly", priority: 0.2 },
       { path: "/services", changefreq: "monthly", priority: 0.8 },
       ...PRELAUNCH_SERVICES.map(
         (service): SitemapEntry => ({
@@ -56,6 +57,7 @@ export function sitemapEntries(isOpen: boolean): SitemapEntry[] {
     { path: "/faq", changefreq: "monthly", priority: 0.6 },
     { path: "/services", changefreq: "monthly", priority: 0.9 },
     { path: "/contact", changefreq: "monthly", priority: 0.8 },
+    { path: "/accessibility", changefreq: "yearly", priority: 0.2 },
   ];
   const categories: SitemapEntry[] = CATEGORIES.map((c) => ({
     path: `/services/${c.slug}`,
@@ -83,6 +85,7 @@ export const COMING_SOON_SITEMAP_PATHS: readonly string[] = [
   "/",
   "/about",
   "/faq",
+  "/accessibility",
   "/services",
   ...PRELAUNCH_SERVICES.map((service) => `/services/${service.id}`),
   ...STANDALONE_PRELAUNCH_PAGES.map((page) => `/services/${page.id}`),

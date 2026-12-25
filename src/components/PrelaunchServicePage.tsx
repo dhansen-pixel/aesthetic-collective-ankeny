@@ -195,6 +195,9 @@ export function PrelaunchFrame({ children }: { children: ReactNode }) {
           <Link href="/faq" style={navLink}>
             FAQ
           </Link>
+          <Link href="/accessibility" style={navLink}>
+            Accessibility
+          </Link>
         </nav>
         © 2026 Aesthetic Collective · Ankeny, IA
       </footer>
@@ -260,6 +263,7 @@ function AddressLine() {
     <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
       <a href={NAP.mapUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--ac-navy)" }}>
         {NAP.street}, {NAP.city}, {NAP.state} {NAP.zip}
+        <span className="ac-sr-only"> (opens in a new tab)</span>
       </a>
     </p>
   );
@@ -454,6 +458,7 @@ function WestDesMoinesSection({ service }: { service?: PrelaunchPage }) {
             {WDM_SERVICE_LINK_LEAD}{" "}
             <a href={service.wdmHref} target="_blank" rel="noopener noreferrer" style={contentLink}>
               {wdmServiceSeeLabel(service.name)}
+              <span className="ac-sr-only"> (opens in a new tab)</span>
             </a>
           </p>
         ) : null}
@@ -538,7 +543,7 @@ export function PrelaunchServicesIndex() {
           ])
         )}
       />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section style={{ background: "var(--ac-porcelain)" }}>
           <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 18 }}>
             <Crumbs />
@@ -576,7 +581,7 @@ export function PrelaunchServicePage({ page }: { page: PrelaunchPage }) {
           ])
         )}
       />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <article style={{ background: "var(--ac-porcelain)" }}>
           <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 28 }}>
             <Crumbs current={page.name} />

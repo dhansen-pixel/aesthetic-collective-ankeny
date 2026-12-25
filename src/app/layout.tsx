@@ -95,6 +95,8 @@ export default function RootLayout({
             />
           </noscript>
         )}
+        {/* Skip link (WCAG 2.4.1): first focusable element on every page. */}
+        <a href="#main-content" className="ac-skip-link">Skip to main content</a>
         <GoogleTagManager />
         {/* SITE_STATUS (src/lib/site-config.ts): Coming Soon renders its own
             minimal page from app/page.tsx; the open site gets the full chrome. */}

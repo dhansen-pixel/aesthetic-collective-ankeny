@@ -6,7 +6,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 import {
   AtSign,
   ChevronDown,
@@ -79,7 +80,7 @@ function UtilityBar() {
             href={NAP.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram"
+            aria-label="Instagram (opens in a new tab)"
             style={{ color: "rgba(250,246,245,.7)", display: "inline-flex" }}
           >
             <AtSign size={15} color="rgba(250,246,245,.7)" strokeWidth={1.8} />
@@ -94,6 +95,7 @@ function UtilityBar() {
 function MegaMenu({ onClose }: { onClose: () => void }) {
   return (
     <div
+      id="ac-menu-services"
       className="ac-on-light"
       onMouseLeave={onClose}
       style={{
@@ -171,6 +173,20 @@ function MegaMenu({ onClose }: { onClose: () => void }) {
 export function Header() {
   const [menu, setMenu] = useState<"services" | "locations" | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  // While the mobile drawer is open, keep Tab inside the header + drawer (the
+  // page behind is covered), close on Escape, and return focus to the menu
+  // button (WCAG 2.1.2, 2.4.3).
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
+  useFocusTrap(headerRef, mobileOpen, closeMobile, toggleRef);
+  // Set when a desktop menu is opened from the keyboard, so focus moves into it.
+  const kbMenu = useRef<"services" | "locations" | null>(null);
+  useEffect(() => {
+    if (!menu || kbMenu.current !== menu) return;
+    kbMenu.current = null;
+    document.querySelector<HTMLElement>(`#ac-menu-${menu} a`)?.focus();
+  }, [menu]);
 
   // Lock background scroll while the mobile drawer is open. `overflow:hidden`
   // alone does NOT stop touch scrolling on mobile (esp. iOS Safari) — the page
@@ -201,7 +217,7 @@ export function Header() {
   }, [mobileOpen]);
 
   return (
-    <header style={{ position: "sticky", top: 0, zIndex: 50 }}>
+    <header ref={headerRef} style={{ position: "sticky", top: 0, zIndex: 50 }}>
       <UtilityBar />
       <div
         style={{
@@ -210,6 +226,16 @@ export function Header() {
           borderBottom: "1px solid rgba(250,246,245,0.10)",
         }}
         onMouseLeave={() => setMenu(null)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && menu) {
+            const which = menu;
+            setMenu(null);
+            document.querySelector<HTMLElement>(`[aria-controls="ac-menu-${which}"]`)?.focus();
+          }
+        }}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setMenu(null);
+        }}
       >
         <div
           className="ac-on-dark"
@@ -287,8 +313,35 @@ export function Header() {
                     }}
                   >
                     {l.label}
-                    {l.menu && <ChevronDown size={12} style={{ opacity: 0.8 }} />}
                   </Link>
+                  {l.menu === "services" && (
+                    <button
+                      type="button"
+                      aria-expanded={menu === l.menu}
+                      aria-controls={`ac-menu-${l.menu}`}
+                      aria-label={`${l.label} menu`}
+                      onClick={() => {
+                        const m = l.menu ?? null;
+                        if (menu === m) setMenu(null);
+                        else {
+                          kbMenu.current = m;
+                          setMenu(m);
+                        }
+                      }}
+                      style={{
+                        background: "none",
+                        border: 0,
+                        padding: "4px 2px",
+                        marginLeft: 2,
+                        color: "rgba(250,246,245,0.85)",
+                        cursor: "pointer",
+                        display: "inline-flex",
+                        alignItems: "center",
+                      }}
+                    >
+                      <ChevronDown size={12} style={{ opacity: 0.8 }} aria-hidden="true" />
+                    </button>
+                  )}
                 </span>
               );
             })}
@@ -314,8 +367,12 @@ export function Header() {
 
           {/* Mobile toggle */}
           <button
+            ref={toggleRef}
+            type="button"
             className="ac-nav-mobile-toggle"
-            aria-label="Open menu"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="ac-mobile-menu"
             onClick={() => setMobileOpen((v) => !v)}
             style={{
               display: "none",
@@ -356,6 +413,7 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
   };
   return (
     <div
+      id="ac-mobile-menu"
       className="ac-mobile-drawer ac-on-dark"
       style={{
         position: "fixed",
@@ -373,6 +431,8 @@ function MobileDrawer({ onClose }: { onClose: () => void }) {
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
 
         <button
+          type="button"
+          aria-expanded={open === "services"}
           onClick={() => setOpen(open === "services" ? null : "services")}
           style={{ ...linkStyle, background: "none", border: 0, textAlign: "left", cursor: "pointer", display: "flex", justifyContent: "space-between" }}
         >

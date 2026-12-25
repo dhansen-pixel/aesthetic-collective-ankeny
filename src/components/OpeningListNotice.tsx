@@ -12,7 +12,7 @@ export function OpeningListNotice({
   again?: boolean;
 }) {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="ac-on-dark" style={{ background: "var(--ac-ink)", color: "var(--ac-porcelain)", minHeight: "100vh" }}>
         <div
           style={{

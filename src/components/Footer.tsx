@@ -55,7 +55,7 @@ export function Footer() {
           <p
             style={{
               font: "var(--ac-small)",
-              color: "rgba(250,246,245,0.6)",
+              color: "rgba(250,246,245,0.75)",
               maxWidth: 300,
               margin: "0 0 20px",
             }}
@@ -65,7 +65,7 @@ export function Footer() {
           </p>
           <div style={{ display: "flex", gap: 16 }}>
             {NAP.instagram && (
-              <a href={NAP.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" style={{ color: "var(--ac-blush)" }}>
+              <a href={NAP.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" style={{ color: "var(--ac-blush)" }}>
                 <AtSign size={20} color="var(--ac-blush)" strokeWidth={1.7} />
               </a>
             )}
@@ -123,11 +123,12 @@ export function Footer() {
             {NAP.street}
             <br />
             {NAP.city}, {NAP.state} {NAP.zip}
+            <span className="ac-sr-only"> (opens in a new tab)</span>
           </a>
           <a href={telHref()} style={{ ...linkStyle, color: "var(--ac-blush)", display: "block", marginBottom: 16 }}>
             {NAP.phone}
           </a>
-          <div style={{ font: "var(--ac-small)", color: "rgba(250,246,245,0.6)", lineHeight: 1.8 }}>
+          <div style={{ font: "var(--ac-small)", color: "rgba(250,246,245,0.75)", lineHeight: 1.8 }}>
             {NAP.hours.map((h) => (
               <div key={h}>{h}</div>
             ))}
@@ -139,6 +140,7 @@ export function Footer() {
                 {l.external ? (
                   <a href={l.href} target="_blank" rel="noopener noreferrer" style={linkStyle}>
                     {l.label} ↗
+                    <span className="ac-sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : (
                   <Link href={l.href} style={linkStyle}>
@@ -163,13 +165,14 @@ export function Footer() {
           flexWrap: "wrap",
           gap: 12,
           font: "var(--ac-small)",
-          color: "rgba(250,246,245,0.45)",
+          color: "rgba(250,246,245,0.75)",
         }}
       >
         <span>© 2026 Aesthetic Collective · Ankeny, IA</span>
         <span style={{ display: "flex", gap: 18 }}>
           {/* TODO: Ankeny privacy policy page (the WDM policy names the WDM practice). */}
-          <Link href="/contact" style={{ ...linkStyle, color: "rgba(250,246,245,0.45)" }}>Contact</Link>
+          <Link href="/contact" style={{ ...linkStyle, color: "rgba(250,246,245,0.75)" }}>Contact</Link>
+          <Link href="/accessibility" style={{ ...linkStyle, color: "rgba(250,246,245,0.75)" }}>Accessibility</Link>
         </span>
       </div>
     </footer>

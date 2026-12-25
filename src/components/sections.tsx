@@ -287,6 +287,7 @@ export function LocationSection({ heading = "Visit us in Ankeny" }: { heading?: 
             {NAP.street}
             <br />
             {NAP.city}, {NAP.state} {NAP.zip}
+            <span className="ac-sr-only"> (opens in a new tab)</span>
           </a>
           <a href={telHref()} style={{ font: "var(--ac-body-f)", color: "var(--ac-blush)", textDecoration: "none" }}>
             {NAP.phone}

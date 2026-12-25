@@ -30,6 +30,7 @@ export function Btn({
     return (
       <a className={cls} href={href} style={style} target="_blank" rel="noopener noreferrer">
         {children}
+        {href.startsWith("http") && <span className="ac-sr-only"> (opens in a new tab)</span>}
       </a>
     );
   }

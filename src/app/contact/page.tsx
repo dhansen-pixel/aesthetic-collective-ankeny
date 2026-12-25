@@ -58,6 +58,7 @@ export default function ContactPage() {
               {NAP.street}
               <br />
               {NAP.city}, {NAP.state} {NAP.zip}
+              <span className="ac-sr-only"> (opens in a new tab)</span>
             </a>
           </div>
           <div>

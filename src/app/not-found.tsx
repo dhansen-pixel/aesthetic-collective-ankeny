@@ -50,7 +50,7 @@ function ComingSoonNotFound() {
   ];
 
   return (
-    <main style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+    <main id="main-content" tabIndex={-1} style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <section className="ac-on-dark" style={{ background: "var(--ac-ink)", color: "var(--ac-porcelain)" }}>
         <div
           style={{

@@ -91,6 +91,7 @@ function LinkedText({ text, linkUrls }: { text: string; linkUrls: readonly strin
       parts.push(
         <a key={key++} href={url} style={contentLink} target="_blank" rel="noopener noreferrer">
           {url}
+          <span className="ac-sr-only"> (opens in a new tab)</span>
         </a>
       );
     }
@@ -161,6 +162,7 @@ function BookSection({ bookLabel, injectablesLabel }: { bookLabel: string; injec
           Until Ankeny opens, you can book at Aesthetic Collective in West Des Moines:{" "}
           <a href={WDM.bookUrl} style={contentLink} target="_blank" rel="noopener noreferrer">
             {WDM.bookUrl}
+            <span className="ac-sr-only"> (opens in a new tab)</span>
           </a>
         </p>
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 6 }}>
@@ -214,6 +216,7 @@ function GuideArticle({
           <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
             <a href={NAP.mapUrl} target="_blank" rel="noopener noreferrer" style={contentLink}>
               {NAP.street}, {NAP.city}, {NAP.state} {NAP.zip}
+              <span className="ac-sr-only"> (opens in a new tab)</span>
             </a>
           </p>
         </div>
@@ -298,7 +301,7 @@ export function EducationalGuide(props: EducationalGuideProps) {
   return (
     <PrelaunchFrame>
       {structuredData}
-      <main>{body}</main>
+      <main id="main-content" tabIndex={-1}>{body}</main>
     </PrelaunchFrame>
   );
 }
