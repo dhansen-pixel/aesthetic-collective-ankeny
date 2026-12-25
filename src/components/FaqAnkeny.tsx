@@ -221,6 +221,9 @@ function FaqFrame({ children }: { children: ReactNode }) {
           <Link href={FAQ_PATH} style={navLink} aria-current="page">
             FAQ
           </Link>
+          <Link href="/accessibility" style={navLink}>
+            Accessibility
+          </Link>
         </nav>
         <p style={{ margin: "8px 0 0" }}>© 2026 Aesthetic Collective · Ankeny, IA</p>
       </footer>
@@ -242,7 +245,7 @@ export function FaqAnkeny() {
   return (
     <FaqFrame>
       {structuredData}
-      <main>{article}</main>
+      <main id="main-content" tabIndex={-1}>{article}</main>
     </FaqFrame>
   );
 }

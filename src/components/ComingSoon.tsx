@@ -99,7 +99,8 @@ export function ComingSoon() {
   const faqs = prelaunchFaqs();
 
   return (
-    <main>
+    <>
+    <main id="main-content" tabIndex={-1}>
       <section className="ac-on-dark" style={{ background: "var(--ac-ink)", color: "var(--ac-porcelain)" }}>
         <div
           style={{
@@ -148,6 +149,7 @@ export function ComingSoon() {
             <span>
               {NAP.street}, {NAP.city}, {NAP.state} {NAP.zip}
             </span>
+            <span className="ac-sr-only"> (opens in a new tab)</span>
           </a>
           <nav aria-label="Primary" className="ac-prelaunch-jump">
             <Link href="/about">About</Link>
@@ -189,6 +191,7 @@ export function ComingSoon() {
               Our Ankeny opening list is almost ready. In the meantime, you can book at West Des Moines,{" "}
               <a href={WDM.bookUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--ac-navy)" }}>
                 {WDM.bookUrl}
+                <span className="ac-sr-only"> (opens in a new tab)</span>
               </a>{" "}
               or call West Des Moines{" "}
               <a href={`tel:${WDM.phoneRaw}`} style={{ color: "var(--ac-navy)" }}>
@@ -277,6 +280,7 @@ export function ComingSoon() {
                       style={{ font: "var(--ac-small)", color: "var(--ac-navy)", textDecoration: "underline", textUnderlineOffset: 3 }}
                     >
                       {instagramHandle(person.instagram)}
+                      <span className="ac-sr-only"> (opens in a new tab)</span>
                     </a>
                   ) : null}
                 </div>
@@ -351,6 +355,7 @@ export function ComingSoon() {
               style={{ font: "var(--ac-small)", color: "var(--ac-navy)", textDecoration: "underline", textUnderlineOffset: 3 }}
             >
               Visit aestheticcollectives.com
+              <span className="ac-sr-only"> (opens in a new tab)</span>
             </a>
           </div>
           <div style={{ borderRadius: 4, overflow: "hidden", boxShadow: "var(--ac-shadow-float)" }}>
@@ -358,6 +363,7 @@ export function ComingSoon() {
           </div>
         </div>
       </section>
+    </main>
 
       <footer
         className="ac-on-dark"
@@ -373,9 +379,10 @@ export function ComingSoon() {
           <Link href="/about">About</Link>
           <Link href="/services">Services</Link>
           <Link href="/faq">FAQ</Link>
+          <Link href="/accessibility">Accessibility</Link>
         </nav>
         <p style={{ margin: "8px 0 0" }}>© 2026 Aesthetic Collective · Ankeny, IA</p>
       </footer>
-    </main>
+    </>
   );
 }

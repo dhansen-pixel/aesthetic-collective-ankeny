@@ -70,6 +70,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
   return (
     <a href={href} style={contentLink} target="_blank" rel="noopener noreferrer">
       {children}
+      <span className="ac-sr-only"> (opens in a new tab)</span>
     </a>
   );
 }
@@ -198,6 +199,7 @@ function AboutArticle() {
           <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>
             <a href={NAP.mapUrl} style={contentLink} target="_blank" rel="noopener noreferrer">
               {ankenyAddressLine()}
+              <span className="ac-sr-only"> (opens in a new tab)</span>
             </a>
           </p>
           <p style={{ font: "var(--ac-body-f)", color: "var(--ac-body)", margin: 0 }}>{TEAM_SENTENCE}</p>
@@ -332,6 +334,9 @@ function AboutFrame({ children }: { children: ReactNode }) {
           <Link href="/faq" style={navLink}>
             FAQ
           </Link>
+          <Link href="/accessibility" style={navLink}>
+            Accessibility
+          </Link>
         </nav>
         <p style={{ margin: "8px 0 0" }}>© 2026 Aesthetic Collective · Ankeny, IA</p>
       </footer>
@@ -353,7 +358,7 @@ export function AboutAnkeny() {
   return (
     <AboutFrame>
       {structuredData}
-      <main>{article}</main>
+      <main id="main-content" tabIndex={-1}>{article}</main>
     </AboutFrame>
   );
 }

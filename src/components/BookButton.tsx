@@ -44,6 +44,7 @@ export function BookButton({
       style={{ cursor: "pointer", ...style }}
     >
       {children}
+      <span className="ac-sr-only"> (opens in a new tab)</span>
     </a>
   );
 }

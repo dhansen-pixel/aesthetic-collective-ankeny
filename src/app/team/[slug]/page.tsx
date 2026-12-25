@@ -183,6 +183,7 @@ export default async function TeamMemberPage({ params }: { params: Promise<Param
               style={{ display: "inline-flex", alignItems: "center", gap: 8, font: "600 14px/1 var(--ac-font)", color: "var(--ac-gold)", textDecoration: "none", alignSelf: "flex-start" }}
             >
               <AtSign size={16} strokeWidth={1.8} /> Follow {firstName} on Instagram
+              <span className="ac-sr-only"> (opens in a new tab)</span>
             </a>
           )}
 

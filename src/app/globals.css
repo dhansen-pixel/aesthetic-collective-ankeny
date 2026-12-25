@@ -786,3 +786,41 @@ ul {
   flex: none;
 }
 .ac-faq[open] summary::after { content: "−"; }
+
+/* ---- Accessibility helpers (WCAG 2.1 AA) ---- */
+/* Text for screen readers only. */
+.ac-sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+/* Skip link: first thing a keyboard user reaches; hidden until focused. */
+.ac-skip-link {
+  position: absolute;
+  left: 12px; top: -100px;
+  z-index: 10000;
+  padding: 12px 20px;
+  background: var(--ac-charcoal);
+  color: var(--ac-porcelain);
+  font: 600 14px/1.2 var(--ac-font);
+  text-decoration: none;
+  border-radius: var(--ac-radius-pill);
+}
+.ac-skip-link:focus { top: 12px; outline: 2px solid var(--ac-porcelain); outline-offset: 2px; }
+main[tabindex="-1"]:focus { outline: none; }
+/* Pause/Play button on autoplaying video. */
+.ac-video-toggle {
+  position: absolute;
+  z-index: 3;
+  width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(250,246,245,.7);
+  border-radius: 999px;
+  background: rgba(41,37,34,.65);
+  color: var(--ac-porcelain);
+  cursor: pointer;
+}
+.ac-video-toggle:hover { background: rgba(41,37,34,.85); }
+.ac-video-toggle:focus-visible { outline: 2px solid var(--ac-porcelain); outline-offset: 2px; }
