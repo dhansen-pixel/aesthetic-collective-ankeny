@@ -6,7 +6,7 @@ import { Btn, Eyebrow, Rule, TwoLine } from "@/components/ui";
 import { GUIDE_NAV_LABEL as DURATION_GUIDE_NAV_LABEL } from "@/lib/botox-duration-guide";
 import { GUIDE_NAV_LABEL, NEUROMODULATOR_GUIDE_PATH } from "@/lib/neuromodulator-guide";
 import { BOTOX_DURATION_GUIDE_PATH, PRELAUNCH_SERVICES, STANDALONE_PRELAUNCH_PAGES } from "@/lib/prelaunch";
-import { NAP } from "@/lib/site";
+import { FOOTER_LOCATION_LINE, NAP } from "@/lib/site";
 import { IS_OPEN, OPENING, WDM } from "@/lib/site-config";
 
 const ADDRESS = `${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip}`;
@@ -145,7 +145,8 @@ function ComingSoonNotFound() {
           padding: "26px var(--ac-gutter)",
         }}
       >
-        © 2026 Aesthetic Collective · Ankeny, IA
+        <p style={{ margin: "8px 0 0" }}>{FOOTER_LOCATION_LINE}</p>
+        <p style={{ margin: "8px 0 0" }}>© 2026 Aesthetic Collective · Ankeny, IA</p>
       </footer>
     </main>
   );

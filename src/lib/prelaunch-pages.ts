@@ -927,6 +927,47 @@ export const PRELAUNCH_SERVICES_INDEX = {
   metaDescription: `Services planned for Aesthetic Collective in Ankeny, opening ${OPENING}: injectables, dermal fillers, lip filler, facials, and wellness.`,
 };
 
+/** Existing consultation description from the Ankeny injectables copy. */
+export const CONSULTATION_DESCRIPTION =
+  "Every treatment begins with a comprehensive consultation where we evaluate your concerns, discuss your desired results, and recommend the most appropriate options based on your unique anatomy and lifestyle.";
+
+function plannedServicesAnswer(): string {
+  const names = [
+    ...PRELAUNCH_SERVICES.map((service) => service.name),
+    ...STANDALONE_PRELAUNCH_PAGES.map((page) => page.name),
+  ];
+  return `Planned services are ${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]}.`;
+}
+
+/**
+ * Visible FAQ copy for /services. The same strings are rendered on the page
+ * and emitted as the page's FAQPage node, word for word.
+ */
+export function prelaunchServicesIndexFaqs(): FAQ[] {
+  return [
+    {
+      q: "When does Aesthetic Collective Ankeny open?",
+      a: `${OPENING}. No exact opening date has been announced.`,
+    },
+    {
+      q: "Where is Aesthetic Collective Ankeny?",
+      a: `${ANKENY_ADDRESS}.`,
+    },
+    {
+      q: "Which services are planned for Ankeny?",
+      a: plannedServicesAnswer(),
+    },
+    {
+      q: "Can I book now?",
+      a: `Not yet. Join the opening list: ${PRELAUNCH_OPENING_LIST_URL}.`,
+    },
+    {
+      q: "What happens at a consultation?",
+      a: CONSULTATION_DESCRIPTION,
+    },
+  ];
+}
+
 const BANNED: readonly RegExp[] = [
   /dysport/i,
   /\blaser\b/i,
@@ -1612,9 +1653,74 @@ function assertFaqPageMatches(slug: string) {
   });
 }
 
+function assertServicesIndexFaqs() {
+  const faqs = prelaunchServicesIndexFaqs();
+  if (faqs.length !== 5) throw new Error("Services index FAQ must have five questions");
+  const questions = faqs.map((faq) => faq.q);
+  if (new Set(questions).size !== questions.length) {
+    throw new Error("Services index FAQ has a duplicate question");
+  }
+
+  const opening = faqs.find((faq) => faq.q === "When does Aesthetic Collective Ankeny open?");
+  if (!opening?.a.includes(OPENING) || !opening.a.includes("No exact opening date has been announced")) {
+    throw new Error("Services opening FAQ must say Spring 2027 and that no exact date has been announced");
+  }
+
+  const where = faqs.find((faq) => faq.q === "Where is Aesthetic Collective Ankeny?");
+  if (where?.a !== `${ANKENY_ADDRESS}.`) {
+    throw new Error("Services location FAQ must use the published address");
+  }
+
+  const services = faqs.find((faq) => faq.q === "Which services are planned for Ankeny?");
+  for (const name of [
+    ...PRELAUNCH_SERVICES.map((service) => service.name),
+    ...STANDALONE_PRELAUNCH_PAGES.map((page) => page.name),
+  ]) {
+    if (!services?.a.includes(name)) throw new Error(`Services FAQ must name ${name}`);
+  }
+
+  const book = faqs.find((faq) => faq.q === "Can I book now?");
+  if (!book?.a.startsWith("Not yet.") || !book.a.includes(PRELAUNCH_OPENING_LIST_URL)) {
+    throw new Error("Services booking FAQ must say not yet and link the opening list");
+  }
+
+  const consult = faqs.find((faq) => faq.q === "What happens at a consultation?");
+  if (consult?.a !== CONSULTATION_DESCRIPTION) {
+    throw new Error("Services consultation FAQ must reuse the existing consultation description");
+  }
+  const siteCopy = readFileSync(join(process.cwd(), "src/lib/site.ts"), "utf8");
+  if (!siteCopy.includes(CONSULTATION_DESCRIPTION)) {
+    throw new Error("Consultation FAQ must reuse the existing site consultation description");
+  }
+
+  const blob = faqs.flatMap((faq) => [faq.q, faq.a]).join("\n");
+  if (/\$/.test(blob) || /\bprices?\b/i.test(blob) || /\bpricing\b/i.test(blob) || /\bcosts?\b/i.test(blob)) {
+    throw new Error("Services index FAQ must not include a price question");
+  }
+  if (/\(\d{3}\)/.test(blob) || /\b515\b/.test(blob)) {
+    throw new Error("Services index FAQ must not add a phone number");
+  }
+  if (/\bhours\b/i.test(blob) || /plano/i.test(blob) || /diamond glow/i.test(blob) || /dysport/i.test(blob) || /\blaser\b/i.test(blob) || /icu-trained/i.test(blob)) {
+    throw new Error("Services index FAQ matches a banned phrase");
+  }
+  assertClean("services index faq", blob);
+
+  const node = faqSchema([...faqs]);
+  const entities = node.mainEntity ?? [];
+  if (entities.length !== faqs.length) {
+    throw new Error("Services index FAQPage question count does not match the visible FAQ");
+  }
+  faqs.forEach((faq, i) => {
+    if (entities[i]?.name !== faq.q || entities[i]?.acceptedAnswer.text !== faq.a) {
+      throw new Error(`Services index FAQPage item ${i} does not match the visible Q&A`);
+    }
+  });
+}
+
 assertFaqPageMatches("medical-weight-loss");
 assertFaqPageMatches("injectables");
 assertFaqPageMatches("medical-microneedling");
+assertServicesIndexFaqs();
 
 export function prelaunchPages(): readonly PrelaunchPage[] {
   return PAGES;

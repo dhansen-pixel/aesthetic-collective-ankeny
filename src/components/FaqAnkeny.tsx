@@ -18,6 +18,7 @@ import {
   faqPageJsonLd,
 } from "@/lib/faq-page";
 import { PRELAUNCH_MWL_URL, PRELAUNCH_OPENING_LIST_URL } from "@/lib/prelaunch";
+import { FOOTER_LOCATION_LINE } from "@/lib/site";
 import { IS_OPEN, WDM } from "@/lib/site-config";
 
 const sectionPad: CSSProperties = {
@@ -225,6 +226,7 @@ function FaqFrame({ children }: { children: ReactNode }) {
             Accessibility
           </Link>
         </nav>
+        <p style={{ margin: "8px 0 0" }}>{FOOTER_LOCATION_LINE}</p>
         <p style={{ margin: "8px 0 0" }}>© 2026 Aesthetic Collective · Ankeny, IA</p>
       </footer>
     </>
