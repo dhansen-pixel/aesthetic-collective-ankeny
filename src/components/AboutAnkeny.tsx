@@ -30,7 +30,7 @@ import {
   profileLinks,
   type IdentityLink,
 } from "@/lib/about-page";
-import { NAP } from "@/lib/site";
+import { FOOTER_LOCATION_LINE, NAP } from "@/lib/site";
 import { IS_OPEN, WDM } from "@/lib/site-config";
 
 const sectionPad: CSSProperties = {
@@ -338,6 +338,7 @@ function AboutFrame({ children }: { children: ReactNode }) {
             Accessibility
           </Link>
         </nav>
+        <p style={{ margin: "8px 0 0" }}>{FOOTER_LOCATION_LINE}</p>
         <p style={{ margin: "8px 0 0" }}>© 2026 Aesthetic Collective · Ankeny, IA</p>
       </footer>
     </>

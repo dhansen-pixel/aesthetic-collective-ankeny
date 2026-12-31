@@ -10,7 +10,7 @@
 // Medicine & Wellness only.
 
 import { PROVIDER, TEAM_PHOTO, TEAM_PHOTO_PLACEHOLDER, TREATMENT, INTERIOR } from "./cloudinary";
-import { LAUNCH, todo } from "./site-config";
+import { LAUNCH, OPENING, todo } from "./site-config";
 
 export const SITE_URL = "https://www.ac-ankeny.com";
 
@@ -42,6 +42,9 @@ export const NAP = {
 
 /** tel: href for the Ankeny phone, or a visible TODO anchor until it exists. */
 export const telHref = () => (NAP.phoneRaw ? `tel:${NAP.phoneRaw}` : "#todo-phone");
+
+/** Visible footer line on every page. No phone or hours. */
+export const FOOTER_LOCATION_LINE = `${NAP.locationName} · ${NAP.street}, ${NAP.city}, ${NAP.state} ${NAP.zip} · Opening ${OPENING}`;
 
 export type Category = {
   slug: string;

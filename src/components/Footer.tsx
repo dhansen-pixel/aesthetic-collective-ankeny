@@ -4,7 +4,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { AtSign, Mail, Phone } from "lucide-react";
-import { CATEGORIES, NAP, OTHER_LOCATIONS, telHref } from "@/lib/site";
+import { CATEGORIES, FOOTER_LOCATION_LINE, NAP, OTHER_LOCATIONS, telHref } from "@/lib/site";
 import { LAUNCH } from "@/lib/site-config";
 
 const linkStyle: React.CSSProperties = {
@@ -168,7 +168,11 @@ export function Footer() {
           color: "rgba(250,246,245,0.75)",
         }}
       >
-        <span>© 2026 Aesthetic Collective · Ankeny, IA</span>
+        <span>
+          {FOOTER_LOCATION_LINE}
+          <br />
+          © 2026 Aesthetic Collective · Ankeny, IA
+        </span>
         <span style={{ display: "flex", gap: 18 }}>
           {/* TODO: Ankeny privacy policy page (the WDM policy names the WDM practice). */}
           <Link href="/contact" style={{ ...linkStyle, color: "rgba(250,246,245,0.75)" }}>Contact</Link>

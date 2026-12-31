@@ -14,6 +14,7 @@ import { INJECTABLES_DURATION_LINK } from "@/lib/botox-duration-guide";
 import { INJECTABLES_GUIDE_LINK } from "@/lib/neuromodulator-guide";
 import {
   WDM_SERVICE_LINK_LEAD,
+  prelaunchServicesIndexFaqs,
   standaloneIndexCards,
   wdmServiceSeeLabel,
   type PrelaunchComparison,
@@ -35,7 +36,7 @@ import {
   PRELAUNCH_SERVICES,
 } from "@/lib/prelaunch";
 import { breadcrumbSchema, faqSchema, jsonLd, prelaunchServiceNode } from "@/lib/schema";
-import { NAP, SITE_URL } from "@/lib/site";
+import { FOOTER_LOCATION_LINE, NAP, SITE_URL } from "@/lib/site";
 import { OPENING, WDM } from "@/lib/site-config";
 
 const sectionPad: CSSProperties = {
@@ -206,7 +207,8 @@ export function PrelaunchFrame({
             Accessibility
           </Link>
         </nav>
-        © 2026 Aesthetic Collective · Ankeny, IA
+        <p style={{ margin: "8px 0 0" }}>{FOOTER_LOCATION_LINE}</p>
+        <p style={{ margin: "8px 0 0" }}>© 2026 Aesthetic Collective · Ankeny, IA</p>
       </footer>
     </>
   );
@@ -536,6 +538,7 @@ export function PrelaunchServiceCards({
 
 export function PrelaunchServicesIndex() {
   const extras = standaloneIndexCards();
+  const faqs = prelaunchServicesIndexFaqs();
   return (
     <PrelaunchFrame>
       <JsonLd
@@ -544,6 +547,7 @@ export function PrelaunchServicesIndex() {
             prelaunchServiceNode(service.name, service.description, service.id)
           ),
           ...extras.map((card) => prelaunchServiceNode(card.name, card.description, card.id)),
+          faqSchema([...faqs]),
           breadcrumbSchema([
             { label: "Home", href: "/" },
             { label: "Services", href: "/services" },
@@ -565,6 +569,23 @@ export function PrelaunchServicesIndex() {
             <ComingNote subject="These services are not available" />
             <AddressLine />
             <PrelaunchServiceCards heading="h2" extra={extras} />
+          </div>
+        </section>
+        <section style={{ background: "var(--ac-porcelain)" }} aria-labelledby="services-faq">
+          <div style={{ ...sectionPad, display: "flex", flexDirection: "column", gap: 18, maxWidth: 760 }}>
+            <h2 id="services-faq" style={{ font: "var(--ac-h2)", color: "var(--ac-ink)", margin: 0 }}>
+              <TwoLine text="Questions" />
+            </h2>
+            <div>
+              {faqs.map((faq, i) => (
+                <details key={faq.q} className="ac-faq" {...(i === 0 ? { open: true } : {})}>
+                  <summary>{faq.q}</summary>
+                  <div style={{ padding: "0 0 22px", font: "var(--ac-body-f)", color: "var(--ac-body)", maxWidth: 680 }}>
+                    <FaqAnswer text={faq.a} />
+                  </div>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
         <OpeningListSection />

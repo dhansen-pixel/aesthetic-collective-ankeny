@@ -25,7 +25,7 @@ import {
   prelaunchDisplayName,
   prelaunchFaqs,
 } from "@/lib/prelaunch";
-import { NAP } from "@/lib/site";
+import { FOOTER_LOCATION_LINE, NAP } from "@/lib/site";
 import { openingListWebhookUrl } from "@/lib/opening-list";
 import { OPENING, WDM } from "@/lib/site-config";
 
@@ -381,6 +381,7 @@ export function ComingSoon() {
           <Link href="/faq">FAQ</Link>
           <Link href="/accessibility">Accessibility</Link>
         </nav>
+        <p style={{ margin: "8px 0 0" }}>{FOOTER_LOCATION_LINE}</p>
         <p style={{ margin: "8px 0 0" }}>© 2026 Aesthetic Collective · Ankeny, IA</p>
       </footer>
     </>
